@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { dlog } from "@/lib/debug";
+import { haversine } from "@/lib/geo";
 
 /**
  * P11-E — Fuel prices from the free public dataset
@@ -114,23 +115,12 @@ function readLegacyCache(center: { lat: number; lng: number }): FuelPriceEntry[]
     };
     if (!parsed?.entries?.length || !parsed.center || !parsed.fetchedAt) return null;
     if (Date.now() - parsed.fetchedAt >= CACHE_TTL_MS) return null;
-    if (distanceM(parsed.center.lat, parsed.center.lng, center.lat, center.lng) > 15000)
+    if (haversine(parsed.center.lat, parsed.center.lng, center.lat, center.lng) > 15000)
       return null;
     return parsed.entries;
   } catch {
     return null;
   }
-}
-
-function distanceM(aLat: number, aLng: number, bLat: number, bLng: number) {
-  const R = 6371000;
-  const dLat = ((bLat - aLat) * Math.PI) / 180;
-  const dLng = ((bLng - aLng) * Math.PI) / 180;
-  const la1 = (aLat * Math.PI) / 180;
-  const la2 = (bLat * Math.PI) / 180;
-  const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
 }
 
 /**
@@ -398,7 +388,7 @@ export function useGasStationPrices(
       let best: FuelPriceEntry | null = null;
       let bestD = 500;
       for (const e of entries) {
-        const d = distanceM(lat, lng, e.lat, e.lng);
+        const d = haversine(lat, lng, e.lat, e.lng);
         if (d < bestD) {
           bestD = d;
           best = e;

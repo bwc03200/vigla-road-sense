@@ -2,19 +2,8 @@ import { useEffect } from "react";
 import { Fuel, Loader2, Navigation, X } from "lucide-react";
 import type { FuelPriceEntry } from "@/hooks/useGasStationPrices";
 import type { GasStation } from "@/types/vigla";
-import { formatDistance } from "@/lib/geo";
+import { formatDistance, haversine } from "@/lib/geo";
 import { dlog } from "@/lib/debug";
-
-function distanceM(aLat: number, aLng: number, bLat: number, bLng: number) {
-  const R = 6371000;
-  const dLat = ((bLat - aLat) * Math.PI) / 180;
-  const dLng = ((bLng - aLng) * Math.PI) / 180;
-  const la1 = (aLat * Math.PI) / 180;
-  const la2 = (bLat * Math.PI) / 180;
-  const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dLng / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
 
 function agoLabel(updatedAt: number | null) {
   if (!updatedAt) return null;
@@ -60,7 +49,7 @@ export function GasStationPricePopup({
 }) {
   const name = station.name ?? station.brand ?? "Station-service";
   const dist = userPosition
-    ? distanceM(userPosition.lat, userPosition.lng, station.latitude, station.longitude)
+    ? haversine(userPosition.lat, userPosition.lng, station.latitude, station.longitude)
     : null;
   const updated = agoLabel(price?.updatedAt ?? null);
   const headline = price?.sp95 != null

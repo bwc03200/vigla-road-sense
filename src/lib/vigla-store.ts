@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { getVibrationEnabled, setVibrationEnabled as persistVibration } from "@/lib/haptics";
 import { DEFAULT_HAZARD_FILTERS, HAZARD_FILTER_KEYS } from "@/types/vigla";
+import { haversine } from "@/lib/geo";
 
 const HAZARD_FILTERS_LS_KEY = "vigla:hazardFilters";
 const SIGNALS_LS_KEY = "vigla:showTrafficSignals";
@@ -253,15 +254,7 @@ export const useVigla = create<ViglaState>((set) => ({
     } else if (lastPos) {
       const dt = (p.timestamp - lastPos.timestamp) / 1000;
       if (dt > 0.2) {
-        const dLat = ((p.lat - lastPos.lat) * Math.PI) / 180;
-        const dLng = ((p.lng - lastPos.lng) * Math.PI) / 180;
-        const R = 6371000;
-        const a =
-          Math.sin(dLat / 2) ** 2 +
-          Math.cos((lastPos.lat * Math.PI) / 180) *
-            Math.cos((p.lat * Math.PI) / 180) *
-            Math.sin(dLng / 2) ** 2;
-        const d = 2 * R * Math.asin(Math.sqrt(a));
+        const d = haversine(lastPos.lat, lastPos.lng, p.lat, p.lng);
         instant = (d / dt) * 3.6;
       }
     }

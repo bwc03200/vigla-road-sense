@@ -2,16 +2,12 @@ import { useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useVigla } from "@/lib/vigla-store";
 import { useRouteWaypoint } from "@/hooks/useRouteWaypoint";
-import { haversine } from "@/lib/geo";
+import { haversine, formatDistance } from "@/lib/geo";
 import { WaypointRow } from "./WaypointRow";
 import { StepRow } from "./StepRow";
 import { dlog } from "@/lib/debug";
 
 
-function formatDistance(m: number) {
-  if (!Number.isFinite(m) || m < 0) return "—";
-  return m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${Math.round(m)} m`;
-}
 
 function formatEta(s: number) {
   if (!Number.isFinite(s) || s < 0) return "—";
