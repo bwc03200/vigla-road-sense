@@ -32,3 +32,7 @@ dist-ssr
 *.sw?
 .env
 .env.test
+
+# Rapports de tests Playwright
+playwright-report/
+test-results/
