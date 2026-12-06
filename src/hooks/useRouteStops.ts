@@ -69,7 +69,8 @@ function chunkBoxes(coords: [number, number][]): { key: string; box: Bbox }[] {
   return out;
 }
 
-async function fetchChunk(box: Bbox): Promise<Raw[]> {
+/** `answered` is false when neither source responded: such a stretch must not be cached. */
+async function fetchChunk(box: Bbox): Promise<{ rows: Raw[]; answered: boolean }> {
   const [fuel, food] = await Promise.all([
     getGasStations({ data: box }).catch(() => null),
     getFastfoods({ data: { ...box, zoom: 14 } }).catch(() => null),
@@ -85,7 +86,7 @@ async function fetchChunk(box: Bbox): Promise<Raw[]> {
       rows.push({ id: p.id, kind: "food", name: p.name, lat: p.latitude, lng: p.longitude });
     }
   }
-  return rows;
+  return { rows, answered: Boolean((fuel && fuel.ok) || (food && food.ok)) };
 }
 
 export function useRouteStops(enabled: boolean): { stops: RouteStop[]; loading: boolean; progress: number } {
@@ -111,8 +112,9 @@ export function useRouteStops(enabled: boolean): { stops: RouteStop[]; loading: 
         if (cancelled) return;
         let rows = chunkCache.get(key);
         if (!rows) {
-          rows = await fetchChunk(box);
-          chunkCache.set(key, rows);
+          const res = await fetchChunk(box);
+          rows = res.rows;
+          if (res.answered) chunkCache.set(key, rows);
         }
         for (const r of rows) collected.set(r.id, r);
         if (!cancelled) {

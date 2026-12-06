@@ -31,7 +31,9 @@ export function useHazards() {
         // so the map stays populated. Online status is tracked by useOnlineStatus.
         try {
           const cached = localStorage.getItem(CACHE_KEY);
-          setHazards([...(cached ? JSON.parse(cached) as HazardReport[] : []), ...loadGuestHazards()]);
+          if (!cancelled) {
+            setHazards([...(cached ? JSON.parse(cached) as HazardReport[] : []), ...loadGuestHazards()]);
+          }
         } catch {}
       }
     }
