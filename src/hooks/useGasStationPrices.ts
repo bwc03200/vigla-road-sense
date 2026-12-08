@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
 import { dlog } from "@/lib/debug";
 
 /**
@@ -16,7 +15,7 @@ import { dlog } from "@/lib/debug";
  * - localStorage cache per area cell, TTL 24h → 2nd visit on the same zone
  *   resolves in <100 ms.
  * - Adaptive timeout: ~2.5s in dense (urban) viewports, ~5s in rural ones.
- * - On timeout with no cache: graceful fallback toast "Tarifs indisponibles".
+ * - On timeout with no cache: silent fallback, no startup banner.
  */
 
 /** One warning per session, not one per screen mount (the planner remounts). */
@@ -374,10 +373,9 @@ export function useGasStationPrices(
           setFetchedAt(stale.fetchedAt);
           return;
         }
-        if (!legacy && !priceToastShown) {
-          priceToastShown = true;
-          toast.warning("Tarifs indisponibles pour cette région");
-        }
+        // Pas de bandeau au démarrage : l'absence de prix est signalée dans la
+        // fiche de la station (« prix non disponible »), sans alarmer l'utilisateur.
+        dlog("⛽ [PRICES] indisponibles pour cette région (silencieux)");
       })
       .finally(() => {
         window.clearTimeout(timer);

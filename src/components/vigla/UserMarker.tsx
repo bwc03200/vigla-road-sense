@@ -133,10 +133,10 @@ export function UserMarker({ lat, lng, heading }: Props) {
       curHeadingRef.current + shortestDelta(curHeadingRef.current, nextHeading);
 
     const dt = lastFixTsRef.current === 0 ? 500 : now - lastFixTsRef.current;
-    // Tighter clamps than before: nav-active GPS ticks every ~1s in
-    // high-accuracy mode, and long durations feel laggy. Cap at 1.2s so
-    // the marker never trails the vehicle by more than one GPS cycle.
-    durationRef.current = Math.min(1200, Math.max(250, dt));
+    // Durée = intervalle réel entre deux fixes GPS. L'ancien plafond à 1,2 s
+    // arrêtait le curseur entre deux fixes plus espacés (saccades) : on suit
+    // maintenant l'intervalle mesuré, borné à 2,5 s.
+    durationRef.current = Math.min(2500, Math.max(250, dt));
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       durationRef.current = 1; // jump directly
     }
