@@ -555,11 +555,18 @@ export function MapView() {
   }, [gasStations, gasBBox, showGasStations]);
   // P11-E: official fuel prices + selected station popup.
   const [gasPopup, setGasPopup] = useState<GasStation | null>(null);
-  const { findPrice } = useGasStationPrices(
-    position ? { lat: position.lat, lng: position.lng } : null,
-    showGasStations,
-    gasBBox,
-  );
+  // Prix chargés autour du centre de la carte affichée (et non seulement autour
+  // du conducteur) : sinon les stations vues hors de sa zone n'ont jamais de prix.
+  const priceCenter = useMemo(() => {
+    if (viewport) {
+      return {
+        lat: (viewport.north + viewport.south) / 2,
+        lng: (viewport.east + viewport.west) / 2,
+      };
+    }
+    return position ? { lat: position.lat, lng: position.lng } : null;
+  }, [viewport, position]);
+  const { findPrice } = useGasStationPrices(priceCenter, showGasStations, gasBBox);
 
   const showFastfoods = useVigla((s) => s.showFastfoods);
   const showOfficialRadars = useVigla((s) => s.showOfficialRadars);

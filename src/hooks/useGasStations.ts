@@ -38,7 +38,9 @@ export function useGasStations(bbox: FuelBBox | null, zoom: number, enabled: boo
         if (!cancelled && quick?.length) setGasStations(quick.slice(0, FUEL_MARKER_CAP));
       }
       const rows = await fetchGasStations(b, { bypassThrottle: empty });
-      if (!cancelled && rows) {
+      // Une réponse vide ou en erreur (miroirs occupés) ne remplace pas les
+      // stations déjà affichées : la vue filtre déjà celles hors écran.
+      if (!cancelled && rows && rows.length > 0) {
         const capped = rows.slice(0, FUEL_MARKER_CAP);
         dlog("🟢 Fuel stations: visible at zoom", { zoom: z, cap: FUEL_MARKER_CAP, count: capped.length, bounds: b });
         setGasStations(capped);
