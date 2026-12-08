@@ -187,7 +187,9 @@ export async function queryFastfoods(raw: OverpassBBox): Promise<FastfoodResult>
     if (data.length > 0) {
       return { ok: true, data, fetchTime: Date.now() - started };
     }
-    failures.push(`${mirror}: 0 usable results`);
+    // Overpass a répondu : la zone n'a réellement aucun restaurant. Pas de
+    // repli Nominatim (il ajoutait jusqu'à plusieurs dizaines de secondes).
+    return { ok: true, data: [], fetchTime: Date.now() - started };
   } catch (err) {
     failures.push(err instanceof Error ? err.message : String(err));
   }

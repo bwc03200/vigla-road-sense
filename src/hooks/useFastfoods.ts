@@ -75,7 +75,7 @@ export function useFastfoods(
   const queryClient = useQueryClient();
   const hasShownRef = useRef(false);
 
-  const { data, isLoading, error, refetch } = useQuery({
+  const { data, isLoading, error, refetch, isSuccess, isPlaceholderData } = useQuery({
     queryKey: ["fastfoods", settledKey],
     queryFn: async () => {
       const centerLat = (bbox!.south + bbox!.north) / 2;
@@ -87,21 +87,25 @@ export function useFastfoods(
         hasShownRef.current = true;
         return cached;
       }
-      // First load: a small box around the driver is queried first so the
-      // nearby restaurants appear in ~1-2 s; the full view replaces them.
+      dlog("🍔 [FETCH START]", settledKey, "zoom:", zoom);
+      // Petite zone autour du conducteur et vue complète lancées EN PARALLÈLE :
+      // les premiers restaurants arrivent sans attendre la vue complète.
+      let fullDone = false;
+      const fullP = trackPoiFetch("RESTAURANTS", () =>
+        getFastfoods({ data: { ...bbox!, zoom: Math.round(zoom) } }),
+      ).finally(() => {
+        fullDone = true;
+      });
       if (!hasShownRef.current) {
         const quick = await getFastfoods({
           data: { ...nearBBox(bbox!), zoom: Math.round(zoom) },
         });
-        if (quick.ok && quick.data.length > 0) {
+        if (!fullDone && quick.ok && quick.data.length > 0) {
           hasShownRef.current = true;
           queryClient.setQueryData(["fastfoods", settledKey], quick.data);
         }
       }
-      dlog("🍔 [FETCH START]", settledKey, "zoom:", zoom);
-      const res = await trackPoiFetch("RESTAURANTS", () =>
-        getFastfoods({ data: { ...bbox!, zoom: Math.round(zoom) } }),
-      );
+      const res = await fullP;
       if (!res.ok) throw new Error(res.error);
       dlog(`🍔 [RESTAURANTS_FOUND] ${res.data.length} POIs`);
       const pois = res.data as FastfoodPOI[];
@@ -166,5 +170,7 @@ export function useFastfoods(
     hasData,
     isFailing,
     retryManually,
+    /** Recherche terminée pour la vue courante (pas seulement des données précédentes). */
+    searchDone: isSuccess && !isPlaceholderData,
   };
 }

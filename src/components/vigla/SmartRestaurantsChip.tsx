@@ -7,6 +7,8 @@ interface SmartRestaurantsChipProps {
   /** POIs actually visible in the current viewport. */
   pois: FastfoodPOI[];
   isLoading?: boolean;
+  /** Recherche terminée pour la vue courante. */
+  searchDone?: boolean;
   /** All auto-retries exhausted — offer a manual retry. */
   isFailing?: boolean;
   onRetry?: () => void;
@@ -26,6 +28,7 @@ const MAX_VISIBLE = 25;
 export function SmartRestaurantsChip({
   pois,
   isLoading = false,
+  searchDone = false,
   isFailing = false,
   onRetry,
   onSelect,
@@ -85,6 +88,12 @@ export function SmartRestaurantsChip({
         <div className="pointer-events-none flex items-center gap-2 rounded-xl bg-[#FF8C00]/90 px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(255,140,0,0.3)]">
           <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
           Recherche des restaurants…
+        </div>
+      )}
+
+      {!hasData && !isLoading && !isFailing && searchDone && (
+        <div className="pointer-events-none rounded-xl bg-white/90 px-4 py-2.5 text-xs font-semibold text-slate-600 shadow-[0_4px_12px_rgba(15,23,42,0.15)]">
+          Aucun restaurant dans cette vue
         </div>
       )}
 
