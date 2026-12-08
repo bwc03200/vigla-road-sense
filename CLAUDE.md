@@ -23,7 +23,7 @@ des agents/skills ci-dessous — aucun agent ne doit "refactorer" ou
 
 **Outillage `.claude/` (depuis ECC — github.com/affaan-m/ECC) :**
 - `.claude/agents/` — 72 subagents (review, sécurité, architecture...)
-- `.claude/skills/` — 328 skills réutilisables
+- `.claude/skills/` — 344 skills réutilisables
 - `.claude/commands/` — 99 commandes
 - `.claude/settings.json` — 4 hooks actifs : `config-protection` (bloque la
   modif de configs lint/format existantes), `block-no-verify` (bloque
@@ -63,9 +63,7 @@ MIT, Jesse Vincent) :**
 
 ```bash
 # Load essential docs (~800 tokens - 2 min read)
-✓ .claude/COMMON_MISTAKES.md      # ⚠️ CRITICAL - Read FIRST
 ✓ .claude/QUICK_START.md          # Essential commands
-✓ .claude/ARCHITECTURE_MAP.md     # File locations
 ```
 
 **At task completion:**
@@ -76,16 +74,3 @@ MIT, Jesse Vincent) :**
 - Files in `.claude/completions/` (0 token cost)
 - Files in `.claude/sessions/` (0 token cost)
 - Files in `docs/archive/` (0 token cost)
-
----
-
-## Quick Start Commands
-
-```bash
-# Add your common commands here
-```
-
----
-
-**Last Updated**: 2026-11-12
-**Optimized with**: [Claude Token Optimizer](https://github.com/nadimtuhin/claude-token-optimizer)
