@@ -587,7 +587,7 @@ export function MapView() {
   }, [viewport]);
   const fastfoodsReady = !!fastfoodBBox;
 
-  const { fastfoods, isLoading: fastfoodsLoading, isFailing, retryManually } =
+  const { fastfoods, isLoading: fastfoodsLoading, isFailing, retryManually, searchDone: fastfoodsSearchDone } =
     useFastfoods(fastfoodBBox, viewport?.zoom ?? 0, fastfoodsReady);
   const inViewFastfoods = useMemo(() => {
     if (!fastfoodBBox) return [];
@@ -1208,6 +1208,7 @@ export function MapView() {
         <SmartRestaurantsChip
           pois={inViewFastfoods}
           isLoading={fastfoodsLoading}
+          searchDone={fastfoodsSearchDone}
           isFailing={isFailing}
           onRetry={retryManually}
           onSelect={openPoiPreview}
