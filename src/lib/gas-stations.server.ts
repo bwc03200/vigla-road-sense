@@ -26,7 +26,9 @@ const ENDPOINTS = [
   "https://overpass.osm.ch/api/interpreter",
 ];
 
-const MIRROR_TIMEOUT_MS = 4000;
+// Same budget as the restaurants layer: at 4 s, a wide view regularly timed
+// out and fell back to the thin Nominatim result, so stations looked missing.
+const MIRROR_TIMEOUT_MS = 6000;
 
 const NOMINATIM_FUEL_TERMS = ["station essence", "station-service", "station service"];
 
@@ -49,7 +51,7 @@ async function nominatimFuelFallback(bbox: FuelBBox): Promise<FuelNode[]> {
           "User-Agent": "VIGLA/1.0 (contact: vigla-road-sense.lovable.app)",
           Accept: "application/json",
         },
-        signal: AbortSignal.timeout(6000),
+        signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) continue;
       const places = (await res.json()) as {
@@ -74,7 +76,6 @@ async function nominatimFuelFallback(bbox: FuelBBox): Promise<FuelNode[]> {
     } catch (err) {
       console.warn(`⛽ [FUEL] nominatim "${term}" failed:`, err);
     }
-    if (out.length >= 10) break;
   }
   return out;
 }
