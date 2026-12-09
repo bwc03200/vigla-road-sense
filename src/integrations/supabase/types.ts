@@ -25,6 +25,7 @@ export type Database = {
           stack_trace: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           context?: Json | null
           created_at?: string
@@ -55,9 +56,10 @@ export type Database = {
           expires_at: string
           id: string
           kind: string
-          payload: Json
+          payload: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           convoy_id: string
           created_at?: string
@@ -65,7 +67,7 @@ export type Database = {
           expires_at?: string
           id?: string
           kind: string
-          payload?: Json
+          payload?: NonNullable<Json>
           user_id: string
         }
         Update: {
@@ -75,7 +77,7 @@ export type Database = {
           expires_at?: string
           id?: string
           kind?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           user_id?: string
         }
         Relationships: [
@@ -99,6 +101,7 @@ export type Database = {
           last_seen: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           convoy_id: string
           display_name: string
@@ -138,6 +141,7 @@ export type Database = {
           name: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -165,6 +169,7 @@ export type Database = {
           phone: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -196,6 +201,7 @@ export type Database = {
           reported_by: string
           type: Database["public"]["Enums"]["hazard_type"]
         }
+        ComputedFields: never
         Insert: {
           confidence_score?: number
           confirmed_count?: number
@@ -230,6 +236,7 @@ export type Database = {
           user_id: string
           vote_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hazard_id: string
@@ -266,6 +273,7 @@ export type Database = {
           updated_at: string
           vitesse_controlee: number | null
         }
+        ComputedFields: never
         Insert: {
           date_installation?: string | null
           id: string
@@ -295,16 +303,17 @@ export type Database = {
           created_at: string
           endpoint: string
           id: string
-          keys: Json
+          keys: NonNullable<Json>
           updated_at: string
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
           id?: string
-          keys: Json
+          keys: NonNullable<Json>
           updated_at?: string
           user_agent?: string | null
           user_id: string
@@ -313,7 +322,7 @@ export type Database = {
           created_at?: string
           endpoint?: string
           id?: string
-          keys?: Json
+          keys?: NonNullable<Json>
           updated_at?: string
           user_agent?: string | null
           user_id?: string
@@ -333,6 +342,7 @@ export type Database = {
           route_geojson: Json | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           cover_hint?: string | null
           created_at?: string
@@ -374,8 +384,9 @@ export type Database = {
           start_name: string
           updated_at: string
           user_id: string
-          waypoints: Json
+          waypoints: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           distance_m?: number
@@ -390,7 +401,7 @@ export type Database = {
           start_name: string
           updated_at?: string
           user_id: string
-          waypoints?: Json
+          waypoints?: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -406,7 +417,7 @@ export type Database = {
           start_name?: string
           updated_at?: string
           user_id?: string
-          waypoints?: Json
+          waypoints?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -419,6 +430,7 @@ export type Database = {
           started_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alerts_received?: number
           distance_km?: number
@@ -447,6 +459,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avg_speed?: number
           created_at?: string
@@ -481,6 +494,7 @@ export type Database = {
           vibration_alerts: boolean
           voice_alerts: boolean
         }
+        ComputedFields: never
         Insert: {
           alert_lead_time?: string
           auto_recenter?: boolean
@@ -516,6 +530,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
