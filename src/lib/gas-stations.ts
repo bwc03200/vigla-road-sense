@@ -21,7 +21,21 @@ interface CacheShape {
 
 let lastRequestAt = 0;
 let lastBBox: FuelBBox | null = null;
-let inFlight = false;
+/**
+ * Requests in progress, keyed by area. One global flag used to block EVERY
+ * other area while a slow request was pending (the server can take 10-20 s
+ * with its fallbacks), so the nearby stations never loaded. Per-area keys let
+ * the quick nearby fetch and the full view run side by side, like restaurants.
+ */
+const inFlight = new Set<string>();
+
+function areaKey(b: FuelBBox): string {
+  return [b.south, b.west, b.north, b.east].map((n) => n.toFixed(3)).join(",");
+}
+
+function area(b: FuelBBox): number {
+  return (b.north - b.south) * (b.east - b.west);
+}
 
 export function loadCachedGasStations(): CacheShape | null {
   try {
@@ -63,26 +77,32 @@ export async function fetchGasStations(
   bbox: FuelBBox,
   opts: { bypassThrottle?: boolean } = {},
 ): Promise<GasStation[] | null> {
-  if (inFlight) return null;
+  const key = areaKey(bbox);
+  if (inFlight.has(key)) return null;
   if (covers(lastBBox, bbox)) return loadCachedGasStations()?.stations ?? [];
   const now = Date.now();
   if (!opts.bypassThrottle && now - lastRequestAt < MIN_INTERVAL_MS) return null;
 
   lastRequestAt = now;
-  inFlight = true;
+  inFlight.add(key);
   try {
     const res = await trackPoiFetch("ESSENCE", () => getGasStations({ data: bbox }));
     if (!res.ok) throw new Error(res.error);
     const stations: GasStation[] = res.stations;
-    lastBBox = bbox;
     logEvent("gas-stations: fetched", "info", { count: stations.length }, "fuel-ok");
-    try {
-      localStorage.setItem(
-        CACHE_KEY,
-        JSON.stringify({ bbox, fetchedAt: Date.now(), stations } satisfies CacheShape),
-      );
-    } catch {
-      /* quota */
+    // Requests now overlap: only a box at least as large as the one already
+    // recorded may become the reference, otherwise the big view would be
+    // re-queried on every tick.
+    if (!lastBBox || area(bbox) >= area(lastBBox)) {
+      lastBBox = bbox;
+      try {
+        localStorage.setItem(
+          CACHE_KEY,
+          JSON.stringify({ bbox, fetchedAt: Date.now(), stations } satisfies CacheShape),
+        );
+      } catch {
+        /* quota */
+      }
     }
     return stations;
   } catch (err) {
@@ -90,6 +110,6 @@ export async function fetchGasStations(
     logError(err, { scope: "overpass-gas-stations" }, "fuel-fail");
     return null;
   } finally {
-    inFlight = false;
+    inFlight.delete(key);
   }
 }
