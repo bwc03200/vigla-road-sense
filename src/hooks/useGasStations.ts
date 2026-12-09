@@ -47,7 +47,9 @@ export function useGasStations(bbox: FuelBBox | null, zoom: number, enabled: boo
     setGasStations(all);
   };
 
-  const running = useRef(false);
+  // No global "running" guard here: a slow request for one view must never
+  // stop the next view from loading (restaurants work the same way). Requests
+  // are de-duplicated per area in lib/gas-stations.
   const tick = useRef<() => Promise<void>>(async () => {});
   tick.current = async () => {
     const { bbox: b, zoom: z, enabled: on } = latest.current;
@@ -55,31 +57,28 @@ export function useGasStations(bbox: FuelBBox | null, zoom: number, enabled: boo
       dlog("🟢 Fuel stations: hidden", { zoom: z, minZoom: MIN_ZOOM_FOR_GAS_STATIONS, filterActive: on });
       return;
     }
-    if (running.current) return;
-    running.current = true;
-    try {
-      const near = nearBBox(b);
-      const hasNear = useVigla.getState().gasStations.some((g) => inBox(g, near));
-      if (!hasNear) {
-        const quick = await fetchGasStations(near, { bypassThrottle: true });
-        if (quick?.length) merge(quick, b);
-      }
-      const rows = await fetchGasStations(b, { bypassThrottle: !hasNear });
-      if (rows) {
-        merge(rows.slice(0, FUEL_MARKER_CAP), b);
-        dlog("🟢 Fuel stations: visible at zoom", { zoom: z, count: rows.length, bounds: b });
-      }
-    } finally {
-      running.current = false;
+    const near = nearBBox(b);
+    const hasNear = useVigla.getState().gasStations.some((g) => inBox(g, near));
+    if (!hasNear) {
+      // Nothing around the view centre yet: nearby stations first, full view next.
+      const quick = await fetchGasStations(near, { bypassThrottle: true });
+      if (quick?.length) merge(quick, b);
+    }
+    const rows = await fetchGasStations(b, { bypassThrottle: !hasNear });
+    if (rows) {
+      merge(rows.slice(0, FUEL_MARKER_CAP), b);
+      dlog("🟢 Fuel stations: visible at zoom", { zoom: z, count: rows.length, bounds: b });
     }
   };
 
-  // React right away when the view moves (rounded to avoid jitter refetches).
+  // React to the view as restaurants do: rounded key (no jitter refetches),
+  // settled 300 ms after the last move so a drag fires one search.
   const key = bbox
     ? [bbox.south, bbox.west, bbox.north, bbox.east].map((v) => v.toFixed(2)).join(",")
     : "none";
   useEffect(() => {
-    void tick.current();
+    const id = window.setTimeout(() => void tick.current(), 300);
+    return () => window.clearTimeout(id);
   }, [key, enabled, zoom >= MIN_ZOOM_FOR_GAS_STATIONS]);
 
   useEffect(() => {
