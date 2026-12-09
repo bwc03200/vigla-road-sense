@@ -17,7 +17,7 @@ import { HazardMarker } from "@/components/vigla/HazardMarker";
 import { OfficialRadarCluster } from "@/components/vigla/OfficialRadarCluster";
 import { useTrafficSignals, MIN_ZOOM_FOR_SIGNALS } from "@/hooks/useTrafficSignals";
 import { useGasStations, MIN_ZOOM_FOR_GAS_STATIONS } from "@/hooks/useGasStations";
-import { GasStationMarkers } from "@/components/vigla/GasStationMarkers";
+import { GasStationCluster } from "@/components/vigla/GasStationCluster";
 import { GasStationPricePopup } from "@/components/vigla/GasStationPricePopup";
 import { useGasStationPrices } from "@/hooks/useGasStationPrices";
 import type { GasStation } from "@/types/vigla";
@@ -1152,7 +1152,7 @@ export function MapView() {
       ))}
 
       {!isFootMode && showGasStations && visibleGasStations.length > 0 && (
-        <GasStationMarkers stations={visibleGasStations} onSelect={openGasPopup} />
+        <GasStationCluster stations={visibleGasStations} onSelect={openGasPopup} />
       )}
       {!isFootMode && showOfficialRadars && <OfficialRadarCluster radars={nearbyOfficial} />}
       {showSignals && (
