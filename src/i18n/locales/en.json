@@ -670,6 +670,7 @@
     "voice": "Voice guidance"
   },
   "trip": {
+    "jamIn": "Jam in {{time}}",
     "home": "Home",
     "work": "Work",
     "define": "Set",

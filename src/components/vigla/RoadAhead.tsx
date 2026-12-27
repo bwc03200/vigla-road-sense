@@ -7,6 +7,7 @@ import { useFootModeStore } from "@/lib/foot-mode-store";
 import { matchAlongRoute } from "@/lib/route-index";
 import { loadTripSettings } from "@/lib/trip-costs";
 import { formatDistance } from "@/lib/geo";
+import { useTrafficJams } from "@/hooks/useTrafficJams";
 
 /** Length of road shown on the strip. */
 const WINDOW_M = 2000;
@@ -21,6 +22,8 @@ export function RoadAhead() {
   const moto = useVigla((s) => s.preferences.moto_mode);
   const foot = useFootModeStore((s) => s.isFootMode);
   const active = !!navigation && !navigation.arrived && !foot;
+
+  const jams = useTrafficJams(active);
 
   // Break reminder, every N hours of riding.
   const reminded = useRef(0);
@@ -54,7 +57,17 @@ export function RoadAhead() {
     return list.filter((e) => e.at > 0 && e.at <= WINDOW_M);
   }, [active, coords, signals, radars, hazards]);
 
+  // First point of a jam ahead; countdown at the trip's average pace.
+  const jam = useMemo(() => {
+    if (!active || !coords) return null;
+    return matchAlongRoute(coords, jams, 30)
+      .filter((m) => m.alongM > 0)
+      .sort((a, b) => a.alongM - b.alongM)[0];
+  }, [active, coords, jams]);
+
   if (!active || !navigation) return null;
+  const pace = navigation.distanceRemainingM / Math.max(1, navigation.durationRemainingS);
+  const jamS = jam ? Math.round(jam.alongM / Math.max(1, pace)) : 0;
   const turn = navigation.distanceToNextManeuverM;
   const left = navigation.distanceRemainingM;
   const all = [...events];
@@ -67,6 +80,14 @@ export function RoadAhead() {
       className={`pointer-events-none absolute left-3 right-16 z-[650] rounded-2xl bg-[#1f1438] px-3 py-2 text-white shadow-lg ${moto ? "bottom-36" : "bottom-4"}`}
       aria-label={t("trip.ahead")}
     >
+      {jam && (
+        <div className="mb-1 rounded-lg bg-red-600 px-2 py-1 text-center text-sm font-bold">
+          {t("trip.jamIn", {
+            time: jamS < 90 ? `${jamS} s` : `${Math.round(jamS / 60)} min`,
+          })}
+          {jam.item.delayS >= 60 ? ` · +${Math.round(jam.item.delayS / 60)} min` : ""}
+        </div>
+      )}
       <div className="flex justify-between text-[11px] font-semibold text-[#cbbdf0]">
         <span>{t("trip.ahead")}</span>
         <span>{next != null ? formatDistance(next) : t("trip.clear")}</span>

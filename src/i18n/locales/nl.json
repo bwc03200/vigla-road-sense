@@ -670,6 +670,7 @@
     "voice": "Spraakbegeleiding"
   },
   "trip": {
+    "jamIn": "File over {{time}}",
     "home": "Thuis",
     "work": "Werk",
     "define": "Instellen",

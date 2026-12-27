@@ -670,6 +670,7 @@
     "voice": "Guidage vocal"
   },
   "trip": {
+    "jamIn": "Bouchon dans {{time}}",
     "home": "Domicile",
     "work": "Travail",
     "define": "Définir",
