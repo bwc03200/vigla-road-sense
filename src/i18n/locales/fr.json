@@ -670,6 +670,17 @@
     "voice": "Guidage vocal"
   },
   "trip": {
+    "home": "Domicile",
+    "work": "Travail",
+    "define": "Définir",
+    "set_home": "Adresse du domicile",
+    "set_work": "Adresse du travail",
+    "ahead": "Devant toi",
+    "clear": "Voie dégagée",
+    "pauses": "Rappel de pause",
+    "none": "Aucun",
+    "pauseCount": "Pauses conseillées sur ce trajet : {{n}}",
+    "pauseNow": "C'est le moment de faire une pause.",
     "moto": "Moto",
     "car": "Voiture",
     "withTolls": "Avec péage",

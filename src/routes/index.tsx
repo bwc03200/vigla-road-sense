@@ -36,6 +36,9 @@ import { DemoAlertModal } from "@/components/vigla/DemoAlertModal";
 
 import { BottomTabs, type Tab } from "@/components/vigla/BottomTabs";
 import { RoutePlanner } from "@/components/vigla/RoutePlanner";
+import { usePlacesStore } from "@/lib/places-store";
+import { Shortcuts } from "@/components/vigla/Shortcuts";
+import { RoadAhead } from "@/components/vigla/RoadAhead";
 import { ArrivalParking } from "@/components/vigla/ArrivalParking";
 import { NavigationOverlay, StartTripBar } from "@/components/vigla/NavigationOverlay";
 import { NavigationErrorBoundary } from "@/components/vigla/NavigationErrorBoundary";
@@ -214,8 +217,13 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
               <NavigationOverlay onReport={() => selectTab("report")} onHistory={() => selectTab("history")} />
             </NavigationErrorBoundary>
             <ArrivalParking />
+            <Shortcuts onOpen={() => setShowRoute(true)} />
+            <RoadAhead />
             {navActive && convoy && <ConvoyReactionBar userId={userId} />}
-            {showRoute && <RoutePlanner onClose={() => setShowRoute(false)} />}
+            {showRoute && <RoutePlanner onClose={() => {
+              setShowRoute(false);
+              usePlacesStore.getState().setIntent(null);
+            }} />}
             {geoError && <GeoErrorOverlay code={geoError} />}
             {resumePrompt.candidate && !navActive && !route && (
               <ResumeBanner

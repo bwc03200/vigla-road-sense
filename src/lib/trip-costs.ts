@@ -9,6 +9,7 @@ export interface TripSettings {
   vehicle: Vehicle;
   consumption: number; // L/100 km
   fuelPrice: number; // €/L
+  pauseEveryH: number; // 0 = no break reminder
 }
 
 const KEY = "vigla:trip-settings";
@@ -18,6 +19,7 @@ export function loadTripSettings(): TripSettings {
     vehicle: "moto",
     consumption: DEFAULT_CONSUMPTION.moto,
     fuelPrice: DEFAULT_FUEL_PRICE,
+    pauseEveryH: 0,
   };
   try {
     return { ...base, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };

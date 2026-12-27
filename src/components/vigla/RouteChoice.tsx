@@ -159,6 +159,28 @@ export function RouteChoice({ from, to, label, onPick, onUnavailable }: Props) {
           />
         </label>
       </div>
+      <div className="text-xs text-slate-500">
+        {t("trip.pauses")}
+        <div className="mt-1 grid grid-cols-3 gap-1 rounded-xl bg-slate-100 p-1">
+          {[0, 1.5, 2].map((h) => (
+            <button
+              key={h}
+              type="button"
+              className={pill(settings.pauseEveryH === h)}
+              onClick={() => update({ pauseEveryH: h })}
+            >
+              {h === 0 ? t("trip.none") : h === 1.5 ? "1h30" : "2h"}
+            </button>
+          ))}
+        </div>
+        {options && settings.pauseEveryH > 0 && (
+          <p className="mt-1">
+            {t("trip.pauseCount", {
+              n: Math.floor(options[selected].result.durationS / (settings.pauseEveryH * 3600)),
+            })}
+          </p>
+        )}
+      </div>
       <p className="text-xs text-slate-500">{t("trip.estimate")}</p>
       <button
         type="button"

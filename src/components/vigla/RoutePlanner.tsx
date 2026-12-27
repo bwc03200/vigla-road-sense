@@ -12,6 +12,7 @@ import { hazardLabel } from "@/lib/i18n-helpers";
 import { RouteChoice } from "@/components/vigla/RouteChoice";
 import { useFootModeStore } from "@/lib/foot-mode-store";
 import type { TripOption } from "@/lib/trip-options";
+import { usePlacesStore } from "@/lib/places-store";
 
 interface NominatimResult {
   place_id: number;
@@ -81,7 +82,25 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
     };
   }, [query, position, t]);
 
+  // Opened from a home / work shortcut.
+  const intent = usePlacesStore((s) => s.intent);
+  useEffect(() => {
+    if (intent?.type !== "go" || !position) return;
+    const { lat, lng, label } = intent.place;
+    usePlacesStore.getState().setIntent(null);
+    selectDestination({ place_id: 0, lat: String(lat), lon: String(lng), display_name: label });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [intent, position]);
   function selectDestination(r: NominatimResult) {
+    if (intent?.type === "set") {
+      usePlacesStore.getState().save(intent.slot, {
+        lat: parseFloat(r.lat),
+        lng: parseFloat(r.lon),
+        label: r.display_name,
+      });
+      onClose();
+      return;
+    }
     if (!position) return toast.error(t("hazard.report.gpsUnavailable"));
     const to: [number, number] = [parseFloat(r.lat), parseFloat(r.lon)];
     const next = { from: [position.lat, position.lng] as [number, number], to, label: r.display_name };
@@ -149,7 +168,7 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <Navigation className="h-4 w-4" />
             </div>
-            <h2 className="text-lg font-semibold text-slate-900">{t("route.planner")}</h2>
+            <h2 className="text-lg font-semibold text-slate-900">{intent?.type === "set" ? t(`trip.set_${intent.slot}`) : t("route.planner")}</h2>
           </div>
           <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("common.close")}>
             <X className="h-5 w-5" />

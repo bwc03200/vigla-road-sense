@@ -670,6 +670,17 @@
     "voice": "Spraakbegeleiding"
   },
   "trip": {
+    "home": "Thuis",
+    "work": "Werk",
+    "define": "Instellen",
+    "set_home": "Thuisadres",
+    "set_work": "Werkadres",
+    "ahead": "Voor je",
+    "clear": "Vrije baan",
+    "pauses": "Pauzeherinnering",
+    "none": "Geen",
+    "pauseCount": "Aanbevolen pauzes: {{n}}",
+    "pauseNow": "Tijd voor een pauze.",
     "moto": "Motor",
     "car": "Auto",
     "withTolls": "Met tol",

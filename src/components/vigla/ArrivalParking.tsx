@@ -126,7 +126,7 @@ export function ArrivalParking() {
       )}
 
       {!active && !route && spot && away > 30 && (
-        <div className="absolute left-3 right-16 bottom-20 z-[600] flex items-center gap-3 rounded-2xl bg-white p-3 shadow-lg">
+        <div className="absolute left-3 right-16 bottom-32 z-[600] flex items-center gap-3 rounded-2xl bg-white p-3 shadow-lg">
           <Bike className="h-5 w-5 shrink-0 text-[#6d28d9]" />
           <div className="min-w-0 flex-1">
             <div className="text-sm font-semibold text-slate-900">{t("trip.myVehicle")}</div>

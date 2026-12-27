@@ -670,6 +670,17 @@
     "voice": "Voice guidance"
   },
   "trip": {
+    "home": "Home",
+    "work": "Work",
+    "define": "Set",
+    "set_home": "Home address",
+    "set_work": "Work address",
+    "ahead": "Ahead",
+    "clear": "All clear",
+    "pauses": "Break reminder",
+    "none": "None",
+    "pauseCount": "Suggested breaks on this trip: {{n}}",
+    "pauseNow": "Time to take a break.",
     "moto": "Motorbike",
     "car": "Car",
     "withTolls": "With tolls",
