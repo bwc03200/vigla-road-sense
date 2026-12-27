@@ -7,7 +7,8 @@ import {
   haversine,
   projectOnPolyline,
 } from "@/lib/geo";
-import { buildRouteState, fetchOsrmRouteVia } from "@/lib/routing";
+import { buildRouteState } from "@/lib/routing";
+import { fetchRerouteVia } from "@/lib/trip-options";
 import { speak, cancelSpeech } from "@/lib/speech";
 import type { ActiveNavigation, RouteStep, RouteWaypoint } from "@/types/vigla";
 
@@ -469,8 +470,9 @@ export function useNavigationEngine() {
       ) {
         via.push([activeRoute.destination.lat, activeRoute.destination.lng]);
       }
-      fetchOsrmRouteVia(
+      fetchRerouteVia(
         [[currentPosition.lat, currentPosition.lng], ...via],
+        activeRoute.avoidTolls,
         controller.signal,
       )
         .then((result) => {
@@ -482,7 +484,7 @@ export function useNavigationEngine() {
             pending,
           );
           lastSegmentIdxRef.current = 0;
-          setRoute(newRoute);
+          setRoute({ ...newRoute, avoidTolls: activeRoute.avoidTolls });
           setNavigation({
             routeCoords: newRoute.coords,
             remainingCoords: newRoute.coords,

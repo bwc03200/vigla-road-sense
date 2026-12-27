@@ -668,5 +668,29 @@
     "proximity": "Distance to hazard",
     "arrival": "arrival",
     "voice": "Voice guidance"
+  },
+  "trip": {
+    "moto": "Motorbike",
+    "car": "Car",
+    "withTolls": "With tolls",
+    "noTolls": "No tolls",
+    "arrival": "arrival {{time}}",
+    "toll": "Toll ≈ €{{v}}",
+    "tollFree": "No toll",
+    "fuel": "Fuel ≈ €{{v}}",
+    "consumption": "Consumption (L/100 km)",
+    "fuelPrice": "Price per litre (€)",
+    "estimate": "Estimated costs: tolls and fuel are rough figures.",
+    "go": "Ride",
+    "whereToPark": "Where to park",
+    "parking": "Car park",
+    "motoParking": "Motorbike parking",
+    "noParking": "No parking found within 600 m.",
+    "parkingUnavailable": "Parking search unavailable.",
+    "paid": "Paid",
+    "free": "Free",
+    "places": "{{n}} spaces",
+    "myVehicle": "My vehicle",
+    "goThere": "Go there"
   }
 }

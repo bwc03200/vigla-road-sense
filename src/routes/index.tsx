@@ -36,6 +36,7 @@ import { DemoAlertModal } from "@/components/vigla/DemoAlertModal";
 
 import { BottomTabs, type Tab } from "@/components/vigla/BottomTabs";
 import { RoutePlanner } from "@/components/vigla/RoutePlanner";
+import { ArrivalParking } from "@/components/vigla/ArrivalParking";
 import { NavigationOverlay, StartTripBar } from "@/components/vigla/NavigationOverlay";
 import { NavigationErrorBoundary } from "@/components/vigla/NavigationErrorBoundary";
 import { CrashAlertOverlay } from "@/components/vigla/CrashAlertOverlay";
@@ -212,6 +213,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
               <StartTripBar />
               <NavigationOverlay onReport={() => selectTab("report")} onHistory={() => selectTab("history")} />
             </NavigationErrorBoundary>
+            <ArrivalParking />
             {navActive && convoy && <ConvoyReactionBar userId={userId} />}
             {showRoute && <RoutePlanner onClose={() => setShowRoute(false)} />}
             {geoError && <GeoErrorOverlay code={geoError} />}

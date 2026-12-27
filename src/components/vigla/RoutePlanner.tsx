@@ -9,6 +9,9 @@ import { formatDistance, haversine } from "@/lib/geo";
 import { buildRouteState, fetchOsrmRoute } from "@/lib/routing";
 import { RouteGenerator } from "@/components/vigla/RouteGenerator";
 import { hazardLabel } from "@/lib/i18n-helpers";
+import { RouteChoice } from "@/components/vigla/RouteChoice";
+import { useFootModeStore } from "@/lib/foot-mode-store";
+import type { TripOption } from "@/lib/trip-options";
 
 interface NominatimResult {
   place_id: number;
@@ -31,6 +34,11 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
   const [results, setResults] = useState<NominatimResult[]>([]);
   const [searching, setSearching] = useState(false);
   const [computing, setComputing] = useState(false);
+  const [pick, setPick] = useState<{
+    from: [number, number];
+    to: [number, number];
+    label: string;
+  } | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -73,20 +81,32 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
     };
   }, [query, position, t]);
 
-  async function selectDestination(r: NominatimResult) {
+  function selectDestination(r: NominatimResult) {
     if (!position) return toast.error(t("hazard.report.gpsUnavailable"));
-    const destLat = parseFloat(r.lat);
-    const destLng = parseFloat(r.lon);
-    setComputing(true);
+    const to: [number, number] = [parseFloat(r.lat), parseFloat(r.lon)];
+    const next = { from: [position.lat, position.lng] as [number, number], to, label: r.display_name };
     setResults([]);
+    // On foot there is nothing to compare: single route, as before.
+    if (useFootModeStore.getState().isFootMode) void computeRoute(next);
+    else setPick(next);
+  }
+
+  async function computeRoute(
+    target: { from: [number, number]; to: [number, number]; label: string },
+    chosen?: TripOption,
+    avoidTolls?: boolean,
+  ) {
+    setPick(null);
+    setComputing(true);
     try {
-      const result = await fetchOsrmRoute(position.lat, position.lng, destLat, destLng);
+      const result =
+        chosen?.result ?? (await fetchOsrmRoute(...target.from, ...target.to));
       const state = buildRouteState(
-        { lat: destLat, lng: destLng, label: r.display_name },
+        { lat: target.to[0], lng: target.to[1], label: target.label },
         result,
         hazards,
       );
-      setRoute(state);
+      setRoute({ ...state, avoidTolls });
       setQuery("");
       toast.success(t("route.computed"), {
         description: t("route.computedDesc", {
@@ -191,7 +211,13 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
               </button>
             </div>
 
-            {mode === "search" ? (
+            {pick ? (
+              <RouteChoice
+                {...pick}
+                onPick={(option, avoid) => void computeRoute(pick, option, avoid)}
+                onUnavailable={() => void computeRoute(pick)}
+              />
+            ) : mode === "search" ? (
               <>
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />

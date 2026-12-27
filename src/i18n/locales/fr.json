@@ -668,5 +668,29 @@
     "proximity": "Distance avant le danger",
     "arrival": "arrivée",
     "voice": "Guidage vocal"
+  },
+  "trip": {
+    "moto": "Moto",
+    "car": "Voiture",
+    "withTolls": "Avec péage",
+    "noTolls": "Sans péage",
+    "arrival": "arrivée {{time}}",
+    "toll": "Péage ≈ {{v}} €",
+    "tollFree": "Sans péage",
+    "fuel": "Carburant ≈ {{v}} €",
+    "consumption": "Conso (L/100 km)",
+    "fuelPrice": "Prix du litre (€)",
+    "estimate": "Coûts estimés : péage et carburant sont des ordres de grandeur.",
+    "go": "Rouler",
+    "whereToPark": "Où se garer",
+    "parking": "Parking",
+    "motoParking": "Parking moto",
+    "noParking": "Aucun parking trouvé à moins de 600 m.",
+    "parkingUnavailable": "Recherche de parking indisponible.",
+    "paid": "Payant",
+    "free": "Gratuit",
+    "places": "{{n}} places",
+    "myVehicle": "Mon véhicule",
+    "goThere": "Y aller"
   }
 }

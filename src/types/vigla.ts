@@ -98,6 +98,8 @@ export interface RouteState {
   legs: RouteLeg[];
   /** OSRM profile used for durationS/distanceM ("car" default, "foot" in foot mode). */
   profile?: "car" | "foot";
+  /** "No toll" trip: recalculations keep avoiding tolls. */
+  avoidTolls?: boolean;
   /** Foot-mode duplicates (seconds / meters) for the itinerary panel. */
   footDurationS?: number;
   footDistanceM?: number;

@@ -668,5 +668,29 @@
     "proximity": "Afstand tot het gevaar",
     "arrival": "aankomst",
     "voice": "Spraakbegeleiding"
+  },
+  "trip": {
+    "moto": "Motor",
+    "car": "Auto",
+    "withTolls": "Met tol",
+    "noTolls": "Zonder tol",
+    "arrival": "aankomst {{time}}",
+    "toll": "Tol ≈ € {{v}}",
+    "tollFree": "Geen tol",
+    "fuel": "Brandstof ≈ € {{v}}",
+    "consumption": "Verbruik (L/100 km)",
+    "fuelPrice": "Prijs per liter (€)",
+    "estimate": "Geschatte kosten: tol en brandstof zijn richtwaarden.",
+    "go": "Rijden",
+    "whereToPark": "Waar parkeren",
+    "parking": "Parking",
+    "motoParking": "Motorparking",
+    "noParking": "Geen parking gevonden binnen 600 m.",
+    "parkingUnavailable": "Parkeerzoeker niet beschikbaar.",
+    "paid": "Betalend",
+    "free": "Gratis",
+    "places": "{{n}} plaatsen",
+    "myVehicle": "Mijn voertuig",
+    "goThere": "Erheen"
   }
 }
