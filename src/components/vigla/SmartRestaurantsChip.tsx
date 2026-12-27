@@ -82,7 +82,7 @@ export function SmartRestaurantsChip({
       onTouchStart={(e) => e.stopPropagation()}
     >
       {!hasData && isLoading && (
-        <div className="pointer-events-none flex items-center gap-2 rounded-xl bg-[#FF8C00]/90 px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(255,140,0,0.3)]">
+        <div className="pointer-events-none flex items-center gap-2 rounded-xl bg-[#6d28d9]/90 px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(109,40,217,0.3)]">
           <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
           Recherche des restaurants…
         </div>
@@ -90,7 +90,7 @@ export function SmartRestaurantsChip({
 
       {hasData && (
         <div
-          className={`pointer-events-auto rounded-xl bg-[#FF8C00] px-5 py-3 text-white shadow-[0_4px_12px_rgba(255,140,0,0.3)] transition ${
+          className={`pointer-events-auto rounded-xl bg-[#6d28d9] px-5 py-3 text-white shadow-[0_4px_12px_rgba(109,40,217,0.3)] transition ${
             expanded ? "min-w-[260px] max-w-[300px]" : ""
           }`}
         >

@@ -55,7 +55,7 @@ export class NavigationErrorBoundary extends Component<Props, State> {
       <div className="pointer-events-auto absolute inset-x-0 top-0 z-[900] p-3">
         <div className="rounded-3xl bg-slate-900 p-4 text-white shadow-[0_16px_40px_rgba(15,23,42,0.35)]">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FF6B35]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#6d28d9]">
               <AlertTriangle className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">

@@ -80,7 +80,7 @@ export function PushNotificationsRow({ userId }: { userId: string }) {
         aria-pressed={enabled}
         aria-label={t("push.title")}
         className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition ${
-          enabled ? "bg-[#FF6B35]" : "bg-slate-300"
+          enabled ? "bg-[#6d28d9]" : "bg-slate-300"
         } ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
       >
         <span

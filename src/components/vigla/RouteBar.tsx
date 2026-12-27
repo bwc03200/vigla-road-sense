@@ -54,7 +54,7 @@ export function RouteBar({ moto = false }: { moto?: boolean }) {
             className="absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full transition-[top] duration-500"
             style={{
               top: `${progress * 100}%`,
-              background: moto ? "var(--moto-orange, #ff6a1a)" : "#FF6B35",
+              background: moto ? "var(--moto-orange, #6d28d9)" : "#6d28d9",
               boxShadow: "0 0 0 3px rgba(255,107,53,0.25)",
             }}
           />

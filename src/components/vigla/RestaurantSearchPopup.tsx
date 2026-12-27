@@ -16,7 +16,7 @@ export function RestaurantSearchPopup({
       <div className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-card/95 px-5 py-4 shadow-xl ring-1 ring-border backdrop-blur">
         <span
           aria-hidden="true"
-          className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-[#FF8C00] border-t-transparent"
+          className="h-5 w-5 shrink-0 animate-spin rounded-full border-2 border-[#6d28d9] border-t-transparent"
         />
         <span
           role="status"

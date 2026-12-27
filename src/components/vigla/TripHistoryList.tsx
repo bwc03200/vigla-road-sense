@@ -115,7 +115,7 @@ export function TripHistoryList({
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("tripHistory.searchPlaceholder")}
           aria-label={t("tripHistory.searchPlaceholder")}
-          className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm text-foreground outline-none focus:border-[#FF6B35]"
+          className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm text-foreground outline-none focus:border-[#6d28d9]"
         />
       </div>
 
@@ -131,7 +131,7 @@ export function TripHistoryList({
             className="rounded-2xl border border-border bg-card p-4 shadow-sm"
           >
             <div className="flex items-start justify-between gap-2">
-              <div className="text-xs font-semibold uppercase tracking-wide text-[#FF6B35]">
+              <div className="text-xs font-semibold uppercase tracking-wide text-[#6d28d9]">
                 {formatTripDate(new Date(trip.created_at).getTime(), i18n.language ?? "fr")}
               </div>
               <button
@@ -144,7 +144,7 @@ export function TripHistoryList({
                 <Star
                   className={
                     trip.is_favorite
-                      ? "h-5 w-5 fill-[#FF8C00] text-[#FF8C00]"
+                      ? "h-5 w-5 fill-[#6d28d9] text-[#6d28d9]"
                       : "h-5 w-5"
                   }
                 />

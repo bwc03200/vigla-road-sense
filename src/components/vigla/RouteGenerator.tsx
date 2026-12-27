@@ -97,7 +97,7 @@ export function RouteGenerator({ onDone }: { onDone: () => void }) {
               step={5}
               value={distance}
               onChange={(e) => setDistance(parseInt(e.target.value))}
-              className="w-full accent-[#FF6B35]"
+              className="w-full accent-[#6d28d9]"
             />
           </div>
 
@@ -110,7 +110,7 @@ export function RouteGenerator({ onDone }: { onDone: () => void }) {
                 onClick={() => setDirection("ALL")}
                 className={`col-span-3 rounded-xl border py-2 text-sm ${
                   direction === "ALL"
-                    ? "border-[#FF6B35] bg-orange-50 text-slate-900"
+                    ? "border-[#6d28d9] bg-violet-50 text-slate-900"
                     : "border-slate-200 text-slate-600"
                 }`}
               >
@@ -122,7 +122,7 @@ export function RouteGenerator({ onDone }: { onDone: () => void }) {
                   onClick={() => setDirection(c.id)}
                   className={`rounded-xl border py-2 text-xs ${
                     direction === c.id
-                      ? "border-[#FF6B35] bg-orange-50 text-slate-900"
+                      ? "border-[#6d28d9] bg-violet-50 text-slate-900"
                       : "border-slate-200 text-slate-600"
                   }`}
                 >
@@ -153,7 +153,7 @@ export function RouteGenerator({ onDone }: { onDone: () => void }) {
               disabled={busy}
               className="flex w-full items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:bg-slate-50 disabled:opacity-50"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-2xl">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-2xl">
                 🏔️
               </div>
               <div className="min-w-0 flex-1">

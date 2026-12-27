@@ -303,7 +303,7 @@ type PendingPick = { lat: number; lng: number; label: string | null };
 function pendingIcon() {
   return L.divIcon({
     className: "vigla-pending-icon",
-    html: `<div style="width:30px;height:30px;border-radius:50%;background:#FF6B35;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,23,42,.35),0 0 0 3px #ffffff;color:white;font-size:14px;">📍</div>`,
+    html: `<div style="width:30px;height:30px;border-radius:50%;background:#6d28d9;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,23,42,.35),0 0 0 3px #ffffff;color:white;font-size:14px;">📍</div>`,
     iconSize: [30, 30],
     iconAnchor: [15, 30],
   });
@@ -1093,7 +1093,7 @@ export function MapView() {
 
       {route && !navActive && (
         <>
-          <Polyline positions={route.coords} pathOptions={{ color: "#FF6B35", weight: 6, opacity: 0.85 }} />
+          <Polyline positions={route.coords} pathOptions={{ color: "#6d28d9", weight: 6, opacity: 0.85 }} />
           <Marker position={[route.destination.lat, route.destination.lng]} icon={destinationIcon()} />
           <FitRoute coords={route.coords} />
         </>
@@ -1109,7 +1109,7 @@ export function MapView() {
           {navigation.remainingCoords.length >= 2 && (
             <Polyline
               positions={navigation.remainingCoords}
-              pathOptions={sillaxeActive ? { className: "sillaxe-route", weight: 7, opacity: 0.95 } : { color: "#FF6B35", weight: 7, opacity: 0.95 }}
+              pathOptions={sillaxeActive ? { className: "sillaxe-route", weight: 7, opacity: 0.95 } : { color: "#6d28d9", weight: 7, opacity: 0.95 }}
             />
           )}
           <Marker position={[route.destination.lat, route.destination.lng]} icon={destinationIcon()} />
@@ -1242,7 +1242,7 @@ export function MapView() {
       <div className="pointer-events-none absolute inset-x-0 bottom-24 z-[860] flex justify-center px-4">
         <DockedBottom className="pointer-events-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_16px_40px_rgba(15,23,42,0.18)]">
           <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF6B35]/10 text-[#FF6B35]">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6d28d9]/10 text-[#6d28d9]">
               <MapPin className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">

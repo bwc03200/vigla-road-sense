@@ -68,7 +68,7 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
         <div className="min-w-0 flex-1">
           {nextHazard ? (
             <div key={nextHazard.label} className="vigla-topbar-alert flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-[#FF6B35]" />
+              <AlertTriangle className="h-5 w-5 shrink-0 text-[#6d28d9]" />
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold text-slate-900">
                   {nextHazard.label}

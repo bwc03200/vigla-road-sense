@@ -136,7 +136,7 @@ export function StartTripBar() {
                     <button
                       type="button"
                       aria-label={t("route.stops.add")}
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 text-white"
+                      className="flex h-6 w-6 items-center justify-center rounded-full bg-violet-500 text-white"
                       onClick={() =>
                         void addWaypoint({
                           name: stop.name,
@@ -261,7 +261,7 @@ export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => vo
     <div ref={topRef} className="pointer-events-none absolute inset-x-0 top-0 z-[700] flex flex-col gap-2 p-3 pb-0">
       <div className="pointer-events-auto rounded-2xl bg-slate-900 text-white shadow-[0_12px_32px_rgba(15,23,42,0.35)]">
         <div className="flex items-start gap-3 p-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FF6B35] text-white">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#6d28d9] text-white">
             <ManeuverIcon step={step} className="h-7 w-7" />
           </div>
           <div className="min-w-0 flex-1">

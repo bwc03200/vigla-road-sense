@@ -126,7 +126,7 @@ export function MotoNavigationOverlay({ onReport, onStop, onVoice, onHistory }: 
             aria-label={t("motoNav.reportHazard")}
             onClick={onReport}
             className="vigla-moto-alert pointer-events-auto flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-[0_8px_22px_rgba(255,106,26,0.55)] active:scale-95"
-            style={{ background: "var(--moto-orange, #ff6a1a)" }}
+            style={{ background: "var(--moto-orange, #6d28d9)" }}
           >
             <AlertTriangle className="h-7 w-7" strokeWidth={2.5} />
           </button>
@@ -148,7 +148,7 @@ export function MotoNavigationOverlay({ onReport, onStop, onVoice, onHistory }: 
         >
           <div
             className="flex h-16 w-16 shrink-0 items-center justify-center"
-            style={{ color: "var(--moto-orange, #ff6a1a)" }}
+            style={{ color: "var(--moto-orange, #6d28d9)" }}
           >
             <ArrowUp className="h-12 w-12" strokeWidth={2.6} />
           </div>
@@ -239,7 +239,7 @@ function MotoBadge({
         border: "1px solid var(--moto-line, #242830)",
         color:
           tone === "warn"
-            ? "var(--moto-orange-strong, #ff8a3d)"
+            ? "var(--moto-orange-strong, #a78bfa)"
             : "var(--moto-text-dim, #8b9299)",
       }}
     >

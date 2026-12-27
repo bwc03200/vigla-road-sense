@@ -55,7 +55,7 @@ export function PoiLayerToggles({ dark = false }: { dark?: boolean }) {
         className={`flex h-11 w-11 items-center justify-center rounded-full shadow-[0_8px_24px_rgba(15,23,42,0.18)] ring-1 transition active:scale-95 ${panelBg}`}
       >
         <Layers className="h-5 w-5" />
-        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF6B35] px-1 text-[10px] font-bold text-white">
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6d28d9] px-1 text-[10px] font-bold text-white">
           {activeCount}
         </span>
       </button>
@@ -78,11 +78,11 @@ export function PoiLayerToggles({ dark = false }: { dark?: boolean }) {
                 dark ? "hover:bg-white/5" : "hover:bg-slate-50"
               }`}
             >
-              <Icon className={`h-4 w-4 shrink-0 ${value ? "text-[#FF6B35]" : dark ? "text-slate-500" : "text-slate-400"}`} />
+              <Icon className={`h-4 w-4 shrink-0 ${value ? "text-[#6d28d9]" : dark ? "text-slate-500" : "text-slate-400"}`} />
               <span className="min-w-0 flex-1 truncate">{label}</span>
               <span
                 className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-                  value ? "bg-[#FF6B35]" : dark ? "bg-slate-700" : "bg-slate-300"
+                  value ? "bg-[#6d28d9]" : dark ? "bg-slate-700" : "bg-slate-300"
                 }`}
               >
                 <span

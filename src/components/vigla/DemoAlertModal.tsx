@@ -31,7 +31,7 @@ export function DemoAlertModal() {
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-6 backdrop-blur-sm">
       <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-[#e2313f]/30 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.25)]">
-        <div className="bg-gradient-to-r from-[#e2313f] to-[#FF6B35] p-6 text-white">
+        <div className="bg-gradient-to-r from-[#e2313f] to-[#6d28d9] p-6 text-white">
           <div className="mb-3 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
               <ShieldAlert className="h-6 w-6" />

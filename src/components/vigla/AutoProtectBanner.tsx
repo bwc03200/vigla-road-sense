@@ -36,7 +36,7 @@ export function AutoProtectBanner() {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-24 z-[850] flex justify-center px-3">
       <div className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl bg-slate-900 p-3 text-white shadow-[0_16px_40px_rgba(15,23,42,0.35)]">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF6B35]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6d28d9]">
           <Shield className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1 text-sm">
@@ -69,7 +69,7 @@ export function ProtectionBadge() {
   return (
     <div className="vigla-protection-badge pointer-events-none absolute inset-x-0 top-3 z-[500] flex justify-center px-3">
       <div className="pointer-events-auto flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-white shadow-[0_8px_24px_rgba(15,23,42,0.25)]">
-        <Shield className="h-4 w-4 text-[#FF6B35]" />
+        <Shield className="h-4 w-4 text-[#6d28d9]" />
         <span className="text-xs font-semibold uppercase tracking-widest">{t("autoProtect.badge")}</span>
         <span className="text-xs text-white/70">· {durMin} {t("common.min")}</span>
       </div>

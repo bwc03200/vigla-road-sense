@@ -45,10 +45,10 @@
 }
 
 :root {
-  --sillaxe-panel: #1c1c1e;
+  --sillaxe-panel: #2e1650;
   --sillaxe-text: #ffffff;
-  --sillaxe-muted: #98989f;
-  --sillaxe-accent: #0a84ff;
+  --sillaxe-muted: #cbbdf0;
+  --sillaxe-accent: #b794ff;
   --sillaxe-line: #ffffff26;
   --sillaxe-danger: #ff453a;
   --sillaxe-limit-bg: #ffffff;
@@ -62,10 +62,10 @@
   --card-foreground: oklch(0.20 0.03 250);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.20 0.03 250);
-  --primary: oklch(0.72 0.19 45);              /* #FF6B35 */
+  --primary: #6d28d9;
   --primary-foreground: oklch(1 0 0);
-  --primary-strong: oklch(0.55 0.18 40);       /* darker orange, AA on white */
-  --vigla-orange: #FF9500;
+  --primary-strong: #5b21b6;
+  --vigla-orange: #6d28d9;
 
   --secondary: oklch(0.95 0.01 250);
   --secondary-foreground: oklch(0.20 0.03 250);
@@ -77,8 +77,8 @@
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.90 0.01 250);
   --input: oklch(0.92 0.01 250);
-  --ring: oklch(0.72 0.19 45);
-  --danger: oklch(0.72 0.19 45);               /* #FF6B35 */
+  --ring: #6d28d9;
+  --danger: oklch(0.72 0.19 45);               /* #6d28d9 */
   --info: oklch(0.60 0.18 245);                /* #3B82F6 */
   --success: oklch(0.65 0.18 155);
 }
@@ -99,7 +99,7 @@ html { scroll-behavior: smooth; }
 
   /* Global keyboard focus indicator — visible ring for a11y. */
   :focus-visible {
-    outline: 2px solid #FF6B35;
+    outline: 2px solid #6d28d9;
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -144,7 +144,7 @@ html { scroll-behavior: smooth; }
 /* "Back to my position" during navigation is the one control that must be
    found at a glance. */
 .vigla-map-root .vigla-map-btn.vigla-ctl-resume {
-  background: #2563eb;
+  background: #6d28d9;
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.5);
 }
@@ -255,13 +255,13 @@ html { scroll-behavior: smooth; }
    ========================================================================= */
 
 .vigla-moto-mode {
-  --moto-bg: #0b0d10;
-  --moto-panel: #14171b;
-  --moto-orange: #ff6a1a;
-  --moto-orange-strong: #ff8a3d;
+  --moto-bg: #1f1438;
+  --moto-panel: #2e1650;
+  --moto-orange: #7c3aed;
+  --moto-orange-strong: #a78bfa;
   --moto-text: #eef1f4;
   --moto-text-dim: #8b9299;
-  --moto-line: #242830;
+  --moto-line: #4a3478;
   background-color: var(--moto-bg);
 }
 
@@ -307,7 +307,7 @@ html { scroll-behavior: smooth; }
   border-radius: 18px !important;
   font-weight: 700 !important;
   border: none !important;
-  box-shadow: 0 8px 22px rgba(255, 106, 26, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(109, 40, 217, 0.45) !important;
 }
 
 /* HUD TopBar — speed + status readout. Dark panel, generous rounding. */
@@ -494,7 +494,7 @@ html { scroll-behavior: smooth; }
 .sillaxe-itinerary-host { color: var(--foreground); }
 .sillaxe-itinerary-host > div { position: absolute; bottom: 220px; z-index: 710; }
 .sillaxe-signals { position: absolute; top: 105px; left: 80px; }
-.vigla-sillaxe-active .sillaxe-route { stroke: #FF6B35; }
+.vigla-sillaxe-active .sillaxe-route { stroke: #6d28d9; }
 .vigla-sillaxe-active .vigla-user-arrow { background: var(--sillaxe-accent) !important; }
 /* Prompt L: l'ancien bloc .vigla-sillaxe-active est remplacé par la
    disposition unifiée .vigla-moto-mode plus bas (mêmes positions au repos
@@ -622,3 +622,9 @@ html { scroll-behavior: smooth; }
   .vigla-moto-mode .sillaxe-speed-value { font-size: 24px; }
   .vigla-moto-mode .sillaxe-speed-unit { font-size: 9px; margin-top: 2px; }
 }
+
+/* Style violet : grande barre d'arrivée blanche, bandeau de virage plein. */
+.sillaxe-top.sillaxe-panel { background: var(--sillaxe-panel); border-radius: 22px; }
+.sillaxe-eta.sillaxe-panel { --sillaxe-text: #23123a; --sillaxe-muted: #5b5670; --sillaxe-accent: #6d28d9; --sillaxe-line: #23123a1f; background: #ffffff; color: var(--sillaxe-text); border-radius: 26px; }
+.sillaxe-eta.sillaxe-panel .sillaxe-round:not(.sillaxe-stop) { background: #f3eefe; }
+.sillaxe-eta.sillaxe-panel .sillaxe-stop { color: #ffffff; }

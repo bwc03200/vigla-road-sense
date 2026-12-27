@@ -61,7 +61,7 @@ export function EmergencyContactsScreen({ userId }: { userId: string }) {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-start gap-3">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6B35]" />
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" />
           <div className="flex-1 text-sm">
             <div className="font-semibold text-slate-900">{t("contacts.crashDetection")}</div>
             <p className="mt-1 text-xs text-slate-600">{t("contacts.crashDetectionDesc")}</p>
@@ -69,7 +69,7 @@ export function EmergencyContactsScreen({ userId }: { userId: string }) {
           <button
             onClick={() => setCrashEnabled(!crashEnabled)}
             className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              crashEnabled ? "bg-[#FF6B35]" : "bg-slate-300"
+              crashEnabled ? "bg-[#6d28d9]" : "bg-slate-300"
             }`}
             aria-label={t("contacts.toggleCrash")}
           >
@@ -92,7 +92,7 @@ export function EmergencyContactsScreen({ userId }: { userId: string }) {
           <button
             onClick={() => setVibrationEnabled(!vibrationEnabled)}
             className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              vibrationEnabled ? "bg-[#FF6B35]" : "bg-slate-300"
+              vibrationEnabled ? "bg-[#6d28d9]" : "bg-slate-300"
             }`}
             aria-label={t("contacts.toggleVibration")}
           >
@@ -116,7 +116,7 @@ export function EmergencyContactsScreen({ userId }: { userId: string }) {
               key={c.id}
               className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-[#FF6B35]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-100 text-[#6d28d9]">
                 {c.name.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">

@@ -15,7 +15,7 @@ const BASE_OPTIONS: {
   color: string;
 }[] = [
   { type: "radar_fixe", icon: Camera, color: "bg-danger" },
-  { type: "radar_mobile", icon: Radar, color: "bg-orange-500" },
+  { type: "radar_mobile", icon: Radar, color: "bg-violet-500" },
   { type: "accident", icon: Siren, color: "bg-red-500" },
   { type: "travaux", icon: Construction, color: "bg-amber-500" },
   { type: "obstacle", icon: TriangleAlert, color: "bg-yellow-500" },

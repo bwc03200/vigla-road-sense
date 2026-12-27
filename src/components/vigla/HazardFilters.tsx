@@ -38,13 +38,13 @@ export function HazardFilters() {
         aria-label={t("filters.button")}
         aria-expanded={open}
         aria-controls="vigla-hazard-filters-panel"
-        className="vigla-map-btn pointer-events-auto relative flex h-11 w-11 items-center justify-center rounded-full shadow-[0_4px_12px_rgba(15,23,42,0.18)] transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35] focus-visible:ring-offset-2"
+        className="vigla-map-btn pointer-events-auto relative flex h-11 w-11 items-center justify-center rounded-full shadow-[0_4px_12px_rgba(15,23,42,0.18)] transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d28d9] focus-visible:ring-offset-2"
       >
         <Filter className="h-5 w-5" aria-hidden="true" />
         {hasFilter && (
           <span
             aria-hidden="true"
-            className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#FF6B35] ring-2 ring-white"
+            className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#6d28d9] ring-2 ring-white"
           />
         )}
       </button>
@@ -64,7 +64,7 @@ export function HazardFilters() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label={t("common.close")}
-              className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35]"
+              className="flex h-6 w-6 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d28d9]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -74,7 +74,7 @@ export function HazardFilters() {
               type="button"
               onClick={() => setAll(!allOn)}
               aria-pressed={allOn}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35]"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d28d9]"
             >
               {allOn ? (
                 <>
@@ -131,9 +131,9 @@ function FilterChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B35] focus-visible:ring-offset-1 ${
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d28d9] focus-visible:ring-offset-1 ${
         active
-          ? "border-[#FF6B35] bg-[#FF6B35] text-white shadow-sm"
+          ? "border-[#6d28d9] bg-[#6d28d9] text-white shadow-sm"
           : "border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
       }`}
     >

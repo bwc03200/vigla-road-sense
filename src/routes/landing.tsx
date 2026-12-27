@@ -221,7 +221,7 @@ function LandingPage() {
                 >
                   <path
                     d="M20 300 C 60 220, 80 200, 120 140 S 180 60, 180 20"
-                    stroke="#FF6B35"
+                    stroke="#6d28d9"
                     strokeWidth="6"
                     strokeLinecap="round"
                   />

@@ -146,8 +146,8 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
               <span>{(route.distanceM / 1000).toFixed(1)} km</span>
               <span>{Math.round(route.durationS / 60)} {t("common.min")}</span>
             </div>
-            <div className="flex items-start gap-2 rounded-xl bg-orange-50 p-3 text-sm">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B35]" />
+            <div className="flex items-start gap-2 rounded-xl bg-violet-50 p-3 text-sm">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#6d28d9]" />
               <div>
                 <div className="font-semibold text-slate-900">
                   {t("route.hazardsOnRoute", { n: route.hazardIds.length })}

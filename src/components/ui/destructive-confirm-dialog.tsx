@@ -58,7 +58,7 @@ export function DestructiveConfirmDialog({
             className={cn(
               isDangerous
                 ? "bg-red-600 text-white hover:bg-red-700 focus:ring-red-600"
-                : "bg-[#FF6B35] text-white hover:bg-[#FF6B35]/90",
+                : "bg-[#6d28d9] text-white hover:bg-[#6d28d9]/90",
             )}
           >
             {confirmLabel}

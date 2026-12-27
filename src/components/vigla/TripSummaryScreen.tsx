@@ -46,7 +46,7 @@ export function TripSummaryScreen({
           className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl"
           style={
             motoMode
-              ? { background: "var(--moto-orange, #ff6a1a)", color: "#fff" }
+              ? { background: "var(--moto-orange, #6d28d9)", color: "#fff" }
               : undefined
           }
         >
@@ -81,7 +81,7 @@ export function TripSummaryScreen({
         <Button
           className="mt-6 h-12 w-full"
           onClick={onClose}
-          style={motoMode ? { background: "var(--moto-orange, #ff6a1a)", color: "#fff" } : undefined}
+          style={motoMode ? { background: "var(--moto-orange, #6d28d9)", color: "#fff" } : undefined}
         >
           {t("common.close")}
         </Button>
