@@ -1,3 +1,4 @@
+import { writeLastPosition } from "@/lib/last-position";
 import { useEffect } from "react";
 import { useVigla } from "@/lib/vigla-store";
 import { logError, logEvent } from "@/lib/logger";
@@ -98,6 +99,7 @@ export function useGeolocation() {
       watchId = navigator.geolocation.watchPosition(
         (pos) => {
           setGeoError(null);
+          writeLastPosition(pos.coords.latitude, pos.coords.longitude);
           setPosition(
             {
               lat: pos.coords.latitude,
@@ -135,6 +137,28 @@ export function useGeolocation() {
         },
       );
     };
+
+    // Quick first fix (a recent cached one is fine) so the map leaves its
+    // start view without waiting for the watch.
+    if (!useVigla.getState().position) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          if (useVigla.getState().position) return;
+          setGeoError(null);
+          setPosition(
+            {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              heading: pos.coords.heading ?? null,
+              timestamp: pos.timestamp,
+            },
+            pos.coords.speed,
+          );
+        },
+        () => {}, // the watch below reports errors
+        { enableHighAccuracy: false, maximumAge: 60_000, timeout: 8_000 },
+      );
+    }
 
     start();
     const onVisibility = () => start();
