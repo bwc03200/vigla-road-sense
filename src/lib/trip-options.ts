@@ -114,13 +114,17 @@ export function toTripOption(trip: Trip, profile: "car" | "foot"): TripOption {
 
 export async function fetchTripOptions(
   points: [number, number][],
-  opts: { avoidTolls?: boolean; vehicle?: Vehicle; foot?: boolean; alternates?: number },
+  opts: { avoidTolls?: boolean; vehicle?: Vehicle; foot?: boolean; alternates?: number; heading?: number | null },
   signal?: AbortSignal,
 ): Promise<TripOption[]> {
   const costing = opts.foot ? "pedestrian" : opts.vehicle === "car" ? "auto" : "motorcycle";
   const lang = (i18n.language || "fr").slice(0, 2);
   const body = {
-    locations: points.map(([lat, lon]) => ({ lat, lon })),
+    locations: points.map(([lat, lon], i) =>
+      i === 0 && opts.heading != null && Number.isFinite(opts.heading)
+        ? { lat, lon, heading: Math.round(opts.heading), heading_tolerance: 60 }
+        : { lat, lon },
+    ),
     costing,
     costing_options: opts.foot ? undefined : { [costing]: { use_tolls: opts.avoidTolls ? 0 : 1 } },
     alternates: opts.alternates ?? 0,

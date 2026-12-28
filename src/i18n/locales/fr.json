@@ -703,5 +703,21 @@
     "nearby_one": "{{count}} fast-food à proximité",
     "nearby_other": "{{count}} fast-foods à proximité",
     "more": "+{{count}} autres"
+  },
+  "navAhead": {
+    "areas": "Prochaines aires",
+    "services": "Aire de service",
+    "rest": "Aire de repos",
+    "fuel": "Carburant",
+    "food": "Restauration",
+    "toilets": "Toilettes",
+    "others": "Autres itinéraires",
+    "current": "Itinéraire actuel",
+    "searching": "Recherche d'autres itinéraires…",
+    "none": "Pas de meilleure route à proposer.",
+    "failed": "Recherche indisponible pour le moment.",
+    "stops": "Indisponible quand le trajet contient des étapes.",
+    "toll": "Péage",
+    "take": "Prendre cet itinéraire"
   }
 }

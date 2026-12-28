@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDistance, formatSpeed } from "@/lib/geo";
 import { cancelSpeech } from "@/lib/speech";
 import { isVigilanceInRange, vigilanceProgress, VIGILANCE_DURATION_MS } from "@/lib/navigation-hud";
+import { AlternativeRoutes } from "@/components/vigla/AlternativeRoutes";
 import { useHudInset } from "@/lib/hud-insets";
 import type { RouteMilestone } from "@/hooks/useRouteMilestones";
 import type { ActiveNavigation, RouteStep, SpeedUnit } from "@/types/vigla";
@@ -153,6 +154,7 @@ export function NavigationETABar({ navigation, eta, onStop, onVoice }: { navigat
     <div className="sillaxe-eta-cell"><strong key={Math.ceil(navigation.durationRemainingS / 60)} className="tabular-nums">{Math.max(0, Math.ceil(navigation.durationRemainingS / 60))}</strong><span>{t("common.min")}</span></div>
     <div className="sillaxe-eta-cell"><strong key={(navigation.distanceRemainingM / 1000).toFixed(1)} className="tabular-nums">{(Math.max(0, navigation.distanceRemainingM) / 1000).toFixed(1)}</strong><span>{t("common.km")}</span></div>
     <div className="sillaxe-eta-actions">
+      <AlternativeRoutes className="sillaxe-round inline-flex items-center justify-center" />
       <Button variant="ghost" size="icon" className="sillaxe-round sillaxe-voice" title={t("sillaxe.voice")} aria-label={t("sillaxe.voice")} aria-pressed={voice} onClick={() => { if (voice) cancelSpeech(); onVoice(); }}>{voice ? <Volume2 /> : <VolumeX />}</Button>
       <Button variant="ghost" size="icon" className="sillaxe-round sillaxe-stop" title={t("navigation.stop")} aria-label={t("navigation.stop")} onClick={onStop}><X /></Button>
     </div>

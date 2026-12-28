@@ -703,5 +703,21 @@
     "nearby_one": "{{count}} fast food nearby",
     "nearby_other": "{{count}} fast foods nearby",
     "more": "+{{count}} more"
+  },
+  "navAhead": {
+    "areas": "Next areas",
+    "services": "Service area",
+    "rest": "Rest area",
+    "fuel": "Fuel",
+    "food": "Food",
+    "toilets": "Toilets",
+    "others": "Other routes",
+    "current": "Current route",
+    "searching": "Looking for other routes…",
+    "none": "No other route to suggest.",
+    "failed": "Search unavailable right now.",
+    "stops": "Unavailable while the trip has stops.",
+    "toll": "Toll",
+    "take": "Take this route"
   }
 }

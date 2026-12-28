@@ -16,6 +16,8 @@ import { ManeuverIcon } from "@/components/vigla/NavigationHUD";
 import { savePreferences } from "@/hooks/usePreferences";
 import { useVigla } from "@/lib/vigla-store";
 import { useNavigationEngine } from "@/hooks/useNavigationEngine";
+import { RestAreasAhead } from "@/components/vigla/RestAreasAhead";
+import { AlternativeRoutes } from "@/components/vigla/AlternativeRoutes";
 import { useRouteStops } from "@/hooks/useRouteStops";
 import { useRouteWaypoint } from "@/hooks/useRouteWaypoint";
 import { formatDistance } from "@/lib/geo";
@@ -173,7 +175,7 @@ export function StartTripBar() {
 
 export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => void; onHistory?: () => void } = {}) {
   useNavigationEngine();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigation = useVigla((s) => s.navigation);
   const route = useVigla((s) => s.route);
   const position = useVigla((s) => s.position);
@@ -258,6 +260,7 @@ export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => vo
   return (
     <>
       <RouteBar />
+      <RestAreasAhead className="bottom-3 left-3" />
     <div ref={topRef} className="pointer-events-none absolute inset-x-0 top-0 z-[700] flex flex-col gap-2 p-3 pb-0">
       <div className="pointer-events-auto rounded-2xl bg-slate-900 text-white shadow-[0_12px_32px_rgba(15,23,42,0.35)]">
         <div className="flex items-start gap-3 p-4">
@@ -289,8 +292,18 @@ export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => vo
             <span>
               {formatDuration(navigation.durationRemainingS, t("common.min"))}
             </span>
+            <span className="mx-1 text-white/30">·</span>
+            <span className="font-medium text-white">
+              {t("trip.arrival", {
+                time: new Date(now + navigation.durationRemainingS * 1000).toLocaleTimeString(
+                  i18n.language,
+                  { hour: "2-digit", minute: "2-digit" },
+                ),
+              })}
+            </span>
           </div>
           <div className="flex items-center gap-2">
+            <AlternativeRoutes className="rounded-lg bg-white/10 p-2 text-white" />
             <TrafficSignalAhead />
             {navigation.recalculating && (
               <span className="flex items-center gap-1 text-white/70">

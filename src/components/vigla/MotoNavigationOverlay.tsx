@@ -11,6 +11,7 @@ import { RouteBar } from "@/components/vigla/RouteBar";
 import { HazardAlertBanner } from "@/components/vigla/HazardAlertBanner";
 import { useSpeedLimit } from "@/hooks/useRouteMilestones";
 import { ItineraryPanel } from "@/components/vigla/ItineraryPanel";
+import { RestAreasAhead } from "@/components/vigla/RestAreasAhead";
 import { useHudInset } from "@/lib/hud-insets";
 
 function pad2(n: number) {
@@ -82,6 +83,7 @@ export function MotoNavigationOverlay({ onReport, onStop, onVoice, onHistory }: 
         <NavigationETABar navigation={navigation} eta={eta} onStop={onStop} onVoice={onVoice} />
       </div>
       {itineraryOpen && <div className="sillaxe-itinerary-host"><ItineraryPanel /></div>}
+      <RestAreasAhead className="left-[80px] top-[150px]" />
       <div className="sillaxe-signals"><TrafficSignalAhead moto /></div>
     </div>;
   }

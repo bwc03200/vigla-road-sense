@@ -703,5 +703,21 @@
     "nearby_one": "{{count}} fastfoodzaak in de buurt",
     "nearby_other": "{{count}} fastfoodzaken in de buurt",
     "more": "+{{count}} meer"
+  },
+  "navAhead": {
+    "areas": "Volgende parkings",
+    "services": "Verzorgingsplaats",
+    "rest": "Rustplaats",
+    "fuel": "Brandstof",
+    "food": "Eten",
+    "toilets": "Toiletten",
+    "others": "Andere routes",
+    "current": "Huidige route",
+    "searching": "Andere routes zoeken…",
+    "none": "Geen andere route beschikbaar.",
+    "failed": "Zoeken is nu niet mogelijk.",
+    "stops": "Niet beschikbaar bij een rit met tussenstops.",
+    "toll": "Tol",
+    "take": "Deze route nemen"
   }
 }

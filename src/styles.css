@@ -628,3 +628,7 @@ html { scroll-behavior: smooth; }
 .sillaxe-eta.sillaxe-panel { --sillaxe-text: #23123a; --sillaxe-muted: #5b5670; --sillaxe-accent: #6d28d9; --sillaxe-line: #23123a1f; background: #ffffff; color: var(--sillaxe-text); border-radius: 26px; }
 .sillaxe-eta.sillaxe-panel .sillaxe-round:not(.sillaxe-stop) { background: #f3eefe; }
 .sillaxe-eta.sillaxe-panel .sillaxe-stop { color: #ffffff; }
+
+/* Three actions in the arrival bar: other routes, voice, stop. */
+.sillaxe-eta .sillaxe-eta-actions { gap: 4px; }
+.sillaxe-eta .sillaxe-eta-actions .sillaxe-round { width: 36px; height: 36px; min-width: 36px; min-height: 36px; }
