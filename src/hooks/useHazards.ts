@@ -39,7 +39,7 @@ export function useHazards() {
     }
 
     load();
-    const retry = setInterval(load, 30000);
+    const retry = setInterval(load, 120000);
 
     const channel = supabase
       .channel("hazard_reports")
