@@ -156,7 +156,7 @@ html { scroll-behavior: smooth; }
 }
 .vigla-map-root.vigla-nav-active:not(.vigla-moto-mode) .vigla-routebar {
   top: calc(var(--vigla-inset-top, 13rem) + 0.75rem + 3.25rem);
-  translate: none;
+  translate: 0 0 !important;
   transform: none;
 }
 .vigla-map-root.vigla-nav-active:not(.vigla-moto-mode) .vigla-chip-restaurants {

@@ -4,8 +4,10 @@ import { AlertTriangle, Signal } from "lucide-react";
 import { useVigla } from "@/lib/vigla-store";
 import { haversine, formatDistance, formatSpeed, speedUnitLabel } from "@/lib/geo";
 import { hazardLabel } from "@/lib/i18n-helpers";
-import { useSpeedLimit } from "@/hooks/useRouteMilestones";
+import { useRouteMilestones, useSpeedLimit } from "@/hooks/useRouteMilestones";
 import { ViglaLogo } from "./ViglaLogo";
+
+const RADAR_NOTICE_M = 500;
 
 export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
   const { t } = useTranslation();
@@ -31,6 +33,15 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
     }
     return best;
   }, [hazards, position, route]);
+
+  // A radar close ahead on the route must never read as "clear road".
+  const radarAhead = useRouteMilestones(15).find(
+    (m) => m.kind === "radar" && m.distanceM < RADAR_NOTICE_M,
+  );
+  const nextAlert =
+    radarAhead && (!nextHazard || radarAhead.distanceM < nextHazard.distance)
+      ? { label: t("hazard.types.radar_fixe"), distance: radarAhead.distanceM }
+      : nextHazard;
 
   if (navActive && !embedded) return null;
 
@@ -66,15 +77,15 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
         <div className={`w-px bg-slate-200 ${embedded ? "h-7" : "h-10"}`} />
 
         <div className="min-w-0 flex-1">
-          {nextHazard ? (
-            <div key={nextHazard.label} className="vigla-topbar-alert flex items-center gap-2">
+          {nextAlert ? (
+            <div key={nextAlert.label} className="vigla-topbar-alert flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 shrink-0 text-[#6d28d9]" />
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold text-slate-900">
-                  {nextHazard.label}
+                  {nextAlert.label}
                 </div>
                 <div className="text-xs text-slate-500">
-                  {t("map.in", { distance: formatDistance(nextHazard.distance) })}
+                  {t("map.in", { distance: formatDistance(nextAlert.distance) })}
                 </div>
               </div>
             </div>
