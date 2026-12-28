@@ -121,6 +121,7 @@
     "preciseTab": "Precise route",
     "generateTab": "Generate a ride",
     "searchPlaceholder": "Destination address or city",
+    "noAddress": "No address found: add the street name and town.",
     "gpsRequired": "GPS position required to compute a route.",
     "computed": "Route computed",
     "computedDesc": "{{km}} km · {{n}} hazard(s)",

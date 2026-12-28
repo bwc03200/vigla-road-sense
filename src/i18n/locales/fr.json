@@ -121,6 +121,7 @@
     "preciseTab": "Itinéraire précis",
     "generateTab": "Générer un trajet",
     "searchPlaceholder": "Adresse ou ville de destination",
+    "noAddress": "Aucune adresse trouvée : ajoute le nom de la rue et la ville.",
     "gpsRequired": "Position GPS requise pour calculer un itinéraire.",
     "computed": "Itinéraire calculé",
     "computedDesc": "{{km}} km · {{n}} zone(s) de danger",

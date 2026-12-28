@@ -12,14 +12,9 @@ import { hazardLabel } from "@/lib/i18n-helpers";
 import { RouteChoice } from "@/components/vigla/RouteChoice";
 import { useFootModeStore } from "@/lib/foot-mode-store";
 import type { TripOption } from "@/lib/trip-options";
+import { searchAddresses, type AddressResult } from "@/lib/address-search";
 import { usePlacesStore } from "@/lib/places-store";
 
-interface NominatimResult {
-  place_id: number;
-  display_name: string;
-  lat: string;
-  lon: string;
-}
 
 type Mode = "search" | "generate";
 
@@ -32,8 +27,9 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
 
   const [mode, setMode] = useState<Mode>("search");
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<NominatimResult[]>([]);
+  const [results, setResults] = useState<AddressResult[]>([]);
   const [searching, setSearching] = useState(false);
+  const [noMatch, setNoMatch] = useState(false);
   const [computing, setComputing] = useState(false);
   const [pick, setPick] = useState<{
     from: [number, number];
@@ -44,6 +40,7 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    setNoMatch(false);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     if (query.trim().length < 3) {
       setResults([]);
@@ -55,20 +52,9 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
       abortRef.current = ctrl;
       setSearching(true);
       try {
-        const url = new URL("https://nominatim.openstreetmap.org/search");
-        url.searchParams.set("q", query);
-        url.searchParams.set("format", "json");
-        url.searchParams.set("limit", "6");
-        url.searchParams.set("addressdetails", "0");
-        url.searchParams.set("countrycodes", "fr,be");
-        url.searchParams.set("accept-language", "fr,nl");
-        const res = await fetch(url.toString(), {
-          signal: ctrl.signal,
-          headers: { Accept: "application/json" },
-        });
-        if (!res.ok) throw new Error("nominatim");
-        const data = (await res.json()) as NominatimResult[];
-        setResults(data);
+        const found = await searchAddresses(query.trim(), position, ctrl.signal);
+        setResults(found);
+        setNoMatch(found.length === 0);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
           toast.error(t("route.serviceUnavailable"));
@@ -91,7 +77,7 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
     selectDestination({ place_id: 0, lat: String(lat), lon: String(lng), display_name: label });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [intent, position]);
-  function selectDestination(r: NominatimResult) {
+  function selectDestination(r: AddressResult) {
     if (intent?.type === "set") {
       usePlacesStore.getState().save(intent.slot, {
         lat: parseFloat(r.lat),
@@ -266,7 +252,10 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
                     ))}
                   </ul>
                 )}
-                {!position && (
+                {noMatch && !searching && (
+                  <p className="text-xs text-slate-500">{t("route.noAddress")}</p>
+                )}
+                {!position && intent?.type !== "set" && (
                   <p className="text-xs text-slate-500">{t("route.gpsRequired")}</p>
                 )}
               </>

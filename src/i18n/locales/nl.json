@@ -121,6 +121,7 @@
     "preciseTab": "Nauwkeurige route",
     "generateTab": "Rit genereren",
     "searchPlaceholder": "Adres of stad van bestemming",
+    "noAddress": "Geen adres gevonden: voeg de straatnaam en gemeente toe.",
     "gpsRequired": "GPS-positie vereist om een route te berekenen.",
     "computed": "Route berekend",
     "computedDesc": "{{km}} km · {{n}} gevarenzone(s)",
