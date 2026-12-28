@@ -51,7 +51,7 @@ import { SettingsScreen } from "@/components/vigla/SettingsScreen";
 import { PageNavigation } from "@/components/vigla/PageNavigation";
 import { usePreferences } from "@/hooks/usePreferences";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, LogOut, Navigation, Settings as SettingsIcon } from "lucide-react";
+import { AlertTriangle, LogOut, Navigation, Settings as SettingsIcon, X } from "lucide-react";
 import { ViglaLogo, ViglaSplash } from "@/components/vigla/ViglaLogo";
 import { formatDistance } from "@/lib/geo";
 
@@ -116,6 +116,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Tab>("map");
   const [showRoute, setShowRoute] = useState(false);
+  const [dismissedGeoError, setDismissedGeoError] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   function selectTab(next: Tab) {
     setShowSettings(false);
@@ -216,7 +217,9 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
             <ArrivalParking />
             {navActive && convoy && <ConvoyReactionBar userId={userId} />}
             {showRoute && <RoutePlanner onClose={() => setShowRoute(false)} />}
-            {geoError && <GeoErrorOverlay code={geoError} />}
+            {geoError && geoError !== dismissedGeoError && (
+              <GeoErrorBanner code={geoError} onDismiss={() => setDismissedGeoError(geoError)} />
+            )}
             {resumePrompt.candidate && !navActive && !route && (
               <ResumeBanner
                 label={resumePrompt.candidate.route.destination.label}
@@ -342,7 +345,7 @@ function ResumeBanner({
   );
 }
 
-function GeoErrorOverlay({ code }: { code: string }) {
+function GeoErrorBanner({ code, onDismiss }: { code: string; onDismiss: () => void }) {
   const { t } = useTranslation();
   const setGeoError = useVigla((s) => s.setGeoError);
   const msg =
@@ -365,14 +368,27 @@ function GeoErrorOverlay({ code }: { code: string }) {
   }
 
   return (
-    <div className="absolute inset-0 z-[800] flex items-center justify-center bg-background/95 p-6 backdrop-blur">
-      <div className="max-w-sm rounded-3xl border border-border bg-card p-6 text-center shadow-2xl">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-danger/15 text-danger">
-          <AlertTriangle className="h-7 w-7" />
+    <div className="pointer-events-none absolute inset-x-0 bottom-20 z-[800] flex justify-center px-4">
+      <div
+        role="alert"
+        className="pointer-events-auto w-full max-w-md rounded-2xl border border-border bg-card p-3 shadow-2xl"
+      >
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+          <div className="min-w-0 flex-1">
+            <h2 className="text-sm font-semibold text-foreground">{t("geoError.title")}</h2>
+            <p className="mt-0.5 text-xs text-muted-foreground">{msg}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onDismiss}
+            aria-label={t("geoError.close")}
+            className="-m-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground"
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
-        <h2 className="text-lg font-semibold text-foreground">{t("geoError.title")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{msg}</p>
-        <Button onClick={retry} className="mt-5 w-full h-12">
+        <Button onClick={retry} className="mt-2 h-11 w-full">
           {t("common.retry")}
         </Button>
       </div>

@@ -55,13 +55,17 @@
     },
     "report": {
       "title": "Een gevaarlijke zone melden",
-      "subtitle": "Eén tik stuurt de melding meteen naar je huidige GPS-positie.",
+      "subtitle": "Kies een gevaar en bevestig om het op uw huidige gps-positie te melden.",
       "sent": "Melding verzonden",
       "queued": "Melding offline opgeslagen",
       "synced": "{{count}} melding(en) gesynchroniseerd",
       "failed": "Melding mislukt",
       "gpsUnavailable": "GPS-positie niet beschikbaar",
-      "loginRequired": "Meld je aan om te melden"
+      "loginRequired": "Meld je aan om te melden",
+      "confirmTitle": "“{{type}}” melden?",
+      "confirmText": "De melding wordt op uw huidige positie geplaatst.",
+      "cancel": "Annuleren",
+      "send": "Versturen"
     },
     "popup": {
       "reported": "Gemeld {{age}}",
@@ -393,7 +397,8 @@
     "title": "Locatie niet beschikbaar",
     "denied": "Locatietoegang geweigerd. Sta het toe in je browser.",
     "unsupported": "Je toestel ondersteunt geen locatie.",
-    "unavailable": "Je locatie kan niet worden bepaald."
+    "unavailable": "Je locatie kan niet worden bepaald.",
+    "close": "Sluiten"
   },
   "autoProtect": {
     "title": "Het lijkt erop dat je rijdt",
@@ -692,5 +697,11 @@
     "places": "{{n}} plaatsen",
     "myVehicle": "Mijn voertuig",
     "goThere": "Erheen"
+  },
+  "restaurants": {
+    "searching": "Restaurants zoeken…",
+    "nearby_one": "{{count}} fastfoodzaak in de buurt",
+    "nearby_other": "{{count}} fastfoodzaken in de buurt",
+    "more": "+{{count}} meer"
   }
 }

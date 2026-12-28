@@ -6,6 +6,16 @@ import { supabase } from "@/integrations/supabase/client";
 import { saveGuestHazard } from "@/lib/guest-hazards";
 import { useVigla } from "@/lib/vigla-store";
 import { hazardLabel } from "@/lib/i18n-helpers";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { enqueueHazard } from "@/lib/offline-hazard-queue";
 import { MOTO_HAZARD_TYPES, type HazardType } from "@/types/vigla";
 
@@ -39,6 +49,7 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
   const online = useVigla((s) => s.online);
   const motoMode = useVigla((s) => s.preferences.moto_mode);
   const [pending, setPending] = useState<HazardType | null>(null);
+  const [selected, setSelected] = useState<HazardType | null>(null);
   const options = motoMode ? [...BASE_OPTIONS, ...MOTO_OPTIONS] : BASE_OPTIONS;
   void MOTO_HAZARD_TYPES;
 
@@ -107,7 +118,7 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
       {options.map(({ type, icon: Icon, color }) => (
         <button
           key={type}
-          onClick={() => report(type)}
+          onClick={() => setSelected(type)}
           disabled={pending !== null}
           className="group flex min-h-[96px] flex-col items-center justify-center gap-2 rounded-2xl bg-card p-4 ring-1 ring-border transition active:scale-95 disabled:opacity-50"
         >
@@ -121,6 +132,22 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
           <span className="text-sm font-medium text-foreground">{hazardLabel(type)}</span>
         </button>
       ))}
+      <AlertDialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
+        <AlertDialogContent className="z-[1300]">
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {selected && t("hazard.report.confirmTitle", { type: hazardLabel(selected) })}
+            </AlertDialogTitle>
+            <AlertDialogDescription>{t("hazard.report.confirmText")}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="gap-2">
+            <AlertDialogCancel className="h-14 text-base">{t("hazard.report.cancel")}</AlertDialogCancel>
+            <AlertDialogAction className="h-14 text-base" onClick={() => selected && report(selected)}>
+              {t("hazard.report.send")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
