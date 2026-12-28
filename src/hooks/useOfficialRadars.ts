@@ -98,6 +98,18 @@ export function useOfficialRadars() {
     }
 
     async function load() {
+      // Cache de moins de 7 jours : pas de retéléchargement depuis la base.
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        const last = Number(localStorage.getItem(REFRESH_KEY) ?? 0);
+        if (cached && Date.now() - last < REFRESH_INTERVAL_MS) {
+          const rows = JSON.parse(cached) as OfficialRadar[];
+          if (rows.length > 0) {
+            setOfficialRadars(rows);
+            return;
+          }
+        }
+      } catch {}
       try {
         const rows = await fetchRadars();
         if (cancelled) return;

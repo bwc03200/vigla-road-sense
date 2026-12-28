@@ -12,6 +12,7 @@ import { buildRouteState, fetchOsrmRoute } from "@/lib/routing";
 import { vibrateConfirm } from "@/lib/haptics";
 import { UserMarker } from "@/components/vigla/UserMarker";
 import { MapControls, ROUTE_FIT_PADDING } from "@/components/vigla/MapControls";
+import { readLastPosition } from "@/lib/last-position";
 import { PoiLayerToggles } from "@/components/vigla/PoiLayerToggles";
 import { HazardMarker } from "@/components/vigla/HazardMarker";
 import { OfficialRadarCluster } from "@/components/vigla/OfficialRadarCluster";
@@ -611,7 +612,13 @@ export function MapView() {
   }, [showFastfoods, visibleFastfoods.length, fastfoods.length, viewport?.zoom, signalBBox]);
 
 
-  const center: [number, number] = position ? [position.lat, position.lng] : [48.8566, 2.3522];
+  // Initial view only (FollowUser takes over on the first fix): current fix,
+  // else last known one, else the whole of France rather than a random city.
+  const [lastKnown] = useState(readLastPosition);
+  const center: [number, number] = position
+    ? [position.lat, position.lng]
+    : (lastKnown ?? [46.6, 2.45]);
+  const initialZoom = position || lastKnown ? 15 : 6;
   const navActive = !!navigation && !navigation.arrived;
 
   // Smart proximity alerts: POIs entering the 300 m ring during active nav.
@@ -1050,7 +1057,7 @@ export function MapView() {
   return (
     <>
     <MapStage expanded={navActive}>
-    <MapContainer center={center} zoom={15} zoomControl={false} attributionControl={false} className="h-full w-full">
+    <MapContainer center={center} zoom={initialZoom} zoomControl={false} attributionControl={false} className="h-full w-full">
       <ViewportTracker onChange={setViewport} />
 
       <InteractionTracker />

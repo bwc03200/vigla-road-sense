@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { FastfoodPOI } from "@/types/fastfoods";
 import { haversine, formatDistance } from "@/lib/geo";
 import { dlog } from "@/lib/debug";
@@ -31,6 +32,7 @@ export function SmartRestaurantsChip({
   onSelect,
   userPosition,
 }: SmartRestaurantsChipProps) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const sorted = useMemo(() => {
     if (!userPosition) return pois;
@@ -84,7 +86,7 @@ export function SmartRestaurantsChip({
       {!hasData && isLoading && (
         <div className="pointer-events-none flex items-center gap-2 rounded-xl bg-[#6d28d9]/90 px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(109,40,217,0.3)]">
           <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-          Recherche des restaurants…
+          {t("restaurants.searching")}
         </div>
       )}
 
@@ -109,7 +111,7 @@ export function SmartRestaurantsChip({
             className="flex w-full items-center gap-2 text-left text-sm font-bold active:scale-[0.98]"
           >
             <span aria-hidden="true">🍔</span>
-            <span className="flex-1">{count} FastFoods nearby</span>
+            <span className="flex-1">{t("restaurants.nearby", { count })}</span>
             {isLoading && <span className="text-[10px] font-normal opacity-75">…</span>}
           </button>
 
@@ -146,7 +148,7 @@ export function SmartRestaurantsChip({
               })}
               {extra > 0 && (
                 <li className="border-t border-white/30 py-1.5 text-xs opacity-80">
-                  +{extra} more
+                  {t("restaurants.more", { count: extra })}
                 </li>
               )}
             </ul>
@@ -160,7 +162,7 @@ export function SmartRestaurantsChip({
           onClick={onRetry}
           className="pointer-events-auto rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 shadow-sm active:scale-95"
         >
-          Réessayer
+          {t("common.retry")}
         </button>
       )}
     </div>

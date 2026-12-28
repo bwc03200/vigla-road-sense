@@ -55,13 +55,17 @@
     },
     "report": {
       "title": "Signaler une zone",
-      "subtitle": "Un appui envoie immédiatement le signalement à votre position GPS actuelle.",
+      "subtitle": "Choisissez un danger, puis confirmez l'envoi à votre position GPS actuelle.",
       "sent": "Signalement envoyé",
       "queued": "Signalement enregistré hors ligne",
       "synced": "{{count}} signalement(s) synchronisé(s)",
       "failed": "Signalement échoué",
       "gpsUnavailable": "Position GPS indisponible",
-      "loginRequired": "Connectez-vous pour signaler"
+      "loginRequired": "Connectez-vous pour signaler",
+      "confirmTitle": "Signaler « {{type}} » ?",
+      "confirmText": "Le signalement sera placé à votre position actuelle.",
+      "cancel": "Annuler",
+      "send": "Envoyer"
     },
     "popup": {
       "reported": "Signalé {{age}}",
@@ -393,7 +397,8 @@
     "title": "Géolocalisation requise",
     "denied": "L'accès à votre position est refusé. Autorisez la géolocalisation dans les réglages du navigateur (icône de cadenas dans la barre d'adresse), puis réessayez.",
     "unsupported": "Votre navigateur ne prend pas en charge la géolocalisation. Essayez Chrome, Safari ou Firefox à jour.",
-    "unavailable": "Position GPS momentanément indisponible. Vérifiez que le GPS est activé."
+    "unavailable": "Position GPS momentanément indisponible. Vérifiez que le GPS est activé.",
+    "close": "Fermer"
   },
   "autoProtect": {
     "title": "On dirait que tu roules",
@@ -705,5 +710,11 @@
     "places": "{{n}} places",
     "myVehicle": "Mon véhicule",
     "goThere": "Y aller"
+  },
+  "restaurants": {
+    "searching": "Recherche des restaurants…",
+    "nearby_one": "{{count}} fast-food à proximité",
+    "nearby_other": "{{count}} fast-foods à proximité",
+    "more": "+{{count}} autres"
   }
 }
