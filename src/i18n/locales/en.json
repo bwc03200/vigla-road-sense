@@ -55,13 +55,17 @@
     },
     "report": {
       "title": "Report a hazard",
-      "subtitle": "One tap immediately sends the report to your current GPS position.",
+      "subtitle": "Pick a hazard, then confirm to send it at your current GPS position.",
       "sent": "Report sent",
       "queued": "Report saved offline",
       "synced": "{{count}} report(s) synced",
       "failed": "Report failed",
       "gpsUnavailable": "GPS position unavailable",
-      "loginRequired": "Sign in to report"
+      "loginRequired": "Sign in to report",
+      "confirmTitle": "Report “{{type}}”?",
+      "confirmText": "The report will be placed at your current position.",
+      "cancel": "Cancel",
+      "send": "Send"
     },
     "popup": {
       "reported": "Reported {{age}}",
@@ -393,7 +397,8 @@
     "title": "Location required",
     "denied": "Access to your location was denied. Allow geolocation in your browser settings (padlock icon in the address bar), then retry.",
     "unsupported": "Your browser does not support geolocation. Try a recent Chrome, Safari or Firefox.",
-    "unavailable": "GPS position temporarily unavailable. Check that GPS is enabled."
+    "unavailable": "GPS position temporarily unavailable. Check that GPS is enabled.",
+    "close": "Close"
   },
   "autoProtect": {
     "title": "Looks like you're driving",
@@ -692,5 +697,11 @@
     "places": "{{n}} spaces",
     "myVehicle": "My vehicle",
     "goThere": "Go there"
+  },
+  "restaurants": {
+    "searching": "Searching for restaurants…",
+    "nearby_one": "{{count}} fast food nearby",
+    "nearby_other": "{{count}} fast foods nearby",
+    "more": "+{{count}} more"
   }
 }
