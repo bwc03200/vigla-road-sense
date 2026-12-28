@@ -62,6 +62,8 @@ export interface OfficialRadar {
 }
 
 export interface RouteStep {
+  /** Road number taken after the manoeuvre, e.g. "D 1075". */
+  ref?: string;
   instruction: string;
   distanceMeters: number;
   maneuverType: string;

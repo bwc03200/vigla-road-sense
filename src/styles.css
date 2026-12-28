@@ -430,7 +430,12 @@ html { scroll-behavior: smooth; }
 .sillaxe-panel { background: color-mix(in srgb, var(--sillaxe-panel) 72%, transparent); border: 1px solid var(--sillaxe-line); box-shadow: var(--sillaxe-shadow); border-radius: 16px; backdrop-filter: blur(20px) saturate(180%); animation: apple-fade-in .4s cubic-bezier(.65,0,.35,1) both; }
 .sillaxe-top { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; max-width: 620px; margin: auto; min-height: 88px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: auto; }
 .sillaxe-maneuver { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.sillaxe-turn-icon { width: 42px; height: 42px; flex-shrink: 0; color: var(--sillaxe-accent); }
+.sillaxe-turn-icon { width: 42px; height: 42px; flex-shrink: 0; color: inherit; }
+.sillaxe-turn-wrap { position: relative; display: flex; flex-shrink: 0; color: var(--sillaxe-accent); }
+.sillaxe-exit { position: absolute; right: -4px; bottom: -6px; min-width: 20px; border-radius: 10px; background: #6d28d9; color: #fff; font-size: 13px; text-align: center; }
+.sillaxe-turn-bar { height: 5px; margin-top: 4px; border-radius: 9px; overflow: hidden; background: var(--sillaxe-line); }
+.sillaxe-turn-bar span { display: block; height: 100%; transition: width .3s ease-out; }
+.sillaxe-ref { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 4px; background: #facc15; color: #111; font-weight: 800; }
 .sillaxe-turn-distance { color: var(--sillaxe-accent); font-size: 30px; font-weight: 800; line-height: 1.1; }
 .sillaxe-road { font-size: 13px; font-weight: 650; margin-top: 5px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .sillaxe-top-actions { display: flex; flex-direction: column; align-items: center; font-size: 12px; flex-shrink: 0; }

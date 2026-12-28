@@ -1,3 +1,4 @@
+import { turnProgress, turnTone } from "@/lib/turn-style";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigation, X, Flag, Loader2, SignalLow, Fuel, UtensilsCrossed, Plus } from "lucide-react";
@@ -265,10 +266,27 @@ export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => vo
             <ManeuverIcon step={step} className="h-7 w-7" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-lg font-bold leading-none tabular-nums text-[#FFB08A]">
+            <div
+              className="text-lg font-bold leading-none tabular-nums"
+              style={{ color: turnTone(navigation.distanceToNextManeuverM) }}
+            >
               {formatDistance(navigation.distanceToNextManeuverM)}
             </div>
+            <div className="mt-1 h-1 overflow-hidden rounded bg-white/15">
+              <div
+                className="h-full"
+                style={{
+                  width: `${turnProgress(navigation.distanceToNextManeuverM)}%`,
+                  background: turnTone(navigation.distanceToNextManeuverM),
+                }}
+              />
+            </div>
             <div className="mt-1 line-clamp-2 text-2xl font-bold leading-tight tracking-tight">
+              {step?.ref && (
+                <span className="mr-2 rounded bg-yellow-400 px-1.5 text-base text-slate-900">
+                  {step.ref}
+                </span>
+              )}
               {step?.instruction ?? t("navigation.followRoad")}
             </div>
           </div>

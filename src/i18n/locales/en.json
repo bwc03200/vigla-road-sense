@@ -670,6 +670,7 @@
     "voice": "Voice guidance"
   },
   "trip": {
+    "nextFuel": "Next fuel station",
     "jamIn": "Jam in {{time}}",
     "home": "Home",
     "work": "Work",

@@ -8,6 +8,7 @@ import { useVigla } from "@/lib/vigla-store";
 import { supabase } from "@/integrations/supabase/client";
 import { formatDistance, formatSpeed } from "@/lib/geo";
 import { cancelSpeech } from "@/lib/speech";
+import { turnProgress, turnTone } from "@/lib/turn-style";
 import { isVigilanceInRange, vigilanceProgress, VIGILANCE_DURATION_MS } from "@/lib/navigation-hud";
 import { useHudInset } from "@/lib/hud-insets";
 import type { RouteMilestone } from "@/hooks/useRouteMilestones";
@@ -42,10 +43,13 @@ export function NavigationTopBar({ navigation, eta, onStop }: { navigation: Acti
   const step = navigation.steps[navigation.currentStepIndex];
   const ref = useRef<HTMLDivElement | null>(null);
   useHudInset(ref, "top");
+  const distance = navigation.distanceToNextManeuverM;
+  const tone = turnTone(distance);
   return <div ref={ref} className="sillaxe-top sillaxe-panel" aria-label={t("sillaxe.itinerary")}>
-    <div className="sillaxe-maneuver"><ManeuverIcon step={step} /><div className="min-w-0">
-      <div className="sillaxe-turn-distance tabular-nums">{formatDistance(navigation.distanceToNextManeuverM)}</div>
-      <div className="sillaxe-road" title={step?.instruction}>{step?.instruction ?? t("navigation.followRoad")}</div>
+    <div className="sillaxe-maneuver flex-1"><span className="sillaxe-turn-wrap" style={{ color: tone }}><ManeuverIcon step={step} />{step?.exit ? <b className="sillaxe-exit">{step.exit}</b> : null}</span><div className="min-w-0 flex-1">
+      <div className="sillaxe-turn-distance tabular-nums" style={{ color: tone }}>{formatDistance(distance)}</div>
+      <div className="sillaxe-turn-bar"><span style={{ width: `${turnProgress(distance)}%`, background: tone }} /></div>
+      <div className="sillaxe-road" title={step?.instruction}>{step?.ref && <span className="sillaxe-ref">{step.ref}</span>}{step?.instruction ?? t("navigation.followRoad")}</div>
     </div></div>
     <div className="sillaxe-top-actions"><span className="tabular-nums">{eta}</span>
       <Button variant="ghost" size="icon" className="sillaxe-icon-button" title={t("navigation.stop")} aria-label={t("navigation.stop")} onClick={onStop}><X /></Button>

@@ -1,3 +1,4 @@
+import { roadRef } from "@/lib/turn-style";
 import type { HazardReport, RouteState, RouteStep } from "@/types/vigla";
 import { distanceToPolyline } from "./geo";
 import i18n from "@/i18n/i18n";
@@ -34,6 +35,7 @@ interface OsrmStep {
   duration?: number;
   maneuver: OsrmManeuver;
   name?: string;
+  ref?: string;
 }
 
 const ROUNDABOUT_TYPES = new Set(["roundabout", "rotary"]);
@@ -198,6 +200,8 @@ export async function fetchOsrmRouteVia(
       if (Number.isFinite(s.duration)) step.durationSeconds = s.duration;
       if (s.maneuver.modifier) step.modifier = s.maneuver.modifier;
       if (Number.isFinite(s.maneuver.exit)) step.exit = s.maneuver.exit;
+      const ref = roadRef(s.ref);
+      if (ref) step.ref = ref;
       steps.push(step);
     }
     legs.push({

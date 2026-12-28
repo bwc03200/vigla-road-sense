@@ -670,6 +670,7 @@
     "voice": "Guidage vocal"
   },
   "trip": {
+    "nextFuel": "Prochaine station",
     "jamIn": "Bouchon dans {{time}}",
     "home": "Domicile",
     "work": "Travail",

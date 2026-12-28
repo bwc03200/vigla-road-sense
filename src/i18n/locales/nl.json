@@ -670,6 +670,7 @@
     "voice": "Spraakbegeleiding"
   },
   "trip": {
+    "nextFuel": "Volgend tankstation",
     "jamIn": "File over {{time}}",
     "home": "Thuis",
     "work": "Werk",

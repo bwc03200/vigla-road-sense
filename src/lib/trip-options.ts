@@ -1,3 +1,4 @@
+import { roadRef } from "@/lib/turn-style";
 import i18n from "@/i18n/i18n";
 import type { RouteStep } from "@/types/vigla";
 import { fetchOsrmRouteVia, type OsrmRouteResult } from "@/lib/routing";
@@ -25,6 +26,7 @@ interface Maneuver {
   begin_shape_index: number;
   toll?: boolean;
   roundabout_exit_count?: number;
+  street_names?: string[];
 }
 interface Trip {
   legs: Array<{ shape: string; maneuvers: Maneuver[]; summary: { length: number; time: number } }>;
@@ -93,6 +95,8 @@ export function toTripOption(trip: Trip, profile: "car" | "foot"): TripOption {
       };
       if (modifier) step.modifier = modifier;
       if (m.roundabout_exit_count) step.exit = m.roundabout_exit_count;
+      const ref = roadRef(m.street_names);
+      if (ref) step.ref = ref;
       steps.push(step);
       if (m.toll) tollKm += m.length;
     }

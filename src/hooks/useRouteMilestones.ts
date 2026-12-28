@@ -1,3 +1,4 @@
+import { useRoadLimit } from "@/hooks/useRoadLimit";
 import { useMemo } from "react";
 import { useVigla } from "@/lib/vigla-store";
 import { polylineLength } from "@/lib/geo";
@@ -113,15 +114,15 @@ export function useRouteMilestones(limit = 5) {
 }
 
 /**
- * Enforced speed limit ahead, derived from the nearest official radar on the
- * active route (`official_radars.vitesse_controlee`). This is the only
- * reliable speed-limit data currently available in the app: there is no
- * per-road maxspeed source, so no limit is shown outside radar coverage.
+ * Speed limit: the current road's OpenStreetMap `maxspeed`, else the limit
+ * enforced by the nearest official radar ahead on the active route.
  */
 export function useSpeedLimit(): number | null {
   const milestones = useRouteMilestones(8);
-  return useMemo(() => {
+  const road = useRoadLimit();
+  const radarLimit = useMemo(() => {
     const radar = milestones.find((m) => m.kind === "radar" && m.speedLimit);
     return radar?.speedLimit ?? null;
   }, [milestones]);
+  return road ?? radarLimit;
 }
