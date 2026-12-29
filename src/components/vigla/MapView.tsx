@@ -12,6 +12,7 @@ import { buildRouteState, fetchOsrmRoute } from "@/lib/routing";
 import { vibrateConfirm } from "@/lib/haptics";
 import { useParkedStore } from "@/lib/parked-store";
 import { UserMarker } from "@/components/vigla/UserMarker";
+import { DarkBasemap } from "@/components/vigla/DarkBasemap";
 import { MapControls, ROUTE_FIT_PADDING } from "@/components/vigla/MapControls";
 import { readLastPosition } from "@/lib/last-position";
 import { PoiLayerToggles } from "@/components/vigla/PoiLayerToggles";
@@ -459,6 +460,7 @@ export function MapView() {
   const navigation = useVigla((s) => s.navigation);
   const convoyMembers = useVigla((s) => s.convoyMembers);
   const mapTheme = useVigla((s) => s.preferences.map_theme);
+  const [vectorReady, setVectorReady] = useState(false);
   const motoMode = useVigla((s) => s.preferences.moto_mode);
   const autoRecenter = useVigla((s) => s.preferences.auto_recenter);
   const mapFollowsUser = useVigla((s) => s.mapFollowsUser);
@@ -1092,22 +1094,25 @@ export function MapView() {
     <>
     <MapStage expanded={navActive}>
     <div className={mapTheme === "dark" ? "vigla-map-dark contents" : "contents"}>
-    <MapContainer center={center} zoom={initialZoom} zoomControl={false} attributionControl={false} className="h-full w-full">
+    <MapContainer center={center} zoom={initialZoom} minZoom={2} maxZoom={21} zoomControl={false} attributionControl={false} className="h-full w-full">
       <ViewportTracker onChange={setViewport} />
 
       <InteractionTracker />
 
-      <TileLayer
-        key="osm"
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        subdomains={["a", "b", "c"]}
-        keepBuffer={tileKeepBuffer}
-        updateWhenIdle={saveData}
-        maxZoom={21}
-        maxNativeZoom={19}
-        minZoom={2}
-      />
+      {mapTheme === "dark" && <DarkBasemap onReady={setVectorReady} />}
+      {!(mapTheme === "dark" && vectorReady) && (
+        <TileLayer
+          key="osm"
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          subdomains={["a", "b", "c"]}
+          keepBuffer={tileKeepBuffer}
+          updateWhenIdle={saveData}
+          maxZoom={21}
+          maxNativeZoom={19}
+          minZoom={2}
+        />
+      )}
       <InvalidateOnResize />
       <MapRefCapture mapRef={mapRef} onMap={handleMapReady} />
       <MapInteractionBridge />
@@ -1228,7 +1233,7 @@ export function MapView() {
       target="_blank"
       rel="noreferrer"
     >
-      © OpenStreetMap
+      {mapTheme === "dark" && vectorReady ? "OpenFreeMap © OpenMapTiles " : ""}© OpenStreetMap
     </a>
     <MapControls
       map={mapInstance}
