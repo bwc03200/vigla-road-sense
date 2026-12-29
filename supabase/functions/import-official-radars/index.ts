@@ -10,6 +10,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
+const MIN_IMPORT_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -212,6 +214,26 @@ Deno.serve(async (req) => {
 
   try {
     console.log("[import-official-radars] start");
+
+    // Anti-abus : la fonction est publique, on limite à un import par 24 h.
+    const db = createClient(SUPABASE_URL, SERVICE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const since = new Date(Date.now() - MIN_IMPORT_INTERVAL_MS).toISOString();
+    const recent = await db
+      .from("official_radars")
+      .select("id", { count: "exact", head: true })
+      .gt("updated_at", since);
+    if (!recent.error && (recent.count ?? 0) > 0) {
+      const total = await db
+        .from("official_radars")
+        .select("id", { count: "exact", head: true });
+      console.log("[import-official-radars] skipped: imported recently");
+      return new Response(
+        JSON.stringify({ success: true, skipped: true, count: total.count ?? 0 }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
     const dataset = await findDataset();
     if (!dataset) throw new Error("Dataset radars introuvable sur data.gouv.fr");
     console.log("[import-official-radars] dataset:", dataset.id, dataset.title);
