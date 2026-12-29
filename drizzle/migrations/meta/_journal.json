@@ -8,6 +8,13 @@
       "when": 1798537611840,
       "tag": "0000_fix_hazard_vote_conflict_and_join_convoy",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798566506747,
+      "tag": "0001_hazard_direction_and_types",
+      "breakpoints": true
     }
   ]
 }
