@@ -8,7 +8,13 @@ export type HazardType =
   | "gravillons"
   | "chute_huile"
   | "animal_sauvage"
-  | "chaussee_deformee";
+  | "chaussee_deformee"
+  | "route_fermee"
+  | "patrouilleur"
+  | "meteo"
+  | "erreur_carte";
+
+export type ReportDirection = "same" | "opposite";
 
 export const MOTO_HAZARD_TYPES: HazardType[] = [
   "gravillons",
@@ -32,6 +38,8 @@ export interface HazardReport {
   denied_count: number;
   created_at: string;
   expires_at: string;
+  direction?: ReportDirection | null;
+  heading?: number | null;
 }
 
 export interface TripHistory {
@@ -136,6 +144,10 @@ export const HAZARD_LABELS: Record<HazardType, string> = {
   chute_huile: "Huile / carburant",
   animal_sauvage: "Animal sauvage",
   chaussee_deformee: "Chaussée déformée",
+  route_fermee: "Route fermée",
+  patrouilleur: "Patrouilleur",
+  meteo: "Météo dangereuse",
+  erreur_carte: "Erreur de carte",
 };
 
 export interface EmergencyContact {
@@ -253,6 +265,10 @@ export const HAZARD_FILTER_KEYS: HazardFilterKey[] = [
   "chute_huile",
   "animal_sauvage",
   "chaussee_deformee",
+  "route_fermee",
+  "patrouilleur",
+  "meteo",
+  "erreur_carte",
 ];
 
 export const DEFAULT_HAZARD_FILTERS: HazardFilters = {
@@ -266,6 +282,10 @@ export const DEFAULT_HAZARD_FILTERS: HazardFilters = {
   chute_huile: true,
   animal_sauvage: true,
   chaussee_deformee: true,
+  route_fermee: true,
+  patrouilleur: true,
+  meteo: true,
+  erreur_carte: true,
 };
 
 

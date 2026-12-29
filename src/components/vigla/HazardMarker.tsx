@@ -19,6 +19,10 @@ export const HAZARD_COLORS: Record<HazardType, string> = {
   chute_huile: "#4F46E5",
   animal_sauvage: "#16A34A",
   chaussee_deformee: "#B91C1C",
+  route_fermee: "#991B1B",
+  patrouilleur: "#CA8A04",
+  meteo: "#0369A1",
+  erreur_carte: "#64748B",
 };
 
 export const HAZARD_EMOJI: Record<HazardType, string> = {
@@ -32,6 +36,10 @@ export const HAZARD_EMOJI: Record<HazardType, string> = {
   chute_huile: "🛢️",
   animal_sauvage: "🦌",
   chaussee_deformee: "🕳️",
+  route_fermee: "⛔",
+  patrouilleur: "🦺",
+  meteo: "🌧️",
+  erreur_carte: "🗺️",
 };
 
 const VOTES_KEY = "vigla:hazard-votes";
@@ -127,6 +135,9 @@ function HazardMarkerImpl({ hazard }: { hazard: HazardReport }) {
               <span className="text-xs text-muted-foreground">
                 {t("hazard.popup.reported", { age: formatAge(hazard.created_at) })}
               </span>
+              {hazard.direction && (
+                <span className="text-xs text-muted-foreground">{t(`hazard.report.direction_${hazard.direction}`)}</span>
+              )}
             </div>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-muted-foreground">

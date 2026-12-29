@@ -51,7 +51,11 @@
       "gravillons": "Gravillons",
       "chute_huile": "Huile / carburant",
       "animal_sauvage": "Animal sauvage",
-      "chaussee_deformee": "Chaussée déformée"
+      "chaussee_deformee": "Chaussée déformée",
+      "route_fermee": "Route fermée",
+      "patrouilleur": "Patrouilleur",
+      "meteo": "Météo dangereuse",
+      "erreur_carte": "Erreur de carte"
     },
     "report": {
       "title": "Signaler une zone",
@@ -65,7 +69,10 @@
       "confirmTitle": "Signaler « {{type}} » ?",
       "confirmText": "Le signalement sera placé à votre position actuelle.",
       "cancel": "Annuler",
-      "send": "Envoyer"
+      "send": "Envoyer",
+      "direction_same": "Mon sens",
+      "direction_opposite": "Sens inverse",
+      "notYet": "Ce type n'est pas encore disponible."
     },
     "popup": {
       "reported": "Signalé {{age}}",

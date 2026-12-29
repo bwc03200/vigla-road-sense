@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Camera, Siren, Construction, TriangleAlert, Turtle, Radar, CircleDot, Droplet, PawPrint, AlertOctagon } from "lucide-react";
+import { Camera, Siren, Construction, TriangleAlert, Turtle, Radar, CircleDot, Droplet, PawPrint, AlertOctagon, Ban, HardHat, CloudRain, MapPinOff } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { insertHazard } from "@/lib/submit-hazard";
 import { saveGuestHazard } from "@/lib/guest-hazards";
 import { useVigla } from "@/lib/vigla-store";
 import { hazardLabel } from "@/lib/i18n-helpers";
@@ -17,7 +18,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { enqueueHazard } from "@/lib/offline-hazard-queue";
-import { MOTO_HAZARD_TYPES, type HazardType } from "@/types/vigla";
+import { MOTO_HAZARD_TYPES, type HazardType, type ReportDirection } from "@/types/vigla";
 
 const BASE_OPTIONS: {
   type: HazardType;
@@ -30,6 +31,10 @@ const BASE_OPTIONS: {
   { type: "travaux", icon: Construction, color: "bg-amber-500" },
   { type: "obstacle", icon: TriangleAlert, color: "bg-yellow-500" },
   { type: "ralentissement", icon: Turtle, color: "bg-info" },
+  { type: "route_fermee", icon: Ban, color: "bg-red-800" },
+  { type: "patrouilleur", icon: HardHat, color: "bg-yellow-600" },
+  { type: "meteo", icon: CloudRain, color: "bg-sky-700" },
+  { type: "erreur_carte", icon: MapPinOff, color: "bg-slate-500" },
 ];
 
 const MOTO_OPTIONS: {
@@ -50,6 +55,7 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
   const motoMode = useVigla((s) => s.preferences.moto_mode);
   const [pending, setPending] = useState<HazardType | null>(null);
   const [selected, setSelected] = useState<HazardType | null>(null);
+  const [direction, setDirection] = useState<ReportDirection>("same");
   const options = motoMode ? [...BASE_OPTIONS, ...MOTO_OPTIONS] : BASE_OPTIONS;
   void MOTO_HAZARD_TYPES;
 
@@ -63,7 +69,7 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
     const uid = sessionData.session?.user?.id;
     if (!uid) {
       try {
-        saveGuestHazard(type, position.lat, position.lng);
+        saveGuestHazard(type, position.lat, position.lng, direction);
         toast.success("Signalement enregistré sur cet appareil", { description: hazardLabel(type) });
         onReported?.();
       } catch {
@@ -73,40 +79,33 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
       return;
     }
 
-    // Offline: queue for later sync + optimistic local render.
-    if (!online || (typeof navigator !== "undefined" && !navigator.onLine)) {
-      enqueueHazard({
-        type,
-        latitude: position.lat,
-        longitude: position.lng,
-        reported_by: uid,
-      });
-      setPending(null);
-      toast.success(t("hazard.report.queued"), { description: hazardLabel(type) });
-      onReported?.();
-      return;
-    }
-
-    const { error } = await supabase.from("hazard_reports").insert({
+    const input = {
       type,
       latitude: position.lat,
       longitude: position.lng,
       reported_by: uid,
-      confidence_score: 1,
-    });
-    setPending(null);
-    if (error) {
-      // Network failed unexpectedly — fall back to queue instead of losing the report.
-      enqueueHazard({
-        type,
-        latitude: position.lat,
-        longitude: position.lng,
-        reported_by: uid,
-      });
+      direction,
+      heading: position.heading,
+    };
+    const queue = () => {
+      enqueueHazard(input);
+      setPending(null);
       toast.success(t("hazard.report.queued"), { description: hazardLabel(type) });
       onReported?.();
+    };
+
+    // Offline: queue for later sync + optimistic local render.
+    if (!online || (typeof navigator !== "undefined" && !navigator.onLine)) return queue();
+
+    const { error, unknownType } = await insertHazard(input);
+    if (unknownType) {
+      setPending(null);
+      toast.error(t("hazard.report.notYet"));
       return;
     }
+    // Network failed unexpectedly — fall back to queue instead of losing the report.
+    if (error) return queue();
+    setPending(null);
     toast.success(t("hazard.report.sent"), {
       description: hazardLabel(type),
     });
@@ -115,6 +114,19 @@ export function ReportGrid({ onReported }: { onReported?: () => void }) {
 
   return (
     <div className="grid grid-cols-2 gap-3 p-4">
+      <div className="col-span-2 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+        {(["same", "opposite"] as const).map((d) => (
+          <button
+            key={d}
+            type="button"
+            aria-pressed={direction === d}
+            onClick={() => setDirection(d)}
+            className={`h-11 rounded-lg text-sm font-semibold ${direction === d ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+          >
+            {t(`hazard.report.direction_${d}`)}
+          </button>
+        ))}
+      </div>
       {options.map(({ type, icon: Icon, color }) => (
         <button
           key={type}

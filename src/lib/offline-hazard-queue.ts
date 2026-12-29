@@ -1,6 +1,6 @@
-import { supabase } from "@/integrations/supabase/client";
+import { insertHazard } from "@/lib/submit-hazard";
 import { useVigla } from "@/lib/vigla-store";
-import type { HazardReport, HazardType } from "@/types/vigla";
+import type { HazardReport, HazardType, ReportDirection } from "@/types/vigla";
 import { logError } from "@/lib/logger";
 
 const QUEUE_KEY = "vigla:offline-hazard-queue";
@@ -11,6 +11,8 @@ export interface QueuedHazard {
   latitude: number;
   longitude: number;
   reported_by: string;
+  direction?: ReportDirection;
+  heading?: number | null;
   queuedAt: number;
 }
 
@@ -55,6 +57,7 @@ export function enqueueHazard(item: Omit<QueuedHazard, "tempId" | "queuedAt">) {
     latitude: item.latitude,
     longitude: item.longitude,
     reported_by: item.reported_by,
+    direction: item.direction,
     confidence_score: 1,
     confirmed_count: 0,
     denied_count: 0,
@@ -76,13 +79,8 @@ export async function syncQueuedHazards(): Promise<number> {
   const remaining: QueuedHazard[] = [];
   for (const item of q) {
     try {
-      const { error } = await supabase.from("hazard_reports").insert({
-        type: item.type,
-        latitude: item.latitude,
-        longitude: item.longitude,
-        reported_by: item.reported_by,
-        confidence_score: 1,
-      });
+      const { tempId: _tempId, queuedAt: _queuedAt, ...input } = item;
+      const { error } = await insertHazard(input);
       if (error) {
         remaining.push(item);
       } else {

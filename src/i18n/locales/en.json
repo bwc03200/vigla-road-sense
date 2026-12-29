@@ -51,7 +51,11 @@
       "gravillons": "Loose gravel",
       "chute_huile": "Oil / fuel spill",
       "animal_sauvage": "Wildlife",
-      "chaussee_deformee": "Damaged road"
+      "chaussee_deformee": "Damaged road",
+      "route_fermee": "Road closed",
+      "patrouilleur": "Road patrol",
+      "meteo": "Bad weather",
+      "erreur_carte": "Map error"
     },
     "report": {
       "title": "Report a hazard",
@@ -65,7 +69,10 @@
       "confirmTitle": "Report “{{type}}”?",
       "confirmText": "The report will be placed at your current position.",
       "cancel": "Cancel",
-      "send": "Send"
+      "send": "Send",
+      "direction_same": "My direction",
+      "direction_opposite": "Opposite direction",
+      "notYet": "This type is not available yet."
     },
     "popup": {
       "reported": "Reported {{age}}",

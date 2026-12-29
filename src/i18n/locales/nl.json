@@ -51,7 +51,11 @@
       "gravillons": "Losse steentjes",
       "chute_huile": "Olie op de weg",
       "animal_sauvage": "Wild dier",
-      "chaussee_deformee": "Beschadigd wegdek"
+      "chaussee_deformee": "Beschadigd wegdek",
+      "route_fermee": "Weg afgesloten",
+      "patrouilleur": "Wegpatrouille",
+      "meteo": "Gevaarlijk weer",
+      "erreur_carte": "Kaartfout"
     },
     "report": {
       "title": "Een gevaarlijke zone melden",
@@ -65,7 +69,10 @@
       "confirmTitle": "“{{type}}” melden?",
       "confirmText": "De melding wordt op uw huidige positie geplaatst.",
       "cancel": "Annuleren",
-      "send": "Versturen"
+      "send": "Versturen",
+      "direction_same": "Mijn richting",
+      "direction_opposite": "Tegenrichting",
+      "notYet": "Dit type is nog niet beschikbaar."
     },
     "popup": {
       "reported": "Gemeld {{age}}",
