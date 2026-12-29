@@ -53,7 +53,7 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
     <div className={wrapperClass}>
       <div className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-white px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.12)] ring-1 ring-slate-200">
         {!embedded && <ViglaLogo />}
-        <div className="flex flex-col items-center leading-none">
+        <div className={`flex flex-col items-center rounded-full leading-none ${overLimit ? "px-2 py-1 ring-2 ring-[#e2313f]" : ""}`}>
           <span
             className={`vigla-speed-value tabular-nums font-bold ${overLimit ? "vigla-speed-over text-[#e2313f]" : "text-slate-900"} ${embedded ? "text-[20px]" : "text-[32px]"}`}
             style={{

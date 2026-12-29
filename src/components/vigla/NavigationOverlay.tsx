@@ -262,8 +262,11 @@ export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => vo
     <div ref={topRef} className="pointer-events-none absolute inset-x-0 top-0 z-[700] flex flex-col gap-2 p-3 pb-0">
       <div className="pointer-events-auto rounded-2xl bg-slate-900 text-white shadow-[0_12px_32px_rgba(15,23,42,0.35)]">
         <div className="flex items-start gap-3 p-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#6d28d9] text-white">
+          <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#6d28d9] text-white">
             <ManeuverIcon step={step} className="h-7 w-7" />
+            {step?.exit ? (
+              <b className="absolute -bottom-1.5 -right-1.5 min-w-5 rounded-full bg-white px-1 text-center text-sm text-[#6d28d9]">{step.exit}</b>
+            ) : null}
           </div>
           <div className="min-w-0 flex-1">
             <div

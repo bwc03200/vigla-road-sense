@@ -676,6 +676,9 @@
     "voice": "Spraakbegeleiding"
   },
   "trip": {
+    "music": "Muziek",
+    "hideButtons": "Knoppen verbergen",
+    "showButtons": "Knoppen tonen",
     "nextRest": "Volgende rustplaats",
     "tools": "Rit",
     "tab_trip": "Bestemming",

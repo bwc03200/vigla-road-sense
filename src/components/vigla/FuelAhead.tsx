@@ -76,7 +76,7 @@ export function FuelAhead() {
 
   return (
     <div
-      className={`pointer-events-none absolute left-3 z-[640] flex w-[84px] flex-col items-center rounded-2xl bg-[#1f1438] px-2 py-2 text-white shadow-lg ${moto ? "top-80" : "top-72"}`}
+      className={`vigla-collapsible pointer-events-none absolute left-3 z-[640] flex w-[84px] flex-col items-center rounded-2xl bg-[#1f1438] px-2 py-2 text-white shadow-lg ${moto ? "top-80" : "top-72"}`}
       aria-label={t("trip.nextFuel")}
     >
       <Fuel className="h-5 w-5 text-[#b794ff]" />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Loader2, Plus, Share2, Split, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Loader2, Music, Plus, Share2, Split, X } from "lucide-react";
 import { useVigla } from "@/lib/vigla-store";
 import { useFootModeStore } from "@/lib/foot-mode-store";
 import { useRouteWaypoint } from "@/hooks/useRouteWaypoint";
@@ -13,6 +13,12 @@ import { formatDistance } from "@/lib/geo";
 import { mainRoad } from "@/lib/turn-style";
 import { AddressField } from "@/components/vigla/AddressField";
 import { ManeuverIcon } from "@/components/vigla/NavigationHUD";
+
+const MUSIC_APPS = [
+  ["Spotify", "https://open.spotify.com"],
+  ["Deezer", "https://www.deezer.com"],
+  ["YouTube Music", "https://music.youtube.com"],
+];
 
 type Tab = "trip" | "routes" | "steps";
 
@@ -46,6 +52,14 @@ export function TripTools() {
   const [options, setOptions] = useState<TripOption[] | null>(null);
   const [failed, setFailed] = useState(false);
   const active = !!navigation && !!route && !navigation.arrived && !foot;
+  const [compact, setCompact] = useState(false);
+  const [music, setMusic] = useState(false);
+
+  useEffect(() => {
+    if (!active) setCompact(false);
+    document.documentElement.classList.toggle("vigla-hud-compact", active && compact);
+    return () => document.documentElement.classList.remove("vigla-hud-compact");
+  }, [active, compact]);
 
   useEffect(() => {
     if (!open || tab !== "routes") return;
@@ -121,20 +135,42 @@ export function TripTools() {
   const action =
     "flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 text-sm font-semibold text-[#6d28d9]";
 
+  const round = "flex h-11 w-11 items-center justify-center rounded-full bg-[#1f1438] text-white shadow-lg";
+
   return (
     <>
       {!open && (
-        <button
-          type="button"
-          onClick={() => {
-            setTab("trip");
-            setAdding(false);
-            setOpen(true);
-          }}
-          className={`absolute left-3 z-[660] flex items-center gap-2 rounded-full bg-[#1f1438] px-4 py-3 text-sm font-bold text-white shadow-lg ${moto ? "bottom-56" : "bottom-24"}`}
-        >
-          <Split className="h-4 w-4 text-[#b794ff]" /> {t("trip.tools")}
-        </button>
+        <div className={`absolute left-3 z-[660] flex items-end gap-2 ${moto ? "bottom-56" : "bottom-24"}`}>
+          <button
+            type="button"
+            onClick={() => {
+              setTab("trip");
+              setAdding(false);
+              setMusic(false);
+              setOpen(true);
+            }}
+            className="flex h-11 items-center gap-2 rounded-full bg-[#1f1438] px-4 text-sm font-bold text-white shadow-lg"
+          >
+            <Split className="h-4 w-4 text-[#b794ff]" /> {t("trip.tools")}
+          </button>
+          <div className="relative">
+            {music && (
+              <div className="absolute bottom-full left-0 mb-2 w-40 overflow-hidden rounded-2xl bg-[#1f1438] text-sm font-semibold text-white shadow-lg">
+                {MUSIC_APPS.map(([name, url]) => (
+                  <a key={name} href={url} target="_blank" rel="noreferrer" onClick={() => setMusic(false)} className="block px-4 py-3">
+                    {name}
+                  </a>
+                ))}
+              </div>
+            )}
+            <button type="button" aria-label={t("trip.music")} aria-expanded={music} onClick={() => setMusic((v) => !v)} className={round}>
+              <Music className="h-5 w-5 text-[#b794ff]" />
+            </button>
+          </div>
+          <button type="button" aria-label={t(compact ? "trip.showButtons" : "trip.hideButtons")} aria-pressed={compact} onClick={() => setCompact((v) => !v)} className={round}>
+            {compact ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
+          </button>
+        </div>
       )}
       {open && (
         <div className="absolute inset-x-0 bottom-0 z-[900] flex max-h-[70%] flex-col rounded-t-3xl bg-white p-4 shadow-2xl">

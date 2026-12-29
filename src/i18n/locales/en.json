@@ -676,6 +676,9 @@
     "voice": "Voice guidance"
   },
   "trip": {
+    "music": "Music",
+    "hideButtons": "Hide buttons",
+    "showButtons": "Show buttons",
     "nextRest": "Next rest area",
     "tools": "Trip",
     "tab_trip": "Destination",

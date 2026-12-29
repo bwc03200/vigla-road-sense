@@ -46,7 +46,7 @@ export function PoiLayerToggles({ dark = false }: { dark?: boolean }) {
   const panelBg = dark ? "bg-[#14171b] text-slate-100 ring-[#2a2f36]" : "bg-white text-slate-900 ring-slate-200";
 
   return (
-    <div ref={ref} className="pointer-events-auto relative">
+    <div ref={ref} className="vigla-collapsible pointer-events-auto relative">
       <button
         type="button"
         aria-label={t("layers.title")}

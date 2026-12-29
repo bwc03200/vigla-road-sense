@@ -676,6 +676,9 @@
     "voice": "Guidage vocal"
   },
   "trip": {
+    "music": "Musique",
+    "hideButtons": "Masquer les boutons",
+    "showButtons": "Afficher les boutons",
     "nextRest": "Prochaine aire de repos",
     "tools": "Trajet",
     "tab_trip": "Destination",

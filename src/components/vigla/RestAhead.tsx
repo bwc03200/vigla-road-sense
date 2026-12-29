@@ -59,7 +59,7 @@ export function RestAhead() {
   const pace = navigation.distanceRemainingM / Math.max(1, navigation.durationRemainingS);
   return (
     <div
-      className={`pointer-events-none absolute z-[640] flex w-[84px] flex-col items-center rounded-2xl bg-[#1f1438] px-2 py-2 text-white shadow-lg ${moto ? "left-[6.5rem] top-80" : "left-3 top-[24.5rem]"}`}
+      className={`vigla-collapsible pointer-events-none absolute z-[640] flex w-[84px] flex-col items-center rounded-2xl bg-[#1f1438] px-2 py-2 text-white shadow-lg ${moto ? "left-[6.5rem] top-80" : "left-3 top-[24.5rem]"}`}
       aria-label={t("trip.nextRest")}
     >
       <Trees className="h-5 w-5 text-[#b794ff]" />
