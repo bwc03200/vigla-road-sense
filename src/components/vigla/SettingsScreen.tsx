@@ -9,6 +9,7 @@ import { useVigla } from "@/lib/vigla-store";
 import { savePreferences } from "@/hooks/usePreferences";
 import { supabase } from "@/integrations/supabase/client";
 import { deleteMyAccount } from "@/lib/account.functions";
+import { DrivingProfile } from "@/components/vigla/DrivingProfile";
 import { InstallSettingsRow } from "@/components/vigla/InstallPWA";
 import { PushNotificationsRow } from "@/components/vigla/PushNotificationsRow";
 import { refreshOfficialRadars } from "@/hooks/useOfficialRadars";
@@ -162,6 +163,10 @@ export function SettingsScreen({ userId, email, onBack, embedded = false }: Prop
           value={prefs.moto_mode}
           onChange={(v) => update("moto_mode", v)}
         />
+      </Section>
+
+      <Section title={t("trip.profile")}>
+        <DrivingProfile />
       </Section>
 
       <Section title={t("settings.sectionData")}>

@@ -15,3 +15,15 @@ export function roadRef(refs: string | string[] | undefined): string | undefined
   const list = Array.isArray(refs) ? refs : (refs ?? "").split(";");
   return list.map((r) => r.trim()).find((r) => /^[ADNMCE] ?\d+[a-z]?$/i.test(r));
 }
+
+/** Main road of a route ("A 10"): the numbered road driven the longest. */
+export function mainRoad(steps: { ref?: string; distanceMeters: number }[]): string | null {
+  const byRef = new Map<string, number>();
+  let total = 0;
+  for (const s of steps) {
+    total += s.distanceMeters;
+    if (s.ref) byRef.set(s.ref, (byRef.get(s.ref) ?? 0) + s.distanceMeters);
+  }
+  const [ref, m] = [...byRef].sort((a, b) => b[1] - a[1])[0] ?? [];
+  return ref && m !== undefined && m >= total * 0.15 ? ref : null;
+}

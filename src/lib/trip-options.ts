@@ -77,13 +77,17 @@ export function toTripOption(trip: Trip, profile: "car" | "foot"): TripOption {
   const coords: [number, number][] = [];
   const steps: RouteStep[] = [];
   let tollKm = 0;
-  for (const leg of trip.legs) {
+  for (const [legIndex, leg] of trip.legs.entries()) {
     const shape = decodePolyline6(leg.shape);
     for (const m of leg.maneuvers) {
-      const [type, modifier] = MANEUVER[m.type] ?? ["continue"];
+      let [type, modifier] = MANEUVER[m.type] ?? ["continue"];
+      // A stop along the way must not look like the end (or a new start) of the trip.
+      const viaArrive = type === "arrive" && legIndex < trip.legs.length - 1;
+      if (viaArrive || (type === "depart" && legIndex > 0)) [type, modifier] = ["continue", "straight"];
       const step: RouteStep = {
-        instruction:
-          type === "arrive"
+        instruction: viaArrive
+          ? i18n.t("trip.stopReached")
+          : type === "arrive"
             ? i18n.t("navigation.instructions.arriveAhead", {
                 defaultValue: i18n.t("navigation.instructions.arrive"),
               })

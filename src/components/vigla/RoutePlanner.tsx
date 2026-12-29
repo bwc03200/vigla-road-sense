@@ -6,14 +6,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useVigla } from "@/lib/vigla-store";
 import { formatDistance, haversine } from "@/lib/geo";
-import { buildRouteState, fetchOsrmRoute } from "@/lib/routing";
+import { buildRouteState, fetchOsrmRouteVia } from "@/lib/routing";
+import { startNavigationTo } from "@/lib/start-route";
+import { loadTripSettings } from "@/lib/trip-costs";
 import { RouteGenerator } from "@/components/vigla/RouteGenerator";
 import { hazardLabel } from "@/lib/i18n-helpers";
 import { RouteChoice } from "@/components/vigla/RouteChoice";
 import { useFootModeStore } from "@/lib/foot-mode-store";
 import type { TripOption } from "@/lib/trip-options";
 import { searchAddresses, type AddressResult } from "@/lib/address-search";
-import { usePlacesStore } from "@/lib/places-store";
+import { usePlacesStore, type Place } from "@/lib/places-store";
 
 
 type Mode = "search" | "generate";
@@ -35,7 +37,11 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
     from: [number, number];
     to: [number, number];
     label: string;
+    fromLabel?: string;
+    stops: Place[];
   } | null>(null);
+  const favorites = usePlacesStore((s) => s.favorites);
+  const recents = usePlacesStore((s) => s.recents);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -89,7 +95,7 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
     }
     if (!position) return toast.error(t("hazard.report.gpsUnavailable"));
     const to: [number, number] = [parseFloat(r.lat), parseFloat(r.lon)];
-    const next = { from: [position.lat, position.lng] as [number, number], to, label: r.display_name };
+    const next = { from: [position.lat, position.lng] as [number, number], to, label: r.display_name, stops: [] };
     setResults([]);
     // On foot there is nothing to compare: single route, as before.
     if (useFootModeStore.getState().isFootMode) void computeRoute(next);
@@ -97,21 +103,35 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
   }
 
   async function computeRoute(
-    target: { from: [number, number]; to: [number, number]; label: string },
+    target: NonNullable<typeof pick>,
     chosen?: TripOption,
     avoidTolls?: boolean,
   ) {
     setPick(null);
     setComputing(true);
     try {
+      const stops = target.stops.map((p): [number, number] => [p.lat, p.lng]);
       const result =
-        chosen?.result ?? (await fetchOsrmRoute(...target.from, ...target.to));
-      const state = buildRouteState(
-        { lat: target.to[0], lng: target.to[1], label: target.label },
-        result,
-        hazards,
-      );
-      setRoute({ ...state, avoidTolls });
+        chosen?.result ?? (await fetchOsrmRouteVia([target.from, ...stops, target.to]));
+      const destination = { lat: target.to[0], lng: target.to[1], label: target.label };
+      // Stops are kept as waypoints so that an off-route recalculation still goes through them.
+      const waypoints = stops.length
+        ? [...target.stops, destination].map((p, i) => ({
+            id: `trip-${Date.now()}-${i}`,
+            type: i === target.stops.length ? ("destination" as const) : ("poi" as const),
+            name: p.label,
+            lat: p.lat,
+            lon: p.lng,
+          }))
+        : [];
+      usePlacesStore.getState().addRecent(destination);
+      const state = buildRouteState(destination, result, hazards, waypoints);
+      // Immediate start only makes sense from where the phone is, on wheels.
+      if (loadTripSettings().startNow && !target.fromLabel && result.profile !== "foot") {
+        startNavigationTo(destination, result, { waypoints, avoidTolls });
+      } else {
+        setRoute({ ...state, avoidTolls });
+      }
       setQuery("");
       toast.success(t("route.computed"), {
         description: t("route.computedDesc", {
@@ -219,6 +239,17 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
             {pick ? (
               <RouteChoice
                 {...pick}
+                onStops={(stops) => setPick({ ...pick, stops })}
+                onFrom={(p) => setPick({ ...pick, from: [p.lat, p.lng], fromLabel: p.label })}
+                onSwap={() =>
+                  setPick({
+                    from: pick.to,
+                    fromLabel: pick.label,
+                    to: pick.from,
+                    label: pick.fromLabel ?? t("trip.myPosition"),
+                    stops: [...pick.stops].reverse(),
+                  })
+                }
                 onPick={(option, avoid) => void computeRoute(pick, option, avoid)}
                 onUnavailable={() => void computeRoute(pick)}
               />
@@ -247,6 +278,28 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
                           className="w-full px-4 py-3 text-left text-sm text-slate-800 transition hover:bg-slate-50 disabled:opacity-50"
                         >
                           {r.display_name}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {query.trim().length < 3 && (favorites.length > 0 || recents.length > 0) && (
+                  <ul className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                    {[
+                      ...favorites.map((p) => ({ p, mark: "★" })),
+                      ...recents
+                        .filter((r) => !favorites.some((f) => f.label === r.label))
+                        .map((p) => ({ p, mark: "🕘" })),
+                    ].map(({ p, mark }) => (
+                      <li key={mark + p.label}>
+                        <button
+                          onClick={() =>
+                            selectDestination({ place_id: p.label, lat: String(p.lat), lon: String(p.lng), display_name: p.label })
+                          }
+                          className="flex w-full gap-2 px-4 py-3 text-left text-sm text-slate-800"
+                        >
+                          <span aria-hidden>{mark}</span>
+                          <span className="min-w-0 flex-1 truncate">{p.label}</span>
                         </button>
                       </li>
                     ))}

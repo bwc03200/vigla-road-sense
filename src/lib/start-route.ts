@@ -6,8 +6,12 @@ import type { RouteState } from "@/types/vigla";
 export function startNavigationTo(
   destination: RouteState["destination"],
   result: OsrmRouteResult,
+  extra?: Pick<RouteState, "waypoints" | "avoidTolls">,
 ) {
-  const state = buildRouteState(destination, result, useVigla.getState().hazards);
+  const state = {
+    ...buildRouteState(destination, result, useVigla.getState().hazards, extra?.waypoints),
+    avoidTolls: extra?.avoidTolls,
+  };
   useVigla.setState({
     route: state,
     footModeSteps: result.profile === "foot" ? state.steps : [],

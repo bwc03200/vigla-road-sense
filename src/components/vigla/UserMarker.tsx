@@ -1,6 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useMap } from "react-leaflet";
 import L from "leaflet";
+import { loadTripSettings } from "@/lib/trip-costs";
+
+// Top views, pointing north like the arrow.
+const CURSOR_SVG = {
+  moto: '<svg viewBox="0 0 28 28" width="28" height="28"><rect x="11" y="3" width="6" height="22" rx="3" fill="#6d28d9" stroke="#fff" stroke-width="2"/><rect x="5" y="9" width="18" height="3" rx="1.5" fill="#1f1438" stroke="#fff"/></svg>',
+  car: '<svg viewBox="0 0 28 28" width="28" height="28"><rect x="7" y="2" width="14" height="24" rx="5" fill="#6d28d9" stroke="#fff" stroke-width="2"/><rect x="10" y="8" width="8" height="5" rx="1.5" fill="#fff"/></svg>',
+};
 
 interface Props {
   lat: number;
@@ -51,10 +58,15 @@ export function UserMarker({ lat, lng, heading }: Props) {
   // Create the Leaflet marker once.
   useEffect(() => {
     mountedRef.current = true;
+    const cursorHtml = () => {
+      const c = loadTripSettings().cursor;
+      return c === "arrow" ? '<div class="vigla-user-arrow"></div>' : CURSOR_SVG[c];
+    };
+    const glyph = cursorHtml();
     const icon = L.divIcon({
       className: "vigla-user-icon",
       html: `<div class="vigla-user-inner" style="transform: rotate(0deg);">
-               <div class="vigla-user-arrow"></div>
+               ${glyph}
              </div>`,
       iconSize: [28, 28],
       iconAnchor: [14, 14],
@@ -65,6 +77,12 @@ export function UserMarker({ lat, lng, heading }: Props) {
     innerRef.current = (m.getElement()?.querySelector(
       ".vigla-user-inner",
     ) as HTMLDivElement) ?? null;
+
+    // The map stays mounted while the profile is edited.
+    const onSettings = () => {
+      if (innerRef.current) innerRef.current.innerHTML = cursorHtml();
+    };
+    window.addEventListener("vigla:trip-settings", onSettings);
 
     const onZoomStart = () => {
       zoomingRef.current = true;
@@ -105,6 +123,7 @@ export function UserMarker({ lat, lng, heading }: Props) {
       mountedRef.current = false;
       map.off("zoomstart", onZoomStart);
       map.off("zoomend", onZoomEnd);
+      window.removeEventListener("vigla:trip-settings", onSettings);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
