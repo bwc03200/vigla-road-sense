@@ -62,7 +62,7 @@ export async function fetchTrafficSignals(
 
   lastRequestAt = now;
   inFlight = true;
-  logEvent("traffic-signals: request", "info", { bbox }, "traffic-signals-req");
+  logEvent("traffic-signals: request", "info", undefined, "traffic-signals-req");
   try {
     // Routed through a server function: direct browser calls to Overpass are
     // blocked from the app origin (`TypeError: Failed to fetch`).
