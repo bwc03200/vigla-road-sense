@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Loader2, SquareParking, X, Footprints, Bike } from "lucide-react";
+import { Loader2, SquareParking, X, Footprints, Bike, NotebookPen } from "lucide-react";
 import { useVigla } from "@/lib/vigla-store";
 import { useFootModeStore } from "@/lib/foot-mode-store";
 import { useParkedStore } from "@/lib/parked-store";
+import { LandmarkSheet } from "@/components/vigla/LandmarkSheet";
 import { getParking } from "@/lib/parking.functions";
 import type { ParkingSpot } from "@/lib/parking.server";
 import { fetchOsrmRoute } from "@/lib/routing";
@@ -32,6 +33,7 @@ export function ArrivalParking() {
   const [spots, setSpots] = useState<ParkingSpot[] | null>(null);
   const [busy, setBusy] = useState(false);
   const walkingBack = useRef(false);
+  const [describing, setDescribing] = useState(false);
 
   const active = !!navigation && !navigation.arrived;
   const approaching = active && !isFootMode && navigation.distanceRemainingM < APPROACH_M;
@@ -47,9 +49,21 @@ export function ArrivalParking() {
   useEffect(() => {
     if (walkingBack.current && !active) {
       walkingBack.current = false;
+      // Arrived on foot (not just cancelled): the vehicle is found.
+      if (useVigla.getState().navigation?.arrived) {
+        toast.success(t("trip.found"));
+        clear();
+      }
       useFootModeStore.getState().setFootMode(false);
     }
-  }, [active]);
+  }, [active, clear, t]);
+
+  function saveSpot() {
+    if (!position) return void toast.error(t("hazard.report.gpsUnavailable"));
+    park(position.lat, position.lng);
+    toast.success(t("trip.spotSaved"));
+    setDescribing(true);
+  }
 
   async function openSheet() {
     if (!route) return;
@@ -125,14 +139,48 @@ export function ArrivalParking() {
         </button>
       )}
 
-      {!active && !route && spot && away > 30 && (
-        <div className="absolute left-3 right-16 bottom-32 z-[600] flex items-center gap-3 rounded-2xl bg-white p-3 shadow-lg">
+      {!active && !route && !spot && position && (
+        <button
+          type="button"
+          onClick={saveSpot}
+          className="absolute bottom-32 left-3 z-[600] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-slate-900 shadow-lg"
+        >
+          <SquareParking className="h-5 w-5 text-[#6d28d9]" /> {t("trip.saveSpot")}
+        </button>
+      )}
+
+      {describing && spot && <LandmarkSheet onClose={() => setDescribing(false)} />}
+
+      {!active && !route && spot && (
+        <div className="absolute left-3 right-16 bottom-32 z-[600] flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl bg-white p-3 shadow-lg">
           <Bike className="h-5 w-5 shrink-0 text-[#6d28d9]" />
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-semibold text-slate-900">{t("trip.myVehicle")}</div>
-            <div className="text-xs text-slate-500">{formatDistance(away)}</div>
+            <div className="truncate text-sm font-semibold text-slate-900">{t("trip.myVehicle")}</div>
+            <div className="text-xs text-slate-500">
+              {[
+                position && formatDistance(away),
+                position && away > 30 && t("trip.walkTime", { n: Math.max(1, Math.round(away / 80)) }),
+                spot.level && `${t("trip.level")} ${spot.level}`,
+                spot.zone && `${t("trip.zone")} ${spot.zone}`,
+                spot.note,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </div>
           </div>
-          <button
+          <button type="button" onClick={clear} aria-label={t("common.close")} className="self-start">
+            <X className="h-4 w-4 text-slate-400" />
+          </button>
+          <div className="basis-full" />
+          {spot.photo && (
+            <button type="button" onClick={() => setDescribing(true)} aria-label={t("trip.photo")}>
+              <img src={spot.photo} alt="" className="h-9 w-9 rounded-lg object-cover" />
+            </button>
+          )}
+          <button type="button" className="p-1" onClick={() => setDescribing(true)} aria-label={t("trip.landmark")}>
+            <NotebookPen className="h-5 w-5 text-slate-500" />
+          </button>
+          {away > 30 && <button
             type="button"
             onClick={walkBack}
             disabled={busy || !position}
@@ -140,10 +188,7 @@ export function ArrivalParking() {
           >
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Footprints className="h-4 w-4" />}
             {t("trip.goThere")}
-          </button>
-          <button type="button" onClick={clear} aria-label={t("common.close")}>
-            <X className="h-4 w-4 text-slate-400" />
-          </button>
+          </button>}
         </div>
       )}
 

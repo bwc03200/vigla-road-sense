@@ -10,6 +10,7 @@ import { matchAlongRoute } from "@/lib/route-index";
 import { useHudInset, useHudInsetValues } from "@/lib/hud-insets";
 import { buildRouteState, fetchOsrmRoute } from "@/lib/routing";
 import { vibrateConfirm } from "@/lib/haptics";
+import { useParkedStore } from "@/lib/parked-store";
 import { UserMarker } from "@/components/vigla/UserMarker";
 import { MapControls, ROUTE_FIT_PADDING } from "@/components/vigla/MapControls";
 import { readLastPosition } from "@/lib/last-position";
@@ -274,6 +275,39 @@ function InvalidateOnResize() {
   return null;
 }
 
+
+/** The saved parking place. */
+function ParkedMarker() {
+  const spot = useParkedStore((s) => s.spot);
+  if (!spot) return null;
+  return (
+    <Marker
+      position={[spot.lat, spot.lng]}
+      interactive={false}
+      icon={L.divIcon({
+        className: "",
+        html: '<div style="width:28px;height:28px;border-radius:50%;background:#6d28d9;border:3px solid #fff;color:#fff;font:700 14px/22px sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.4)">P</div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+      })}
+    />
+  );
+}
+
+/** White dots on the line while walking back to the vehicle. */
+function WalkBackDots({ coords }: { coords: [number, number][] }) {
+  const spot = useParkedStore((s) => s.spot);
+  const route = useVigla((s) => s.route);
+  if (!spot || route?.profile !== "foot") return null;
+  if (route.destination.lat !== spot.lat || route.destination.lng !== spot.lng) return null;
+  return (
+    <Polyline
+      positions={coords}
+      pathOptions={{ color: "#fff", weight: 4, dashArray: "1 14", lineCap: "round" }}
+      interactive={false}
+    />
+  );
+}
 
 function FitRoute({ coords }: { coords: [number, number][] }) {
   const map = useMap();
@@ -1091,6 +1125,7 @@ export function MapView() {
         <AutoResumeFollow following={mapFollowsUser} onResume={resumeFollow} />
       )}
 
+      <ParkedMarker />
       {vehicle && <UserMarker lat={vehicle.lat} lng={vehicle.lng} heading={vehicle.course} />}
 
       {!route && !navActive && <TapToDestination onPick={handleMapPick} />}
@@ -1119,6 +1154,7 @@ export function MapView() {
               pathOptions={sillaxeActive ? { className: "sillaxe-route", weight: 7, opacity: 0.95 } : { color: "#6d28d9", weight: 7, opacity: 0.95 }}
             />
           )}
+          <WalkBackDots coords={navigation.remainingCoords} />
           <Marker position={[route.destination.lat, route.destination.lng]} icon={destinationIcon()} />
         </>
       )}
