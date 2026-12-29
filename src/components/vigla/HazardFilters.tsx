@@ -31,7 +31,7 @@ export function HazardFilters() {
   const hasFilter = activeCount < HAZARD_FILTER_KEYS.length;
 
   return (
-    <div className="vigla-under-top pointer-events-none absolute left-3 top-20 z-[600] flex flex-col items-start gap-2">
+    <div className={`vigla-under-top pointer-events-none absolute left-3 top-20 ${open ? "z-[750]" : "z-[600]"} flex flex-col items-start gap-2`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -54,7 +54,7 @@ export function HazardFilters() {
           id="vigla-hazard-filters-panel"
           role="group"
           aria-label={t("filters.groupLabel")}
-          className="pointer-events-auto max-w-[calc(100vw-96px)] rounded-2xl bg-white p-2 shadow-[0_8px_24px_rgba(15,23,42,0.15)] ring-1 ring-slate-200"
+          className="pointer-events-auto max-h-[calc(100dvh-16rem)] max-w-[calc(100vw-96px)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-[0_8px_24px_rgba(15,23,42,0.15)] ring-1 ring-slate-200"
         >
           <div className="mb-2 flex items-center justify-between gap-2 px-1">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
