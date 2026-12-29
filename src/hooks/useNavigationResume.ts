@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useVigla } from "@/lib/vigla-store";
 import { haversine, distanceToPolyline } from "@/lib/geo";
 import type { ActiveNavigation, RouteState } from "@/types/vigla";
@@ -17,10 +17,15 @@ interface PersistedNav {
 export function usePersistActiveNavigation() {
   const navigation = useVigla((s) => s.navigation);
   const route = useVigla((s) => s.route);
+  // Au démarrage, aucune navigation n'est encore active : ne pas effacer la
+  // sauvegarde du trajet interrompu avant que useResumePrompt l'ait lue.
+  const wasNavigatingRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!navigation || !route || navigation.arrived) {
+      if (!wasNavigatingRef.current) return;
+      wasNavigatingRef.current = false;
       try {
         window.localStorage.removeItem(STORAGE_KEY);
       } catch {
@@ -28,6 +33,7 @@ export function usePersistActiveNavigation() {
       }
       return;
     }
+    wasNavigatingRef.current = true;
     try {
       const payload: PersistedNav = {
         savedAt: Date.now(),
@@ -49,6 +55,12 @@ export function useResumePrompt(): {
 } {
   const [candidate, setCandidate] = useState<PersistedNav | null>(null);
   const position = useVigla((s) => s.position);
+  const navigating = useVigla((s) => !!s.navigation);
+
+  // Un trajet démarré entre-temps remplace la proposition de reprise.
+  useEffect(() => {
+    if (navigating) setCandidate(null);
+  }, [navigating]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
