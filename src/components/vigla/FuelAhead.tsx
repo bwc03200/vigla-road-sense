@@ -4,6 +4,8 @@ import { Fuel } from "lucide-react";
 import { useVigla } from "@/lib/vigla-store";
 import { useFootModeStore } from "@/lib/foot-mode-store";
 import { matchAlongRoute } from "@/lib/route-index";
+import { useGasStationPrices } from "@/hooks/useGasStationPrices";
+import { loadTripSettings } from "@/lib/trip-costs";
 import { getGasStations } from "@/lib/gas-stations.functions";
 import { formatDistance, haversine } from "@/lib/geo";
 import type { GasStation } from "@/types/vigla";
@@ -58,7 +60,16 @@ export function FuelAhead() {
       .sort((a, b) => a.alongM - b.alongM)[0];
   }, [active, coords, known, ahead]);
 
+  const { findPrice } = useGasStationPrices(
+    next ? { lat: next.item.latitude, lng: next.item.longitude } : null,
+    !!next,
+  );
+
   if (!navigation || !next) return null;
+  const { energy } = loadTripSettings();
+  const found = findPrice(next.item.latitude, next.item.longitude);
+  // The price feed only carries SP95/E10 and diesel.
+  const price = energy === "gazole" ? found?.gazole : energy === "sp95e10" ? found?.sp95 : null;
   const pace = navigation.distanceRemainingM / Math.max(1, navigation.durationRemainingS);
   const minutes = Math.max(1, Math.round(next.alongM / Math.max(1, pace) / 60));
   const detour = Math.round((next.offsetM * 2) / 100) * 100;
@@ -71,6 +82,7 @@ export function FuelAhead() {
       <Fuel className="h-5 w-5 text-[#b794ff]" />
       <span className="text-lg font-extrabold leading-tight tabular-nums">{formatDistance(next.alongM)}</span>
       <span className="text-[11px] text-[#cbbdf0]">{minutes} min</span>
+      {price != null && <span className="text-xs font-bold text-amber-300">{price.toFixed(3)} €</span>}
       {detour > 0 && <span className="text-[11px] text-[#cbbdf0]">≈ +{formatDistance(detour)}</span>}
     </div>
   );

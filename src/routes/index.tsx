@@ -40,6 +40,8 @@ import { usePlacesStore } from "@/lib/places-store";
 import { Shortcuts } from "@/components/vigla/Shortcuts";
 import { FuelAhead } from "@/components/vigla/FuelAhead";
 import { RoadAhead } from "@/components/vigla/RoadAhead";
+import { RestAhead } from "@/components/vigla/RestAhead";
+import { TripTools } from "@/components/vigla/TripTools";
 import { ArrivalParking } from "@/components/vigla/ArrivalParking";
 import { NavigationOverlay, StartTripBar } from "@/components/vigla/NavigationOverlay";
 import { NavigationErrorBoundary } from "@/components/vigla/NavigationErrorBoundary";
@@ -229,6 +231,8 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
             <Shortcuts onOpen={() => setShowRoute(true)} />
             <RoadAhead />
             <FuelAhead />
+            <RestAhead />
+            <TripTools />
             {navActive && convoy && <ConvoyReactionBar userId={userId} />}
             {showRoute && <RoutePlanner onClose={() => {
               setShowRoute(false);

@@ -676,6 +676,17 @@
     "voice": "Voice guidance"
   },
   "trip": {
+    "nextRest": "Next rest area",
+    "tools": "Trip",
+    "tab_trip": "Destination",
+    "tab_routes": "Routes",
+    "tab_steps": "Turns",
+    "arrivalShort": "Arrival",
+    "remaining": "Left",
+    "distance": "Distance",
+    "currentRoute": "Current route",
+    "noOther": "No other useful route.",
+    "takeRoute": "Take this route",
     "saveSpot": "Park here",
     "spotSaved": "Parking place saved",
     "landmark": "My landmark",

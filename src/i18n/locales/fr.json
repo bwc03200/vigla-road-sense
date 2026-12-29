@@ -676,6 +676,17 @@
     "voice": "Guidage vocal"
   },
   "trip": {
+    "nextRest": "Prochaine aire de repos",
+    "tools": "Trajet",
+    "tab_trip": "Destination",
+    "tab_routes": "Itinéraires",
+    "tab_steps": "Manœuvres",
+    "arrivalShort": "Arrivée",
+    "remaining": "Restant",
+    "distance": "Distance",
+    "currentRoute": "Itinéraire actuel",
+    "noOther": "Pas d'autre itinéraire intéressant.",
+    "takeRoute": "Prendre cet itinéraire",
     "saveSpot": "Me garer ici",
     "spotSaved": "Place enregistrée",
     "landmark": "Mon repère",

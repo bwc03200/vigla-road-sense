@@ -676,6 +676,17 @@
     "voice": "Spraakbegeleiding"
   },
   "trip": {
+    "nextRest": "Volgende rustplaats",
+    "tools": "Rit",
+    "tab_trip": "Bestemming",
+    "tab_routes": "Routes",
+    "tab_steps": "Manoeuvres",
+    "arrivalShort": "Aankomst",
+    "remaining": "Resterend",
+    "distance": "Afstand",
+    "currentRoute": "Huidige route",
+    "noOther": "Geen andere nuttige route.",
+    "takeRoute": "Deze route nemen",
     "saveSpot": "Hier parkeren",
     "spotSaved": "Parkeerplaats opgeslagen",
     "landmark": "Mijn herkenningspunt",
