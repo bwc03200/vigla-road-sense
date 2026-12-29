@@ -194,8 +194,6 @@ export type Database = {
           confirmed_count: number
           created_at: string
           denied_count: number
-          direction: string | null
-          heading: number | null
           expires_at: string
           id: string
           latitude: number
@@ -209,8 +207,6 @@ export type Database = {
           confirmed_count?: number
           created_at?: string
           denied_count?: number
-          direction?: string | null
-          heading?: number | null
           expires_at?: string
           id?: string
           latitude: number
@@ -223,8 +219,6 @@ export type Database = {
           confirmed_count?: number
           created_at?: string
           denied_count?: number
-          direction?: string | null
-          heading?: number | null
           expires_at?: string
           id?: string
           latitude?: number
@@ -600,10 +594,6 @@ export type Database = {
         | "chute_huile"
         | "animal_sauvage"
         | "chaussee_deformee"
-        | "route_fermee"
-        | "patrouilleur"
-        | "meteo"
-        | "erreur_carte"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -743,10 +733,6 @@ export const Constants = {
         "chute_huile",
         "animal_sauvage",
         "chaussee_deformee",
-        "route_fermee",
-        "patrouilleur",
-        "meteo",
-        "erreur_carte",
       ],
     },
   },
