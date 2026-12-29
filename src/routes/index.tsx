@@ -170,6 +170,13 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
   useWakeLock(navActive);
   usePersistActiveNavigation();
   const resumePrompt = useResumePrompt();
+  // L'itinéraire est restauré au démarrage : on propose quand même la reprise
+  // tant qu'il mène à la même destination que le trajet interrompu.
+  const resumeDest = resumePrompt.candidate?.route.destination;
+  const showResume =
+    !!resumeDest &&
+    !navActive &&
+    (!route || (route.destination.lat === resumeDest.lat && route.destination.lng === resumeDest.lng));
 
   return (
     <div className="relative min-h-[100dvh] bg-background">
@@ -215,7 +222,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
                 useVigla.setState({ navigation: null, route: null });
               }}
             >
-              <StartTripBar />
+              {!showResume && <StartTripBar />}
               <NavigationOverlay onReport={() => selectTab("report")} onHistory={() => selectTab("history")} />
             </NavigationErrorBoundary>
             <ArrivalParking />
@@ -230,7 +237,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
             {geoError && geoError !== dismissedGeoError && (
               <GeoErrorBanner code={geoError} onDismiss={() => setDismissedGeoError(geoError)} />
             )}
-            {resumePrompt.candidate && !navActive && !route && (
+            {showResume && resumePrompt.candidate && (
               <ResumeBanner
                 label={resumePrompt.candidate.route.destination.label}
                 onResume={resumePrompt.resume}

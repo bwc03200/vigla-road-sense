@@ -116,7 +116,13 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || "/?tab=convoy";
+  let targetUrl = (event.notification.data && event.notification.data.url) || "/?tab=convoy";
+  // Sécurité : une notification ne peut ouvrir que VIGLA.
+  try {
+    if (new URL(targetUrl, self.location.origin).origin !== self.location.origin) targetUrl = "/?tab=convoy";
+  } catch (_e) {
+    targetUrl = "/?tab=convoy";
+  }
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientsArr) => {
       for (const client of clientsArr) {

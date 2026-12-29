@@ -1,0 +1,20 @@
+name: Vérification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      # bun.lock pointe vers un registre privé : on installe depuis npm, uniquement dans ce contrôle.
+      - run: rm -f bun.lock bunfig.toml && npm install --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: bun cli/vigla.check.mjs

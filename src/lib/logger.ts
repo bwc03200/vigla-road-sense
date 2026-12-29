@@ -3,10 +3,12 @@
  *
  * - Batches inserts into public.client_error_logs (max BATCH_SIZE, or every FLUSH_MS).
  * - Captures uncaught errors (window.onerror + unhandledrejection).
+ * - Never records the user's location (see log-privacy.ts).
  * - Never blocks the UI; all failures swallowed silently.
  * - Optional per-event dedupe key to avoid runaway loops.
  */
 import { supabase } from "@/integrations/supabase/client";
+import { scrubContext, scrubText } from "@/lib/log-privacy";
 
 type Level = "error" | "warning" | "info";
 
@@ -36,7 +38,7 @@ export function setLoggerUser(id: string | null) {
 
 function route(): string | null {
   if (typeof window === "undefined") return null;
-  return window.location.pathname + window.location.search;
+  return window.location.pathname;
 }
 
 function schedule() {
@@ -95,10 +97,10 @@ export function logEvent(
   enqueue(
     {
       user_id: currentUserId,
-      error_message: name,
+      error_message: scrubText(name),
       stack_trace: null,
       route: route(),
-      context: context ?? null,
+      context: scrubContext(context),
       level,
     },
     dedupeKey,
@@ -118,10 +120,10 @@ export function logError(
   enqueue(
     {
       user_id: currentUserId,
-      error_message: message.slice(0, 500),
-      stack_trace: e?.stack?.slice(0, 4000) ?? null,
+      error_message: scrubText(message).slice(0, 500),
+      stack_trace: e?.stack ? scrubText(e.stack).slice(0, 4000) : null,
       route: route(),
-      context: context ?? null,
+      context: scrubContext(context),
       level: "error",
     },
     dedupeKey ?? message,

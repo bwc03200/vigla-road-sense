@@ -9,6 +9,20 @@ const sendConvoyPushSchema = z.object({
   url: z.string().optional(),
 });
 
+// N'autorise qu'un chemin interne : pas de lien vers un autre site.
+function safeInternalPath(url?: string): string {
+  const fallback = "/?tab=convoy";
+  if (!url) return fallback;
+  const base = "https://vigla.invalid";
+  try {
+    const u = new URL(url, base);
+    const path = u.pathname + u.search + u.hash;
+    return url.startsWith("/") && u.origin === base && !path.startsWith("//") ? path : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 export const sendConvoyPush = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => sendConvoyPushSchema.parse(input))
@@ -56,7 +70,7 @@ export const sendConvoyPush = createServerFn({ method: "POST" })
     const payload = JSON.stringify({
       title,
       body,
-      url: url || "/?tab=convoy",
+      url: safeInternalPath(url),
       convoyId,
       tag: `convoy-${convoyId}`,
     });

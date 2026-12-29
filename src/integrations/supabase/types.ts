@@ -563,6 +563,23 @@ export type Database = {
         Args: { _convoy: string; _user: string }
         Returns: boolean
       }
+      join_convoy: {
+        Args: { _code: string; _display_name: string }
+        Returns: {
+          code: string
+          created_at: string
+          ended_at: string | null
+          id: string
+          name: string
+          owner_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "convoys"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
