@@ -143,7 +143,7 @@ export function ArrivalParking() {
         <button
           type="button"
           onClick={saveSpot}
-          className="absolute bottom-32 left-3 z-[600] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-slate-900 shadow-lg"
+          className="absolute bottom-36 left-3 z-[600] flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-slate-900 shadow-lg"
         >
           <SquareParking className="h-5 w-5 text-[#6d28d9]" /> {t("trip.saveSpot")}
         </button>
@@ -152,7 +152,7 @@ export function ArrivalParking() {
       {describing && spot && <LandmarkSheet onClose={() => setDescribing(false)} />}
 
       {!active && !route && spot && (
-        <div className="absolute left-3 right-16 bottom-32 z-[600] flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl bg-white p-3 shadow-lg">
+        <div className="absolute left-3 right-16 bottom-36 z-[600] flex flex-wrap items-center justify-end gap-x-3 gap-y-2 rounded-2xl bg-white p-3 shadow-lg">
           <Bike className="h-5 w-5 shrink-0 text-[#6d28d9]" />
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold text-slate-900">{t("trip.myVehicle")}</div>
@@ -168,10 +168,10 @@ export function ArrivalParking() {
                 .join(" · ")}
             </div>
           </div>
-          <button type="button" onClick={clear} aria-label={t("common.close")} className="self-start">
+          <button type="button" onClick={clear} aria-label={t("common.close")} className={spot.photo || away > 30 ? "self-start" : "order-last"}>
             <X className="h-4 w-4 text-slate-400" />
           </button>
-          <div className="basis-full" />
+          {(spot.photo || away > 30) && <div className="basis-full" />}
           {spot.photo && (
             <button type="button" onClick={() => setDescribing(true)} aria-label={t("trip.photo")}>
               <img src={spot.photo} alt="" className="h-9 w-9 rounded-lg object-cover" />
