@@ -636,3 +636,7 @@ html { scroll-behavior: smooth; }
 
 /* Guidance: the chevron next to "Trajet" clears the map of side buttons. */
 html.vigla-hud-compact :is(.vigla-collapsible, .vigla-map-controls, .sillaxe-right) { display: none; }
+
+/* Settings > map background "dark": darken the tiles only, not the route or markers. */
+.vigla-map-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(1.5) contrast(0.85) saturate(0.7); }
+.vigla-map-dark .leaflet-container { background: #1b1b1f; }

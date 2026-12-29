@@ -1091,6 +1091,7 @@ export function MapView() {
   return (
     <>
     <MapStage expanded={navActive}>
+    <div className={mapTheme === "dark" ? "vigla-map-dark contents" : "contents"}>
     <MapContainer center={center} zoom={initialZoom} zoomControl={false} attributionControl={false} className="h-full w-full">
       <ViewportTracker onChange={setViewport} />
 
@@ -1219,6 +1220,7 @@ export function MapView() {
           />
         ))}
     </MapContainer>
+    </div>
     </MapStage>
     <a
       className="vigla-attribution"
