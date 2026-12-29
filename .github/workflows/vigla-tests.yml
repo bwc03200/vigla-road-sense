@@ -30,7 +30,7 @@ jobs:
       # Seulement les tests sans base de données, sans compte et sans site en ligne.
       # vigla.spec.ts reste de côté tant qu'il n'y a pas de base de test séparée.
       - name: Run safe tests
-        run: npx playwright test tests/guest-access.spec.ts tests/language-policy.spec.ts tests/navigation-hud.spec.ts --project=Chrome --reporter=line
+        run: npx playwright test tests/guest-access.spec.ts tests/language-policy.spec.ts tests/navigation-hud.spec.ts tests/log-privacy.spec.ts --project=Chrome --reporter=line
         env:
           CI: true
 
