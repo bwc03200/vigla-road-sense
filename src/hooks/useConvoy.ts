@@ -8,7 +8,10 @@ import { isGuestUser, readGuestData, writeGuestData } from "@/lib/access-mode";
 
 const t = (k: string, opts?: Record<string, unknown>) => i18n.t(k, opts);
 
-type AnyClient = { from: (t: string) => any };
+type AnyClient = {
+  from: (t: string) => any;
+  rpc: (fn: string, args: Record<string, unknown>) => any;
+};
 const db = supabase as unknown as AnyClient;
 
 function randomCode() {
@@ -191,33 +194,20 @@ export function useConvoy(userId: string | null) {
       return;
     }
     try {
-      const { data: convoyRow, error } = await db
-        .from("convoys")
-        .select("*")
-        .eq("code", code.trim().toUpperCase())
-        .maybeSingle();
+      // Un non-membre ne peut pas lire la table convoys (RLS) : la recherche
+      // par code et l'ajout du membre passent par la fonction serveur.
+      const { data: convoyRow, error } = await db.rpc("join_convoy", {
+        _code: code,
+        _display_name: displayName || t("convoy.me"),
+      });
       if (error) {
-        console.error("[useConvoy.joinConvoy] select convoys failed:", error);
-        toast.error(t("convoy.searchFailed"), { description: error.message });
+        console.error("[useConvoy.joinConvoy] rpc join_convoy failed:", error);
+        toast.error(t("convoy.joinFailed"), { description: error.message });
         return;
       }
-      if (!convoyRow) {
+      const c = convoyRow as Convoy | null;
+      if (!c?.id) {
         toast.error(t("convoy.codeNotFound"));
-        return;
-      }
-      const c = convoyRow as Convoy;
-      const { error: upsertError } = await db.from("convoy_members").upsert(
-        {
-          convoy_id: c.id,
-          user_id: userId,
-          display_name: displayName || t("convoy.me"),
-          last_seen: new Date().toISOString(),
-        },
-        { onConflict: "convoy_id,user_id" },
-      );
-      if (upsertError) {
-        console.error("[useConvoy.joinConvoy] upsert convoy_members failed:", upsertError);
-        toast.error(t("convoy.joinFailed"), { description: upsertError.message });
         return;
       }
       setConvoy(c);
