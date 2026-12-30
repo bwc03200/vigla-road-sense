@@ -2,6 +2,8 @@ import { memo, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Marker, Popup } from "react-leaflet";
 import L from "leaflet";
+import { Check, X } from "lucide-react";
+import { HAZARD_ICONS, iconSvg } from "./icons";
 import { toast } from "sonner";
 import { confirmHazard, denyHazard } from "@/hooks/useHazards";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,23 +25,6 @@ export const HAZARD_COLORS: Record<HazardType, string> = {
   patrouilleur: "#CA8A04",
   meteo: "#0369A1",
   erreur_carte: "#64748B",
-};
-
-export const HAZARD_EMOJI: Record<HazardType, string> = {
-  radar_fixe: "📷",
-  radar_mobile: "🚔",
-  accident: "💥",
-  travaux: "🚧",
-  obstacle: "⚠️",
-  ralentissement: "🐌",
-  gravillons: "🪨",
-  chute_huile: "🛢️",
-  animal_sauvage: "🦌",
-  chaussee_deformee: "🕳️",
-  route_fermee: "⛔",
-  patrouilleur: "🦺",
-  meteo: "🌧️",
-  erreur_carte: "🗺️",
 };
 
 const VOTES_KEY = "vigla:hazard-votes";
@@ -67,7 +52,7 @@ function hazardIcon(type: HazardType) {
   const color = HAZARD_COLORS[type];
   return L.divIcon({
     className: "vigla-hazard-icon",
-    html: `<div style="width:36px;height:36px;border-radius:50%;background:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,23,42,.25),0 0 0 3px #ffffff;font-size:18px;">${HAZARD_EMOJI[type]}</div>`,
+    html: `<div style="width:36px;height:36px;border-radius:50%;background:${color};display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(15,23,42,.25),0 0 0 3px #ffffff;">${iconSvg(HAZARD_ICONS[type], 20, "#ffffff")}</div>`,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
   });
@@ -122,12 +107,14 @@ function HazardMarkerImpl({ hazard }: { hazard: HazardReport }) {
     }
   }
 
+  const HazardIcon = HAZARD_ICONS[hazard.type];
+
   return (
     <Marker position={[hazard.latitude, hazard.longitude]} icon={hazardIcon(hazard.type)}>
       <Popup closeButton={false} minWidth={220}>
         <div className="flex flex-col gap-2 p-1">
           <div className="flex items-center gap-2">
-            <span className="text-xl leading-none">{HAZARD_EMOJI[hazard.type]}</span>
+            <HazardIcon className="h-5 w-5 shrink-0" style={{ color: HAZARD_COLORS[hazard.type] }} aria-hidden="true" />
             <div className="flex flex-col">
               <span className="text-sm font-semibold text-foreground">
                 {hazardLabel(hazard.type)}
@@ -140,9 +127,9 @@ function HazardMarkerImpl({ hazard }: { hazard: HazardReport }) {
               )}
             </div>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-            <span>✅ {hazard.confirmed_count}</span>
-            <span>❌ {hazard.denied_count}</span>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1"><Check className="h-3 w-3" aria-hidden="true" />{hazard.confirmed_count}</span>
+            <span className="flex items-center gap-1"><X className="h-3 w-3" aria-hidden="true" />{hazard.denied_count}</span>
           </div>
           {voted ? (
             <div className="rounded-md bg-muted px-2 py-1.5 text-center text-xs text-muted-foreground">

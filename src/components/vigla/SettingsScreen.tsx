@@ -269,7 +269,7 @@ function ToggleRow({
         <div className="flex items-center gap-2">
           <div className="text-sm font-semibold text-slate-900">{label}</div>
           {badge && (
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
               {badge}
             </span>
           )}

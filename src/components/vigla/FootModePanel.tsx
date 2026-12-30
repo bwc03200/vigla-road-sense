@@ -58,9 +58,9 @@ export function FootModePanel() {
             <Footprints aria-hidden className="h-4 w-4" />
             <span className="text-[12px] font-semibold">Mode Piéton</span>
           </div>
-          <div className="font-mono text-[15px] font-bold tabular-nums">
+          <div className="font-mono text-base font-bold tabular-nums">
             {formatCountdown(countdown)}
-            <span className="ml-2 text-[11px] font-normal opacity-70">
+            <span className="ml-2 text-xs font-normal opacity-70">
               {formatDistance(navigation.distanceRemainingM)}
             </span>
           </div>

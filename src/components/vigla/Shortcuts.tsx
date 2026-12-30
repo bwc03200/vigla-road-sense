@@ -31,7 +31,7 @@ export function Shortcuts({ onOpen }: { onOpen: () => void }) {
             <Icon className="h-4 w-4 shrink-0 text-[#6d28d9]" />
             <span className="min-w-0">
               <span className="block text-xs font-bold text-slate-900">{t(`trip.${slot}`)}</span>
-              <span className="block truncate text-[11px] text-slate-500">
+              <span className="block truncate text-xs text-slate-500">
                 {place ? place.label : t("trip.define")}
               </span>
             </span>

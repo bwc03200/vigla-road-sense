@@ -39,7 +39,7 @@ export function TrafficSignalAhead({ moto = false }: { moto?: boolean }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+      className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${
         moto ? "" : "bg-white/10 text-white/80"
       }`}
       style={

@@ -1,3 +1,4 @@
+import { Hamburger } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { FastfoodPOI } from "@/types/fastfoods";
@@ -84,7 +85,7 @@ export function SmartRestaurantsChip({
       onTouchStart={(e) => e.stopPropagation()}
     >
       {!hasData && isLoading && (
-        <div className="pointer-events-none flex items-center gap-2 rounded-xl bg-[#6d28d9]/90 px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_12px_rgba(109,40,217,0.3)]">
+        <div className="pointer-events-none flex items-center gap-2 rounded-xl bg-[#6d28d9]/90 px-4 py-3 text-xs font-bold text-white shadow-[0_4px_12px_rgba(109,40,217,0.3)]">
           <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
           {t("restaurants.searching")}
         </div>
@@ -110,9 +111,9 @@ export function SmartRestaurantsChip({
             aria-expanded={expanded}
             className="flex w-full items-center gap-2 text-left text-sm font-bold active:scale-[0.98]"
           >
-            <span aria-hidden="true">🍔</span>
+            <Hamburger className="h-4 w-4" aria-hidden="true" />
             <span className="flex-1">{t("restaurants.nearby", { count })}</span>
-            {isLoading && <span className="text-[10px] font-normal opacity-75">…</span>}
+            {isLoading && <span className="text-xs font-normal opacity-75">…</span>}
           </button>
 
           {expanded && (
@@ -138,7 +139,7 @@ export function SmartRestaurantsChip({
                     >
                       <span className="min-w-0 flex-1 truncate">{poi.name}</span>
                       {d != null && (
-                        <span className="shrink-0 text-[11px] opacity-80">
+                        <span className="shrink-0 text-xs opacity-80">
                           {formatDistance(d)}
                         </span>
                       )}
@@ -160,7 +161,7 @@ export function SmartRestaurantsChip({
         <button
           type="button"
           onClick={onRetry}
-          className="pointer-events-auto rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-slate-600 shadow-sm active:scale-95"
+          className="pointer-events-auto rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm active:scale-95"
         >
           {t("common.retry")}
         </button>

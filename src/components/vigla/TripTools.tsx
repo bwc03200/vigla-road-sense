@@ -203,7 +203,7 @@ export function TripTools() {
                   ].map(([name, value]) => (
                     <div key={name} className="rounded-xl bg-slate-100 p-2">
                       <div className="text-lg font-bold text-slate-900">{value}</div>
-                      <div className="text-[11px] uppercase text-slate-500">{name}</div>
+                      <div className="text-xs uppercase text-slate-500">{name}</div>
                     </div>
                   ))}
                 </div>
@@ -232,7 +232,7 @@ export function TripTools() {
             {tab === "routes" && (
               <>
                 <div className="rounded-xl border-2 border-[#6d28d9] bg-violet-50 p-3">
-                  <div className="text-[11px] font-bold uppercase text-[#6d28d9]">{t("trip.currentRoute")}</div>
+                  <div className="text-xs font-bold uppercase text-[#6d28d9]">{t("trip.currentRoute")}</div>
                   <div className="text-lg font-bold text-slate-900">{duration(left)}</div>
                   <div className="text-xs text-slate-500">{[t("trip.arrival", { time: arrival }), km, road].filter(Boolean).join(" · ")}</div>
                 </div>

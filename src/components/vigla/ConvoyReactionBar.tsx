@@ -10,18 +10,17 @@ import { sendConvoyPush } from "@/lib/push.functions";
 import { type ConvoyReactionKind } from "@/types/vigla";
 import type { ConvoyAlert } from "@/types/vigla";
 import { isGuestUser, readGuestData, writeGuestData } from "@/lib/access-mode";
+import { REACTION_ICONS } from "./icons";
 
 type AnyClient = { from: (t: string) => any };
 const db = supabase as unknown as AnyClient;
 
 const REACTIONS: ConvoyReactionKind[] = ["wait", "join", "break", "fuel"];
-const REACTION_EMOJI: Record<ConvoyReactionKind, string> = {
-  wait: "🖐️",
-  join: "👋",
-  break: "☕",
-  fuel: "⛽",
-  message: "💬",
-};
+
+function ReactionIcon({ kind, className }: { kind: ConvoyReactionKind; className: string }) {
+  const Icon = REACTION_ICONS[kind];
+  return <Icon className={className} aria-hidden="true" />;
+}
 
 export function ConvoyReactionBar({ userId }: { userId: string }) {
   const { t } = useTranslation();
@@ -74,8 +73,8 @@ export function ConvoyReactionBar({ userId }: { userId: string }) {
             className="flex flex-col items-center gap-0.5 rounded-full bg-white/5 px-3 py-2 text-white transition hover:bg-white/15"
             aria-label={reactionLabel(k)}
           >
-            <span className="text-lg leading-none">{REACTION_EMOJI[k]}</span>
-            <span className="text-[10px] font-medium">{reactionLabel(k)}</span>
+            <ReactionIcon kind={k} className="h-5 w-5" />
+            <span className="text-xs font-medium">{reactionLabel(k)}</span>
           </button>
         ))}
       </div>
@@ -110,7 +109,7 @@ export function ConvoyMessageBubbles() {
               expiring ? "vigla-bubble-expiring" : ""
             }`}
           >
-            <span className="mr-1 text-base">{REACTION_EMOJI[a.kind]}</span>
+            <ReactionIcon kind={a.kind} className="mr-2 inline h-4 w-4 align-[-3px] text-primary" />
             <span className="font-semibold text-slate-900">{a.display_name}</span>
             <span className="text-slate-600">: {a.payload?.text ?? reactionText(a.kind)}</span>
           </div>

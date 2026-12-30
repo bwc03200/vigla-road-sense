@@ -1,10 +1,12 @@
+import type { LucideIcon } from "lucide-react";
+import { HAZARD_ICONS, TrafficCone } from "@/components/vigla/icons";
 import { useRoadLimit } from "@/hooks/useRoadLimit";
 import { useMemo } from "react";
 import { useVigla } from "@/lib/vigla-store";
 import { polylineLength } from "@/lib/geo";
 import { matchAlongRoute, type RouteMatch } from "@/lib/route-index";
 import { hazardLabel } from "@/lib/i18n-helpers";
-import { HAZARD_COLORS, HAZARD_EMOJI } from "@/components/vigla/HazardMarker";
+import { HAZARD_COLORS } from "@/components/vigla/HazardMarker";
 import type { HazardType } from "@/types/vigla";
 
 /**
@@ -23,7 +25,7 @@ export interface RouteMilestone {
   id: string;
   kind: MilestoneKind;
   label: string;
-  emoji: string;
+  icon: LucideIcon;
   color: string;
   distanceM: number;
   /** Enforced speed (km/h) when the milestone is an official radar. */
@@ -66,7 +68,7 @@ export function useRouteMilestones(limit = 5) {
         id: h.id,
         kind: "hazard",
         label: hazardLabel(h.type),
-        emoji: HAZARD_EMOJI[h.type] ?? "⚠️",
+        icon: HAZARD_ICONS[h.type] ?? HAZARD_ICONS.obstacle,
         color: HAZARD_COLORS[h.type] ?? "#EF4444",
         distanceM: m.alongM - traveled,
         hazardType: h.type,
@@ -78,7 +80,7 @@ export function useRouteMilestones(limit = 5) {
         id: r.id,
         kind: "radar",
         label: r.vitesse_controlee ? `${r.vitesse_controlee} km/h` : "Radar",
-        emoji: "📷",
+        icon: HAZARD_ICONS.radar_fixe,
         color: HAZARD_COLORS.radar_fixe,
         distanceM: m.alongM - traveled,
         speedLimit: r.vitesse_controlee,
@@ -94,7 +96,7 @@ export function useRouteMilestones(limit = 5) {
           id: sid,
           kind: "signal",
           label: "Feu",
-          emoji: "🚦",
+          icon: TrafficCone,
           color: "#0EA5E9",
           distanceM: m.alongM - traveled,
         });

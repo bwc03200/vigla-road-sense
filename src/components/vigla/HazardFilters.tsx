@@ -61,7 +61,7 @@ export function HazardFilters() {
           className="pointer-events-auto max-h-[calc(100dvh-16rem)] max-w-[calc(100vw-96px)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-2 shadow-[0_8px_24px_rgba(15,23,42,0.15)] ring-1 ring-slate-200"
         >
           <div className="mb-2 flex items-center justify-between gap-2 px-1">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-500">
+            <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">
               {t("filters.title")}
             </span>
             <button
@@ -78,7 +78,7 @@ export function HazardFilters() {
               type="button"
               onClick={() => setAll(!allOn)}
               aria-pressed={allOn}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d28d9]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d28d9]"
             >
               {allOn ? (
                 <>
@@ -93,7 +93,7 @@ export function HazardFilters() {
               )}
             </button>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {HAZARD_FILTER_KEYS.map((k) => {
               const Icon = ICONS[k];
               return (

@@ -1,3 +1,4 @@
+import { Footprints } from "lucide-react";
 import { turnProgress, turnTone } from "@/lib/turn-style";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -96,7 +97,7 @@ export function StartTripBar() {
             <div className="mt-0.5 text-xs text-slate-500">
               {route.profile === "foot" ? (
                 <span className="mr-1 font-semibold text-blue-600">
-                  🚶 {t("route.onFoot")} ·
+                  <Footprints className="mr-1 inline h-4 w-4 align-[-3px]" aria-hidden="true" />{t("route.onFoot")} ·
                 </span>
               ) : null}
               {t("route.distance")} {(route.distanceM / 1000).toFixed(1)}{" "}
@@ -301,7 +302,7 @@ export function NavigationOverlay({ onReport, onHistory }: { onReport?: () => vo
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 text-[11px]">
+        <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 text-xs">
           <div className="tabular-nums text-white/70">
             <span className="font-medium text-white/85">
               {(navigation.distanceRemainingM / 1000).toFixed(1)} km
@@ -358,7 +359,7 @@ function ArrivalScreen({ onClose }: { onClose: () => void }) {
         <h2 className="text-xl font-bold text-slate-900">{t("navigation.arrivedTitle")}</h2>
         <div className="mt-4 grid grid-cols-3 gap-3 text-sm">
           <div>
-            <div className="text-[11px] uppercase tracking-widest text-slate-500">
+            <div className="text-xs uppercase tracking-widest text-slate-500">
               {t("navigation.duration")}
             </div>
             <div className="mt-1 font-semibold text-slate-900">
@@ -366,13 +367,13 @@ function ArrivalScreen({ onClose }: { onClose: () => void }) {
             </div>
           </div>
           <div>
-            <div className="text-[11px] uppercase tracking-widest text-slate-500">
+            <div className="text-xs uppercase tracking-widest text-slate-500">
               {t("navigation.distance")}
             </div>
             <div className="mt-1 font-semibold text-slate-900">{distanceKm} km</div>
           </div>
           <div>
-            <div className="text-[11px] uppercase tracking-widest text-slate-500">
+            <div className="text-xs uppercase tracking-widest text-slate-500">
               {t("navigation.alerts")}
             </div>
             <div className="mt-1 font-semibold text-slate-900">

@@ -31,12 +31,12 @@ export function DemoAlertModal() {
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-6 backdrop-blur-sm">
       <div className="w-full max-w-sm overflow-hidden rounded-3xl border border-[#e2313f]/30 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.25)]">
-        <div className="bg-gradient-to-r from-[#e2313f] to-[#6d28d9] p-6 text-white">
-          <div className="mb-3 flex items-center gap-3">
+        <div className="bg-[#e2313f] p-6 text-white">
+          <div className="mb-4 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
               <ShieldAlert className="h-6 w-6" />
             </div>
-            <h2 className="text-xl font-bold">🛡️ Alerte démo</h2>
+            <h2 className="text-xl font-bold">Alerte démo</h2>
           </div>
           <p className="text-sm font-medium text-white/90">
             Ceci est une simulation pour te montrer comment VIGLA t'alerte en route.
@@ -44,9 +44,9 @@ export function DemoAlertModal() {
         </div>
 
         <div className="p-6">
-          <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#e2313f]/15 bg-[#e2313f]/5 p-4">
+          <div className="mb-4 flex items-start gap-3 rounded-2xl border border-[#e2313f]/15 bg-[#e2313f]/5 p-4">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#e2313f]" />
-            <p className="text-sm font-semibold leading-relaxed text-slate-900">
+            <p className="text-base font-semibold leading-relaxed text-slate-900">
               Zone 70 km/h à 500m - Tu roules à 85 km/h - RÉDUIS VITESSE
             </p>
           </div>

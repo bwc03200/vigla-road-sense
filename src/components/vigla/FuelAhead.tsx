@@ -81,9 +81,9 @@ export function FuelAhead() {
     >
       <Fuel className="h-5 w-5 text-[#b794ff]" />
       <span className="text-lg font-extrabold leading-tight tabular-nums">{formatDistance(next.alongM)}</span>
-      <span className="text-[11px] text-[#cbbdf0]">{minutes} min</span>
+      <span className="text-xs text-[#cbbdf0]">{minutes} min</span>
       {price != null && <span className="text-xs font-bold text-amber-300">{price.toFixed(3)} €</span>}
-      {detour > 0 && <span className="text-[11px] text-[#cbbdf0]">≈ +{formatDistance(detour)}</span>}
+      {detour > 0 && <span className="text-xs text-[#cbbdf0]">≈ +{formatDistance(detour)}</span>}
     </div>
   );
 }

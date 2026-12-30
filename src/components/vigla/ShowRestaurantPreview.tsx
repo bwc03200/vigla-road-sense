@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import { BrandGlyph } from "./icons";
 import { useTranslation } from "react-i18next";
 import { Navigation, X, Info } from "lucide-react";
-import { BRAND_COLORS, BRAND_ICONS, type FastfoodPOI } from "@/types/fastfoods";
+import { BRAND_COLORS, type FastfoodPOI } from "@/types/fastfoods";
 import { haversine, formatDistance } from "@/lib/geo";
 
 interface Props {
@@ -71,18 +72,18 @@ export function ShowRestaurantPreview({
             }}
             aria-hidden="true"
           >
-            {BRAND_ICONS[poi.brand] ?? "🍽️"}
+            <BrandGlyph brand={poi.brand} className="h-6 w-6" />
           </span>
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-base font-extrabold leading-tight text-foreground">
               {poi.name}
             </h3>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold capitalize text-muted-foreground">
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold capitalize text-muted-foreground">
                 {typeLabel}
               </span>
               {distance != null && (
-                <span className="rounded-full bg-vigla-orange/10 px-2 py-0.5 text-[11px] font-semibold text-vigla-orange">
+                <span className="rounded-full bg-vigla-orange/10 px-2 py-0.5 text-xs font-semibold text-vigla-orange">
                   {formatDistance(distance)}
                 </span>
               )}
@@ -102,7 +103,7 @@ export function ShowRestaurantPreview({
           <button
             type="button"
             onClick={onDetails}
-            className="flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-muted text-sm font-bold text-foreground transition active:scale-[0.98]"
+            className="flex h-11 items-center justify-center gap-2 rounded-2xl bg-muted text-sm font-bold text-foreground transition active:scale-[0.98]"
           >
             <Info className="h-4 w-4" />
             {t("fastfood.preview.details")}
@@ -110,7 +111,7 @@ export function ShowRestaurantPreview({
           <button
             type="button"
             onClick={onRoute}
-            className="flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-vigla-orange text-sm font-bold text-white shadow-md transition active:scale-[0.98]"
+            className="flex h-11 items-center justify-center gap-2 rounded-2xl bg-vigla-orange text-sm font-bold text-white shadow-md transition active:scale-[0.98]"
           >
             <Navigation className="h-4 w-4" />
             {t("fastfood.preview.route")}

@@ -1,3 +1,4 @@
+import { Mountain } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -154,7 +155,7 @@ export function RouteGenerator({ onDone }: { onDone: () => void }) {
               className="flex w-full items-start gap-3 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:bg-slate-50 disabled:opacity-50"
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-2xl">
-                🏔️
+                <Mountain className="h-6 w-6 text-primary" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-slate-900">{s.title}</div>

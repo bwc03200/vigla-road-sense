@@ -56,7 +56,7 @@ export const StepRow = forwardRef<HTMLDivElement, StepRowProps>(
       <div
         ref={ref}
         className={cn(
-          "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors",
+          "flex items-center gap-3 rounded-xl px-3 py-3 transition-colors",
           isCurrent
             ? "bg-primary/10 ring-1 ring-primary/30"
             : isDone
@@ -81,7 +81,7 @@ export const StepRow = forwardRef<HTMLDivElement, StepRowProps>(
           )}
           title={step.instruction}
         >
-          <span className="mr-1 text-[11px] text-muted-foreground">
+          <span className="mr-1 text-xs text-muted-foreground">
             {index + 1}.
           </span>
           {step.instruction}

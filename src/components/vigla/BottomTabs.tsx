@@ -28,7 +28,7 @@ export function BottomTabs({
   return (
     <nav
       aria-label={t("tabs.map")}
-      className="fixed inset-x-0 bottom-0 z-[800] border-t border-border bg-card/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+      className="fixed inset-x-0 bottom-0 z-[800] border-t border-border bg-card/85 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
     >
       <div className="mx-auto flex max-w-lg items-stretch">
         {TAB_ORDER.map(({ id, icon: Icon, key }) => {
@@ -42,7 +42,7 @@ export function BottomTabs({
               onClick={() => onChange(id)}
               aria-label={label}
               aria-current={active ? "page" : undefined}
-              className={`h-16 min-w-0 flex-1 flex-col gap-1 rounded-none px-0 py-2.5 transition ${
+              className={`h-16 min-w-0 flex-1 flex-col gap-1 rounded-none px-0 py-2 transition ${
                 active ? "text-foreground" : "text-muted-foreground"
               }`}
             >
@@ -61,13 +61,13 @@ export function BottomTabs({
           onClick={() => { toggleFootMode(); onChange("map"); }}
           aria-label={t("tabs.foot")}
           aria-pressed={isFootMode}
-          className={`h-16 min-w-0 flex-1 flex-col gap-1 rounded-none px-0 py-2.5 transition ${
-            isFootMode ? "text-info" : "text-muted-foreground"
+          className={`h-16 min-w-0 flex-1 flex-col gap-1 rounded-none px-0 py-2 transition ${
+            isFootMode ? "text-primary" : "text-muted-foreground"
           }`}
         >
           <Footprints
             aria-hidden="true"
-            className={`h-5 w-5 ${isFootMode ? "text-info scale-110" : ""} transition`}
+            className={`h-5 w-5 ${isFootMode ? "text-primary scale-110" : ""} transition`}
           />
           <span className="vigla-tab-label text-[11px] font-semibold">{t("tabs.foot")}</span>
         </Button>

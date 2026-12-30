@@ -160,7 +160,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
     tracker.incrementAlerts();
     const nav = useVigla.getState().navigation;
     if (nav) patchNavigation({ alertsReceived: nav.alertsReceived + 1 });
-    toast(`⚠️ ${label}`, { description: t("map.in", { distance: formatDistance(distance) }), duration: 5000 });
+    toast(`${label}`, { description: t("map.in", { distance: formatDistance(distance) }), duration: 5000 });
   });
   const geoError = useVigla((s) => s.geoError);
   const route = useVigla((s) => s.route);

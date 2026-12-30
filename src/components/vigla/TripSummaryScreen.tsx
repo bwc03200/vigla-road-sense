@@ -94,7 +94,7 @@ function Stat({ label, value, moto }: { label: string; value: string; moto: bool
   return (
     <div>
       <div
-        className="text-[11px] uppercase tracking-widest text-slate-500"
+        className="text-xs uppercase tracking-widest text-slate-500"
         style={moto ? { color: "var(--moto-text-dim, #8b9299)" } : undefined}
       >
         {label}

@@ -26,11 +26,3 @@ export const BRAND_COLORS: Record<FastfoodBrand, string> = {
   other: "#64748B",
 };
 
-export const BRAND_ICONS: Record<FastfoodBrand, string> = {
-  mcdonalds: "🍔",
-  kfc: "🍗",
-  burger_king: "🍔",
-  subway: "🌯",
-  quick: "🍟",
-  other: "🍴",
-};

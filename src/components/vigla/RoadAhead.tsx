@@ -88,7 +88,7 @@ export function RoadAhead() {
           {jam.item.delayS >= 60 ? ` · +${Math.round(jam.item.delayS / 60)} min` : ""}
         </div>
       )}
-      <div className="flex justify-between text-[11px] font-semibold text-[#cbbdf0]">
+      <div className="flex justify-between text-xs font-semibold text-[#cbbdf0]">
         <span>{t("trip.ahead")}</span>
         <span>{next != null ? formatDistance(next) : t("trip.clear")}</span>
       </div>

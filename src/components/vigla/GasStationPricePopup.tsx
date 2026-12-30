@@ -17,7 +17,7 @@ function agoLabel(updatedAt: number | null) {
 function PriceCell({ label, value }: { label: string; value: number | null }) {
   return (
     <div className="flex-1 rounded-xl bg-slate-50 px-3 py-2 text-center">
-      <div className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+      <div className="text-xs font-medium uppercase tracking-wide text-slate-500">
         {label}
       </div>
       <div className="text-base font-bold tabular-nums text-slate-900">
@@ -109,7 +109,7 @@ export function GasStationPricePopup({
           <PriceCell label="Essence 95" value={price?.sp95 ?? null} />
           <PriceCell label="Gazole" value={price?.gazole ?? null} />
         </div>
-        <div className="mt-1.5 text-center text-[11px] text-slate-400">
+        <div className="mt-1.5 text-center text-xs text-slate-400">
           {price ? (updated ?? "Prix officiels data.gouv.fr") : "Prix non disponibles"}
         </div>
 

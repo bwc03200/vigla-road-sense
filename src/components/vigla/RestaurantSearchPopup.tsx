@@ -5,7 +5,7 @@
  */
 export function RestaurantSearchPopup({
   open,
-  label = "🔍 Recherche des restaurants...",
+  label = "Recherche des restaurants...",
 }: {
   open: boolean;
   label?: string;

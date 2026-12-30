@@ -51,11 +51,11 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
 
   return (
     <div className={wrapperClass}>
-      <div className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-white px-4 py-2.5 shadow-[0_8px_24px_rgba(15,23,42,0.12)] ring-1 ring-slate-200">
+      <div className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-white/85 px-4 py-2 backdrop-blur-xl shadow-[0_8px_24px_rgba(15,23,42,0.12)] ring-1 ring-slate-200">
         {!embedded && <ViglaLogo />}
         <div className={`flex flex-col items-center rounded-full leading-none ${overLimit ? "px-2 py-1 ring-2 ring-[#e2313f]" : ""}`}>
           <span
-            className={`vigla-speed-value tabular-nums font-bold ${overLimit ? "vigla-speed-over text-[#e2313f]" : "text-slate-900"} ${embedded ? "text-[20px]" : "text-[32px]"}`}
+            className={`vigla-speed-value tabular-nums font-bold ${overLimit ? "vigla-speed-over text-[#e2313f]" : "text-slate-900"} ${embedded ? "text-[20px]" : "text-[36px]"}`}
             style={{
               fontFeatureSettings: '"tnum"',
               textShadow: overLimit ? "0 0 10px rgba(226,49,63,0.35)" : undefined,
@@ -63,13 +63,13 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
           >
             {formatSpeed(speedKmh, speedUnit)}
           </span>
-          <span className={`uppercase tracking-widest text-slate-500 ${embedded ? "text-[9px]" : "text-[10px]"}`}>
+          <span className={`uppercase tracking-widest text-slate-500 ${embedded ? "text-[9px]" : "text-[12px]"}`}>
             {speedUnitLabel(speedUnit)}
           </span>
         </div>
         {speedLimit != null && (
           <div
-            className={`flex shrink-0 items-center justify-center rounded-full border-[3px] border-[#e2313f] bg-white font-bold tabular-nums text-slate-900 ${embedded ? "h-7 w-7 text-[11px]" : "h-9 w-9 text-[13px]"}`}
+            className={`flex shrink-0 items-center justify-center rounded-full border-[3px] border-[#e2313f] bg-white font-bold tabular-nums text-slate-900 ${embedded ? "h-7 w-7 text-[12px]" : "h-10 w-10 text-[14px]"}`}
           >
             {speedLimit}
           </div>
@@ -92,7 +92,7 @@ export function TopBar({ embedded = false }: { embedded?: boolean } = {}) {
           ) : (
             <div className="flex items-center gap-2 text-slate-500">
               <Signal className="h-4 w-4" />
-              <span className="text-xs">
+              <span className="text-sm">
                 {route ? t("map.routeActive") : t("map.clear")}
               </span>
             </div>

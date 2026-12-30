@@ -55,7 +55,7 @@ export function PoiLayerToggles({ dark = false }: { dark?: boolean }) {
         className={`flex h-11 w-11 items-center justify-center rounded-full shadow-[0_8px_24px_rgba(15,23,42,0.18)] ring-1 transition active:scale-95 ${panelBg}`}
       >
         <Layers className="h-5 w-5" />
-        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6d28d9] px-1 text-[10px] font-bold text-white">
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6d28d9] px-1 text-xs font-bold text-white">
           {activeCount}
         </span>
       </button>
@@ -64,7 +64,7 @@ export function PoiLayerToggles({ dark = false }: { dark?: boolean }) {
         <div
           className={`absolute right-0 top-full mt-2 w-60 overflow-hidden rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.22)] ring-1 ${panelBg}`}
         >
-          <div className={`px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wide ${dark ? "text-slate-400" : "text-slate-500"}`}>
+          <div className={`px-4 py-3 text-xs font-semibold uppercase tracking-wide ${dark ? "text-slate-400" : "text-slate-500"}`}>
             {t("layers.title")}
           </div>
           {rows.map(({ key, icon: Icon, label, value, onToggle }) => (

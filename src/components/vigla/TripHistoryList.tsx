@@ -73,7 +73,7 @@ export function TripHistoryList({
       ]);
       const destination = { lat: trip.end_lat, lng: trip.end_lng, label: trip.end_name };
       setRoute(buildRouteState(destination, result, hazards, waypoints));
-      toast.success(`🚀 ${trip.end_name}`, {
+      toast.success(`${trip.end_name}`, {
         description: `${formatTripDistance(trip.distance_m)} · ${formatTripDuration(trip.duration_s)}`,
       });
       onReplayed?.();
@@ -150,7 +150,7 @@ export function TripHistoryList({
                 />
               </button>
             </div>
-            <div className="mt-1 flex items-start gap-1.5 text-sm font-semibold text-foreground">
+            <div className="mt-1 flex items-start gap-2 text-sm font-semibold text-foreground">
               <span className="truncate">{trip.start_name}</span>
               <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="line-clamp-2 break-words">{trip.end_name}</span>

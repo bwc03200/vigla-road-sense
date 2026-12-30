@@ -866,8 +866,8 @@ export function MapView() {
           `🟢 [ROUTE CREATED] destination: ${label}, waypoints: ${state.waypoints.length}`,
         );
         dlog("🟢 [NAV BANNER CREATED] navigation active — banner visible");
-        dlog("🟢 [TOAST: Route créée ✓]");
-        toast.success("Route créée ✓", {
+        dlog("🟢 [TOAST: Route créée]");
+        toast.success("Route créée", {
           description: `${label} • ${(state.distanceM / 1000).toFixed(1)} km • ${Math.round(state.durationS / 60)} min`,
         });
         vibrateConfirm();
@@ -928,12 +928,12 @@ export function MapView() {
       const current = useVigla.getState().route;
       if (!current || current.coords.length < 2) {
         console.error("❌ [P6] No active route — cannot add waypoint");
-        toast.error("❌ Aucun itinéraire actif");
+        toast.error("Aucun itinéraire actif");
         return;
       }
       if (!useVigla.getState().position) {
         console.error("❌ [P6] GPS position unavailable — cannot recalculate");
-        toast.error("❌ Position GPS indisponible");
+        toast.error("Position GPS indisponible");
         return;
       }
 
@@ -944,7 +944,7 @@ export function MapView() {
       dlog(
         `🎯 [P6] Route tap → lat=${lat.toFixed(5)}, lng=${lng.toFixed(5)}, creating "${name}"`,
       );
-      toast.info("🎯 Tap détecté sur la route", { duration: 1200 });
+      toast.info("Tap détecté sur la route", { duration: 1200 });
 
       try {
         const res = await addWaypoint({ name, lat, lng, type: "waypoint" });
@@ -953,7 +953,7 @@ export function MapView() {
             (useVigla.getState().route?.waypoints ?? []).filter((w) => w.type !== "destination")
               .length;
           dlog(`✅ [P6] Waypoint added. Total intermediate waypoints: ${total}`, res);
-          toast.success(`📍 ${name} ajouté ! Total : ${total}`, {
+          toast.success(`${name} ajouté ! Total : ${total}`, {
             description: `ETA: ${res.eta} • ${res.distance}`,
             duration: 2500,
           });
@@ -965,7 +965,7 @@ export function MapView() {
       } catch (err) {
         console.error("❌ [P6] CRITICAL error while adding waypoint:", err);
         setTapPoint(null);
-        toast.error("❌ Erreur création waypoint");
+        toast.error("Erreur création waypoint");
       } finally {
         addingWaypointRef.current = false;
       }
@@ -995,7 +995,7 @@ export function MapView() {
       routeReadyRef.current = true;
       if (!routeHintShown) {
         routeHintShown = true;
-        toast.info("🔵 Itinéraire prêt — tapez la route pour ajouter une étape", { duration: 2500 });
+        toast.info("Itinéraire prêt — tapez la route pour ajouter une étape", { duration: 2500 });
       }
     } else if (!hasRoute) {
       routeReadyRef.current = false;

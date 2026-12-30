@@ -64,7 +64,7 @@ export function RestAhead() {
     >
       <Trees className="h-5 w-5 text-[#b794ff]" />
       <span className="text-lg font-extrabold leading-tight tabular-nums">{formatDistance(next.alongM)}</span>
-      <span className="text-[11px] text-[#cbbdf0]">{Math.max(1, Math.round(next.alongM / Math.max(1, pace) / 60))} min</span>
+      <span className="text-xs text-[#cbbdf0]">{Math.max(1, Math.round(next.alongM / Math.max(1, pace) / 60))} min</span>
     </div>
   );
 }

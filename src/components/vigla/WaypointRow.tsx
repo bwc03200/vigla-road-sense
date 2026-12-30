@@ -100,7 +100,7 @@ export function WaypointRow({
           )}
         >
           <Trash2 className="h-4 w-4" />
-          <span className="text-[11px] font-semibold">
+          <span className="text-xs font-semibold">
             {deleting ? "..." : confirming ? "Confirmer" : "Supprimer"}
           </span>
         </button>
@@ -138,7 +138,7 @@ export function WaypointRow({
         </div>
         <div className="shrink-0 text-right">
           <div className="text-xs font-semibold">{formatDistance(distanceM)}</div>
-          <div className="text-[11px] text-muted-foreground">ETA {formatEta(durationS)}</div>
+          <div className="text-xs text-muted-foreground">ETA {formatEta(durationS)}</div>
         </div>
       </div>
     </div>

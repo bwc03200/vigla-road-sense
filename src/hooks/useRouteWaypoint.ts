@@ -139,7 +139,7 @@ export function useRouteWaypoint() {
       const eta = formatEta(newRoute.durationS);
       const distance = formatDistance(newRoute.distanceM);
       dlog("🍔 [ROUTE SUCCESS]", { eta, distance, waypoints: nextWaypoints });
-      toast.success(`✅ ${waypoint.name} ajouté`, {
+      toast.success(`${waypoint.name} ajouté`, {
         description: `ETA: ${eta} • ${distance}`,
       });
       return { eta, distance, route: newRoute };
@@ -188,7 +188,7 @@ export function useRouteWaypoint() {
       dlog(
         `🚀 [QUICK ROUTE TO POI] — POI: ${poi.name}, distance: ${distance}, destination set, navigation started`,
       );
-      toast.success(`🚀 ${poi.name}`, { description: `ETA: ${eta} • ${distance}` });
+      toast.success(`${poi.name}`, { description: `ETA: ${eta} • ${distance}` });
       return { eta, distance, route: newRoute };
     } catch (error) {
       dlog(`❌ [QUICK ROUTE FAILED] — POI: ${poi.name}, error: ${String(error)}`);
@@ -213,7 +213,7 @@ export function useRouteWaypoint() {
     if (nextWaypoints.length === 0) {
       setRoute(null);
       setNavigation(null);
-      toast.success(`🗑️ ${removed.name} supprimé`, {
+      toast.success(`${removed.name} supprimé`, {
         description: "Itinéraire effacé",
       });
       return null;
@@ -275,7 +275,7 @@ export function useRouteWaypoint() {
       dlog("🟢 [ROUTE UPDATED:", nextWaypoints.length, "waypoints ]");
       dlog("🗑️ [WAYPOINT REMOVED]", { removed: removed.name, eta, distance });
 
-      toast.success(`🗑️ ${removed.name} supprimé`, {
+      toast.success(`${removed.name} supprimé`, {
         description: `ETA: ${eta} • ${distance}`,
       });
       return { eta, distance, route: newRoute };

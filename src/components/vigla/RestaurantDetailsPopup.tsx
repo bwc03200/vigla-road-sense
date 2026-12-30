@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { BrandGlyph } from "./icons";
 import {
   ChevronLeft,
   ChevronRight,
@@ -11,7 +12,7 @@ import {
   Globe,
   Star,
 } from "lucide-react";
-import { BRAND_COLORS, BRAND_ICONS, type FastfoodPOI } from "@/types/fastfoods";
+import { BRAND_COLORS, type FastfoodPOI } from "@/types/fastfoods";
 import { haversine, formatDistance } from "@/lib/geo";
 import { dlog } from "@/lib/debug";
 
@@ -191,18 +192,18 @@ export function RestaurantDetailsPopup({
               style={{ backgroundColor: `${brandColor}15`, boxShadow: `inset 0 0 0 2px ${brandColor}30` }}
               aria-hidden="true"
             >
-              {BRAND_ICONS[poi.brand] ?? "🍽️"}
+              <BrandGlyph brand={poi.brand} className="h-6 w-6" />
             </span>
             <div className="min-w-0 flex-1">
               <h2 className="text-xl font-extrabold leading-tight text-foreground">
                 {poi.name}
               </h2>
               <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-semibold capitalize text-muted-foreground">
+                <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold capitalize text-muted-foreground">
                   {typeLabel}
                 </span>
                 {distance != null && (
-                  <span className="rounded-full bg-vigla-orange/10 px-2.5 py-1 text-xs font-semibold text-vigla-orange">
+                  <span className="rounded-full bg-vigla-orange/10 px-3 py-1 text-xs font-semibold text-vigla-orange">
                     {formatDistance(distance)}
                   </span>
                 )}
@@ -231,7 +232,7 @@ export function RestaurantDetailsPopup({
                 <MapPin className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                   Adresse
                 </dt>
                 <dd className="mt-1 text-sm font-medium leading-relaxed text-foreground">
@@ -251,7 +252,7 @@ export function RestaurantDetailsPopup({
                   <Phone className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <dt className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                     Téléphone
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-foreground">
@@ -271,7 +272,7 @@ export function RestaurantDetailsPopup({
                 <Clock className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                   Horaires
                 </dt>
                 <dd className="mt-1 whitespace-pre-line text-sm font-medium leading-relaxed text-foreground">
@@ -290,7 +291,7 @@ export function RestaurantDetailsPopup({
                 <Compass className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                   Coordonnées
                 </dt>
                 <dd className="mt-1 text-sm font-medium tabular-nums text-foreground">
@@ -308,7 +309,7 @@ export function RestaurantDetailsPopup({
                   <Globe className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <dt className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
                     Site web
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-foreground">

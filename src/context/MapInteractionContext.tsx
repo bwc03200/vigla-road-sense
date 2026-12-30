@@ -104,12 +104,12 @@ export function MapInteractionProvider({ children }: { children: React.ReactNode
       const { route, position } = useVigla.getState();
       if (!route || route.coords.length < 2) {
         console.error("❌ [WAYPOINT ADD FAILED]", "Not navigating or no destination");
-        toast.error("❌ Aucun itinéraire actif");
+        toast.error("Aucun itinéraire actif");
         return;
       }
       if (!position) {
         console.error("❌ [WAYPOINT ADD FAILED]", "GPS position unavailable");
-        toast.error("❌ Position GPS indisponible");
+        toast.error("Position GPS indisponible");
         return;
       }
       if (busyRef.current) {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { BrandGlyph } from "./icons";
 import { Loader2, Plus, X } from "lucide-react";
-import { BRAND_ICONS } from "@/types/fastfoods";
 import { useRouteWaypoint } from "@/hooks/useRouteWaypoint";
 import type { ProximityAlert } from "@/hooks/useProximityAlerts";
 
@@ -55,14 +55,14 @@ export function ProximityAlertCard({ alert, onDismiss, moto = false }: Props) {
       } ${moto ? "bottom-[220px]" : "bottom-40"}`}
     >
       <div className="flex items-start gap-3">
-        <span className="text-2xl leading-none">{BRAND_ICONS[poi.brand ?? "other"] ?? "🍔"}</span>
+        <span className="text-2xl leading-none"><BrandGlyph brand={poi.brand ?? "other"} className="h-6 w-6" /></span>
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-bold text-foreground">{poi.name}</div>
           <div className="text-xs text-muted-foreground">
             {(distanceM / 1000).toFixed(1)} km • {alert.etaMin} min
           </div>
 
-          <div className="text-[11px] font-medium text-primary">
+          <div className="text-xs font-medium text-primary">
             {arrowFor(relativeBearing)}
           </div>
         </div>

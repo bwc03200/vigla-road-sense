@@ -1,3 +1,4 @@
+import { Clock, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -286,10 +287,10 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
                 {query.trim().length < 3 && (favorites.length > 0 || recents.length > 0) && (
                   <ul className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                     {[
-                      ...favorites.map((p) => ({ p, mark: "★" })),
+                      ...favorites.map((p) => ({ p, mark: "fav" })),
                       ...recents
                         .filter((r) => !favorites.some((f) => f.label === r.label))
-                        .map((p) => ({ p, mark: "🕘" })),
+                        .map((p) => ({ p, mark: "recent" })),
                     ].map(({ p, mark }) => (
                       <li key={mark + p.label}>
                         <button
@@ -298,7 +299,7 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
                           }
                           className="flex w-full gap-2 px-4 py-3 text-left text-sm text-slate-800"
                         >
-                          <span aria-hidden>{mark}</span>
+                          {mark === "fav" ? <Star className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" /> : <Clock className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />}
                           <span className="min-w-0 flex-1 truncate">{p.label}</span>
                         </button>
                       </li>

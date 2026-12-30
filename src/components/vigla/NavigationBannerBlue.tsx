@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Navigation } from "lucide-react";
 import { useVigla } from "@/lib/vigla-store";
 import { formatDistance } from "@/lib/geo";
 import { useStreetName } from "@/hooks/useStreetName";
@@ -41,15 +42,13 @@ export function NavigationBannerBlue() {
           minWidth: 100,
         }}
       >
-        <div className="flex items-center gap-1.5">
-          <span aria-hidden className="text-sm leading-none">
-            🧭
-          </span>
+        <div className="flex items-center gap-2">
+          <Navigation aria-hidden="true" className="h-4 w-4 shrink-0" />
           <span className="truncate text-[12px] font-semibold leading-tight">
             {street ?? "En navigation…"}
           </span>
         </div>
-        <div className="mt-0.5 font-mono text-[11px] tabular-nums opacity-95">
+        <div className="mt-0.5 font-mono text-xs tabular-nums opacity-95">
           {formatDistance(distanceM)} • {etaMin} min
         </div>
       </div>

@@ -61,12 +61,12 @@ export function RouteBar({ moto = false }: { moto?: boolean }) {
           {milestones.map((m) => (
               <div key={m.id} className="relative flex flex-col items-center">
                 <div
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-[15px]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-base"
                   style={{ background: m.color, boxShadow: "0 0 0 2px rgba(255,255,255,0.9)" }}
                   title={m.label}
                   aria-label={m.label}
                 >
-                  <span aria-hidden="true">{m.emoji}</span>
+                  <m.icon className="h-4 w-4 text-white" aria-hidden="true" />
                 </div>
                 <span className="mt-0.5 text-[9px] tabular-nums" style={{ color: dim }}>
                   {formatDistance(m.distanceM)}
@@ -75,7 +75,7 @@ export function RouteBar({ moto = false }: { moto?: boolean }) {
             ))}
         </div>
         <div
-          className="mt-1 w-full border-t pt-1.5 text-center text-[13px] font-bold tabular-nums"
+          className="mt-1 w-full border-t pt-1.5 text-center text-sm font-bold tabular-nums"
           style={{ borderColor: track }}
         >
           {minutes}&apos;
