@@ -33,6 +33,12 @@ export function cursorHtml(c: Cursor): string {
   return SVG[c];
 }
 
+/** Small on a wide view, larger up close: about 25 px at zoom 11 and below, 48 px from zoom 17. */
+export function cursorScale(zoom: number): number {
+  const t = Math.min(1, Math.max(0, (zoom - 11) / 6));
+  return 0.45 + 0.4 * t;
+}
+
 /** A walking figure stays upright; every other cursor follows the heading. */
 export function cursorRotates(c: Cursor): boolean {
   return c !== "walker";

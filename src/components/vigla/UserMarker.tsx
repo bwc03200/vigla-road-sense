@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useMap } from "react-leaflet";
 import L from "leaflet";
 import { CursorSheet } from "@/components/vigla/CursorSheet";
-import { cursorHtml, cursorRotates } from "@/lib/cursors";
+import { cursorHtml, cursorRotates, cursorScale } from "@/lib/cursors";
 import { loadTripSettings } from "@/lib/trip-costs";
 import { useVigla } from "@/lib/vigla-store";
 
@@ -122,11 +122,18 @@ export function UserMarker({ lat, lng, heading }: Props) {
         rafRef.current = null;
       }
     };
+    // CSS `scale` composes with the heading rotation held in `transform`.
+    const resize = () => {
+      if (innerRef.current) innerRef.current.style.scale = String(cursorScale(map.getZoom()));
+    };
+    resize();
+    map.on("zoomend", resize);
     map.on("zoomstart", onZoomStart);
     map.on("zoomend", onZoomEnd);
 
     return () => {
       mountedRef.current = false;
+      map.off("zoomend", resize);
       map.off("zoomstart", onZoomStart);
       map.off("zoomend", onZoomEnd);
       window.removeEventListener("vigla:trip-settings", onSettings);
