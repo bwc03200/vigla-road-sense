@@ -14,6 +14,8 @@ export const deleteMyAccount = createServerFn({ method: "POST" })
       "roadbooks",
       "trip_history",
       "convoy_members",
+      // Pas de clé étrangère vers auth.users : à effacer à la main.
+      "trip_summaries",
     ] as const;
     const admin = supabaseAdmin as unknown as {
       from: (t: string) => { delete: () => { eq: (c: string, v: string) => Promise<unknown> } };
