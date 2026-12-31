@@ -10,15 +10,60 @@ import { useVigla } from "@/lib/vigla-store";
 import { useEmergencyContacts } from "@/hooks/useEmergencyContacts";
 import type { EmergencyContact } from "@/types/vigla";
 
+export function NicknameField() {
+  const { t } = useTranslation();
+  const displayName = useVigla((s) => s.displayName);
+  const setDisplayName = useVigla((s) => s.setDisplayName);
+  return (
+      <div>
+        <label className="mb-1 block text-xs uppercase tracking-widest text-slate-500">
+          {t("contacts.displayNameLabel")}
+        </label>
+        <Input
+          value={displayName}
+          onChange={(e) => setDisplayName(e.target.value)}
+          placeholder={t("convoy.nicknamePlaceholder")}
+          className="h-11"
+        />
+      </div>
+  );
+}
+
+export function HapticsCard() {
+  const { t } = useTranslation();
+  const vibrationEnabled = useVigla((s) => s.vibrationEnabled);
+  const setVibrationEnabled = useVigla((s) => s.setVibrationEnabled);
+  return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+        <div className="flex items-start gap-3">
+          <Vibrate className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
+          <div className="flex-1 text-sm">
+            <div className="font-semibold text-slate-900">{t("contacts.vibrations")}</div>
+            <p className="mt-1 text-xs text-slate-600">{t("contacts.vibrationsDesc")}</p>
+          </div>
+          <button
+            onClick={() => setVibrationEnabled(!vibrationEnabled)}
+            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
+              vibrationEnabled ? "bg-[#6d28d9]" : "bg-slate-300"
+            }`}
+            aria-label={t("contacts.toggleVibration")}
+          >
+            <span
+              className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${
+                vibrationEnabled ? "left-5" : "left-0.5"
+              }`}
+            />
+          </button>
+        </div>
+      </div>
+  );
+}
+
 export function EmergencyContactsScreen({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const contacts = useVigla((s) => s.emergencyContacts);
   const crashEnabled = useVigla((s) => s.crashDetectionEnabled);
   const setCrashEnabled = useVigla((s) => s.setCrashDetectionEnabled);
-  const vibrationEnabled = useVigla((s) => s.vibrationEnabled);
-  const setVibrationEnabled = useVigla((s) => s.setVibrationEnabled);
-  const displayName = useVigla((s) => s.displayName);
-  const setDisplayName = useVigla((s) => s.setDisplayName);
   const { add, remove } = useEmergencyContacts(userId);
 
   const [name, setName] = useState("");
@@ -47,18 +92,6 @@ export function EmergencyContactsScreen({ userId }: { userId: string }) {
 
   return (
     <div className="space-y-6 p-4 pb-8">
-      <div>
-        <label className="mb-1 block text-xs uppercase tracking-widest text-slate-500">
-          {t("contacts.displayNameLabel")}
-        </label>
-        <Input
-          value={displayName}
-          onChange={(e) => setDisplayName(e.target.value)}
-          placeholder={t("convoy.nicknamePlaceholder")}
-          className="h-11"
-        />
-      </div>
-
       <div className="rounded-2xl border border-slate-200 bg-white p-4">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#6d28d9]" />
@@ -76,29 +109,6 @@ export function EmergencyContactsScreen({ userId }: { userId: string }) {
             <span
               className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${
                 crashEnabled ? "left-5" : "left-0.5"
-              }`}
-            />
-          </button>
-        </div>
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-4">
-        <div className="flex items-start gap-3">
-          <Vibrate className="mt-0.5 h-5 w-5 shrink-0 text-slate-700" />
-          <div className="flex-1 text-sm">
-            <div className="font-semibold text-slate-900">{t("contacts.vibrations")}</div>
-            <p className="mt-1 text-xs text-slate-600">{t("contacts.vibrationsDesc")}</p>
-          </div>
-          <button
-            onClick={() => setVibrationEnabled(!vibrationEnabled)}
-            className={`relative h-6 w-11 shrink-0 rounded-full transition ${
-              vibrationEnabled ? "bg-[#6d28d9]" : "bg-slate-300"
-            }`}
-            aria-label={t("contacts.toggleVibration")}
-          >
-            <span
-              className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${
-                vibrationEnabled ? "left-5" : "left-0.5"
               }`}
             />
           </button>

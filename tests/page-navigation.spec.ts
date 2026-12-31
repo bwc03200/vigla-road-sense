@@ -27,7 +27,7 @@ test("Retour from history opens the map without remounting it", async ({ page })
 
 test("the Carte tab exits settings", async ({ page }) => {
   await page.getByRole("button", { name: "Profil", exact: true }).click();
-  await page.getByRole("button", { name: "Voir les paramètres", exact: true }).click();
+  await page.getByRole("button", { name: "Alertes et sons", exact: true }).click();
   await page.getByRole("button", { name: "Carte", exact: true }).click();
   await expect(page.locator(".vigla-page-content")).toHaveCount(0);
   await expect(page.locator(".leaflet-container")).toBeVisible();

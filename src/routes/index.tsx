@@ -54,10 +54,11 @@ import { RoadbookList } from "@/components/vigla/RoadbookList";
 import { HistoryList } from "@/components/vigla/HistoryList";
 import { TripHistoryList } from "@/components/vigla/TripHistoryList";
 import { SettingsScreen } from "@/components/vigla/SettingsScreen";
+import { ProfileMenu, type ProfilePage } from "@/components/vigla/ProfileMenu";
 import { PageNavigation } from "@/components/vigla/PageNavigation";
 import { usePreferences } from "@/hooks/usePreferences";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, LogOut, Navigation, Settings as SettingsIcon, X } from "lucide-react";
+import { AlertTriangle, Navigation, X } from "lucide-react";
 import { ViglaLogo, ViglaSplash } from "@/components/vigla/ViglaLogo";
 import { formatDistance } from "@/lib/geo";
 
@@ -123,13 +124,13 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
   const [tab, setTab] = useState<Tab>("map");
   const [showRoute, setShowRoute] = useState(false);
   const [dismissedGeoError, setDismissedGeoError] = useState<string | null>(null);
-  const [showSettings, setShowSettings] = useState(false);
+  const [page, setPage] = useState<ProfilePage | null>(null);
   function selectTab(next: Tab) {
-    setShowSettings(false);
+    setPage(null);
     setShowRoute(false);
     setTab(next);
   }
-  const pageTitle = showSettings ? t("settings.title") : tab === "report" ? t("hazard.report.title")
+  const pageTitle = page ? t(`profile.menu.${page}`) : tab === "report" ? t("hazard.report.title")
     : tab === "roadbooks" ? t("roadbooks.title") : tab === "history" ? t("tripHistory.title")
     : tab === "convoy" ? t("convoy.title") : t("tabs.profile");
   useEffect(() => {
@@ -196,7 +197,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
       <main className="fixed inset-x-0 top-0 bottom-16" style={{ height: "calc(100dvh - 4rem)" }}>
         <h1 className="sr-only">VIGLA</h1>
 
-        <div hidden={tab !== "map" || showSettings} className={tab === "map" && !showSettings ? "h-full vigla-map-return" : "h-full"}>
+        <div hidden={tab !== "map"} className={tab === "map" ? "h-full vigla-map-return" : "h-full"}>
           <MapTabContainer>
             <MapView />
             <TopBar />
@@ -252,10 +253,19 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
 
         </div>
 
-        {(tab !== "map" || showSettings) && (
-          <PageNavigation key={showSettings ? "settings" : tab} title={pageTitle} onBack={() => selectTab("map")}>
-          {showSettings ? (
-            <SettingsScreen userId={userId} email={email} onBack={() => selectTab("map")} embedded />
+        {tab !== "map" && (
+          <PageNavigation
+            key={page ?? tab}
+            title={pageTitle}
+            parent={page ? t("tabs.profile") : undefined}
+            onBack={() => (page ? setPage(null) : selectTab("map"))}
+          >
+          {page === "safety" ? (
+            <EmergencyContactsScreen userId={userId} />
+          ) : page === "trips" ? (
+            <HistoryList />
+          ) : page ? (
+            <SettingsScreen userId={userId} email={email} page={page} />
           ) : <>
         {tab === "report" && (
           <div className="pt-6">
@@ -278,43 +288,7 @@ function ViglaApp({ userId, email }: { userId: string; email: string }) {
             <ConvoyPanel userId={userId} />
           </div>
         )}
-        {tab === "profile" && (
-          <div>
-            <div className="p-6 pb-2">
-              <div className="mb-4 flex items-center gap-3">
-                <ViglaLogo />
-                <div>
-                  <div className="text-sm font-semibold text-foreground">{email}</div>
-                  <div className="text-xs text-muted-foreground">{t("profile.account")}</div>
-                  <div className="text-xs text-muted-foreground">{t("brand.tagline")}</div>
-                </div>
-              </div>
-              <Button
-                variant="outline"
-                className="mb-2 w-full h-11"
-                onClick={() => setShowSettings(true)}
-              >
-                <SettingsIcon className="mr-2 h-4 w-4" />
-                {t("profile.viewSettings")}
-              </Button>
-              <Button
-                variant="secondary"
-                className="w-full h-11"
-                onClick={async () => { await supabase.auth.signOut(); }}
-              >
-                <LogOut className="mr-2 h-4 w-4" />
-                {t("profile.signOut")}
-              </Button>
-            </div>
-            <EmergencyContactsScreen userId={userId} />
-            <div>
-              <div className="px-4 pt-2 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {t("profile.tripHistory")}
-              </div>
-              <HistoryList />
-            </div>
-          </div>
-        )}
+        {tab === "profile" && <ProfileMenu email={email} onOpen={setPage} />}
           </>}
           </PageNavigation>
         )}

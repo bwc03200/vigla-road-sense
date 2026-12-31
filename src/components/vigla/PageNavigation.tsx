@@ -4,8 +4,9 @@ import { useTranslation } from "react-i18next";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function PageNavigation({ title, onBack, children }: {
+export function PageNavigation({ title, parent, onBack, children }: {
   title: string;
+  parent?: string;
   onBack: () => void;
   children: ReactNode;
 }) {
@@ -23,7 +24,7 @@ export function PageNavigation({ title, onBack, children }: {
         </Button>
         <nav aria-label={title} className="min-w-0 flex-1">
           <div className="flex items-center gap-1 text-xs text-sillaxe-muted">
-            <span>{t("tabs.map")}</span>
+            <span>{parent ?? t("tabs.map")}</span>
             <ChevronRight aria-hidden="true" className="h-3 w-3" />
           </div>
           <h1 ref={heading} tabIndex={-1} aria-current="page" className="m-0 text-lg font-semibold leading-tight outline-none">

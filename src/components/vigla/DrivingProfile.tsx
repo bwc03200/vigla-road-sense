@@ -14,8 +14,8 @@ import type { Vehicle } from "@/lib/trip-options";
 
 const ENERGIES: Energy[] = ["sp95e10", "sp98", "gazole", "e85", "electric"];
 
-/** Vehicle, energy and cursor: entered once, reused for every trip. */
-export function DrivingProfile() {
+/** Vehicle and energy, or cursor: entered once, reused for every trip. */
+export function DrivingProfile({ part }: { part: "vehicle" | "cursor" }) {
   const { t } = useTranslation();
   const [s, setS] = useState<TripSettings>(loadTripSettings);
   const save = (next: TripSettings) => {
@@ -27,6 +27,14 @@ export function DrivingProfile() {
       active ? "bg-primary text-primary-foreground" : "bg-slate-100 text-slate-600"
     }`;
   const electric = s.energy === "electric";
+
+  if (part === "cursor") {
+    return (
+      <div className="px-4 py-3">
+        <CursorPicker value={s.cursor} onChange={(cursor) => save({ ...s, cursor })} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-3 px-4 py-3 text-sm">
@@ -61,10 +69,6 @@ export function DrivingProfile() {
           <Input type="number" inputMode="decimal" step="0.01" value={s.fuelPrice}
             onChange={(e) => save({ ...s, fuelPrice: Number(e.target.value) })} />
         </label>
-      </div>
-      <div>
-        <div className="mb-1 font-semibold text-slate-900">{t("trip.cursor")}</div>
-        <CursorPicker value={s.cursor} onChange={(cursor) => save({ ...s, cursor })} />
       </div>
     </div>
   );
