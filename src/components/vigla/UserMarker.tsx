@@ -69,8 +69,8 @@ export function UserMarker({ lat, lng, heading }: Props) {
       html: `<div class="vigla-user-inner" style="transform: rotate(0deg);">
                ${glyph}
              </div>`,
-      iconSize: [44, 44],
-      iconAnchor: [22, 22],
+      iconSize: [56, 56],
+      iconAnchor: [28, 28],
     });
     const m = L.marker([lat, lng], { icon, keyboard: false });
     m.on("click", () => {

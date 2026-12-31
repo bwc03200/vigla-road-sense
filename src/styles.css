@@ -185,8 +185,8 @@ html { scroll-behavior: smooth; }
 }
 
 .vigla-user-inner {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,12 +195,11 @@ html { scroll-behavior: smooth; }
 }
 
 .vigla-user-arrow {
-  width: 0;
-  height: 0;
-  border-left: 14px solid transparent;
-  border-right: 14px solid transparent;
-  border-bottom: 28px solid #6d28d9;
-  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.35));
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Hazard markers pop in gently instead of appearing abruptly. Unified
@@ -391,6 +390,9 @@ html { scroll-behavior: smooth; }
 
 /* Moto Mode: user position marker becomes an orange pin with a thick white
    halo, replacing the default blue triangle arrow while the mode is active. */
+.vigla-moto-mode .vigla-user-arrow svg {
+  display: none;
+}
 .vigla-moto-mode .vigla-user-arrow {
   border: none !important;
   width: 22px !important;
