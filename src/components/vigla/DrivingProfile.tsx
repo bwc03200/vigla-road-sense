@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { CursorPicker } from "@/components/vigla/CursorPicker";
 import { Input } from "@/components/ui/input";
 import {
   loadTripSettings,
   saveTripSettings,
   switchEnergy,
   switchVehicle,
-  type Cursor,
   type Energy,
   type TripSettings,
 } from "@/lib/trip-costs";
 import type { Vehicle } from "@/lib/trip-options";
 
 const ENERGIES: Energy[] = ["sp95e10", "sp98", "gazole", "e85", "electric"];
-const CURSORS: Cursor[] = ["arrow", "moto", "car"];
 
 /** Vehicle, energy and cursor: entered once, reused for every trip. */
 export function DrivingProfile() {
@@ -65,13 +64,7 @@ export function DrivingProfile() {
       </div>
       <div>
         <div className="mb-1 font-semibold text-slate-900">{t("trip.cursor")}</div>
-        <div className="flex gap-2">
-          {CURSORS.map((c) => (
-            <button key={c} type="button" className={chip(s.cursor === c)} onClick={() => save({ ...s, cursor: c })}>
-              {t(`trip.cursor_${c}`)}
-            </button>
-          ))}
-        </div>
+        <CursorPicker value={s.cursor} onChange={(cursor) => save({ ...s, cursor })} />
       </div>
     </div>
   );

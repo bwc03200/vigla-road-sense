@@ -1,13 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMap } from "react-leaflet";
 import L from "leaflet";
+import { CursorSheet } from "@/components/vigla/CursorSheet";
+import { cursorHtml, cursorRotates } from "@/lib/cursors";
 import { loadTripSettings } from "@/lib/trip-costs";
+import { useVigla } from "@/lib/vigla-store";
 
-// Top views, pointing north like the arrow.
-const CURSOR_SVG = {
-  moto: '<svg viewBox="0 0 28 28" width="28" height="28"><rect x="11" y="3" width="6" height="22" rx="3" fill="#6d28d9" stroke="#fff" stroke-width="2"/><rect x="5" y="9" width="18" height="3" rx="1.5" fill="#1f1438" stroke="#fff"/></svg>',
-  car: '<svg viewBox="0 0 28 28" width="28" height="28"><rect x="7" y="2" width="14" height="24" rx="5" fill="#6d28d9" stroke="#fff" stroke-width="2"/><rect x="10" y="8" width="8" height="5" rx="1.5" fill="#fff"/></svg>',
-};
+// Above this speed a tap on the cursor does nothing: no menu while riding.
+const PICKER_MAX_SPEED_KMH = 8;
 
 interface Props {
   lat: number;
@@ -54,24 +54,28 @@ export function UserMarker({ lat, lng, heading }: Props) {
 
   const mountedRef = useRef(true);
   const zoomingRef = useRef(false);
+  const rotatesRef = useRef(cursorRotates(loadTripSettings().cursor));
+  const [picking, setPicking] = useState(false);
+  const rotate = (deg: number) => {
+    if (innerRef.current) innerRef.current.style.transform = `rotate(${rotatesRef.current ? deg : 0}deg)`;
+  };
 
   // Create the Leaflet marker once.
   useEffect(() => {
     mountedRef.current = true;
-    const cursorHtml = () => {
-      const c = loadTripSettings().cursor;
-      return c === "arrow" ? '<div class="vigla-user-arrow"></div>' : CURSOR_SVG[c];
-    };
-    const glyph = cursorHtml();
+    const glyph = cursorHtml(loadTripSettings().cursor);
     const icon = L.divIcon({
       className: "vigla-user-icon",
       html: `<div class="vigla-user-inner" style="transform: rotate(0deg);">
                ${glyph}
              </div>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
     });
-    const m = L.marker([lat, lng], { icon, interactive: false, keyboard: false });
+    const m = L.marker([lat, lng], { icon, keyboard: false });
+    m.on("click", () => {
+      if (useVigla.getState().speedKmh <= PICKER_MAX_SPEED_KMH) setPicking(true);
+    });
     m.addTo(map);
     markerRef.current = m;
     innerRef.current = (m.getElement()?.querySelector(
@@ -80,7 +84,11 @@ export function UserMarker({ lat, lng, heading }: Props) {
 
     // The map stays mounted while the profile is edited.
     const onSettings = () => {
-      if (innerRef.current) innerRef.current.innerHTML = cursorHtml();
+      const c = loadTripSettings().cursor;
+      rotatesRef.current = cursorRotates(c);
+      if (!innerRef.current) return;
+      innerRef.current.innerHTML = cursorHtml(c);
+      rotate(curHeadingRef.current);
     };
     window.addEventListener("vigla:trip-settings", onSettings);
 
@@ -107,9 +115,7 @@ export function UserMarker({ lat, lng, heading }: Props) {
       } catch {
         return;
       }
-      if (innerRef.current) {
-        innerRef.current.style.transform = `rotate(${targetHd}deg)`;
-      }
+      rotate(targetHd);
       // No pending animation needed — we're already at the target.
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
@@ -184,9 +190,7 @@ export function UserMarker({ lat, lng, heading }: Props) {
       curHeadingRef.current = hdNow;
 
       markerRef.current.setLatLng([latNow, lngNow]);
-      if (innerRef.current) {
-        innerRef.current.style.transform = `rotate(${hdNow}deg)`;
-      }
+      rotate(hdNow);
 
       if (t < 1) {
         rafRef.current = requestAnimationFrame(step);
@@ -208,5 +212,5 @@ export function UserMarker({ lat, lng, heading }: Props) {
     };
   }, [lat, lng, heading]);
 
-  return null;
+  return picking ? <CursorSheet onClose={() => setPicking(false)} /> : null;
 }

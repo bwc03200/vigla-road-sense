@@ -1,3 +1,4 @@
+import type { Cursor } from "@/lib/cursors";
 import type { Vehicle } from "@/lib/trip-options";
 
 /** Rough French motorway rates and consumption. Always shown with "≈". */
@@ -10,7 +11,7 @@ export type Energy = "sp95e10" | "sp98" | "gazole" | "e85" | "electric";
 export const ENERGY_PRICE: Record<Energy, number> = {
   sp95e10: DEFAULT_FUEL_PRICE, sp98: 1.9, gazole: 1.7, e85: 0.9, electric: 0.25,
 };
-export type Cursor = "arrow" | "moto" | "car";
+export type { Cursor };
 
 type VehicleProfile = Pick<TripSettings, "energy" | "consumption" | "fuelPrice">;
 
