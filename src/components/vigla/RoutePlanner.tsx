@@ -46,34 +46,56 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
+  // Latest selectDestination, for a search that ends after a later render.
+  const selectRef = useRef<(r: AddressResult) => void>(() => {});
+  // Text that the displayed suggestions answer.
+  const resultsForRef = useRef("");
+
+  async function runSearch(text: string, openFirst: boolean) {
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    setSearching(true);
+    try {
+      // Read the position here: GPS updates must not restart the search.
+      const found = await searchAddresses(text, useVigla.getState().position, ctrl.signal);
+      resultsForRef.current = text;
+      setResults(found);
+      setNoMatch(found.length === 0);
+      if (openFirst && found[0]) selectRef.current(found[0]);
+    } catch (err) {
+      if ((err as Error).name !== "AbortError") {
+        toast.error(t("route.serviceUnavailable"));
+      }
+    } finally {
+      if (abortRef.current === ctrl) setSearching(false);
+    }
+  }
+
   useEffect(() => {
     setNoMatch(false);
+    abortRef.current?.abort();
+    setSearching(false);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     if (query.trim().length < 3) {
       setResults([]);
       return;
     }
-    debounceRef.current = setTimeout(async () => {
-      abortRef.current?.abort();
-      const ctrl = new AbortController();
-      abortRef.current = ctrl;
-      setSearching(true);
-      try {
-        const found = await searchAddresses(query.trim(), position, ctrl.signal);
-        setResults(found);
-        setNoMatch(found.length === 0);
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          toast.error(t("route.serviceUnavailable"));
-        }
-      } finally {
-        setSearching(false);
-      }
-    }, 500);
+    debounceRef.current = setTimeout(() => void runSearch(query.trim(), false), 500);
     return () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
-  }, [query, position, t]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query]);
+
+  /** The keyboard's arrow / Enter key opens the first suggestion. */
+  function submitSearch() {
+    const text = query.trim();
+    if (text.length < 3) return;
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    if (resultsForRef.current === text && results[0]) selectDestination(results[0]);
+    else void runSearch(text, true);
+  }
 
   // Opened from a home / work shortcut.
   const intent = usePlacesStore((s) => s.intent);
@@ -102,6 +124,8 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
     if (useFootModeStore.getState().isFootMode) void computeRoute(next);
     else setPick(next);
   }
+
+  selectRef.current = selectDestination;
 
   async function computeRoute(
     target: NonNullable<typeof pick>,
@@ -262,6 +286,13 @@ export function RoutePlanner({ onClose }: { onClose: () => void }) {
                     autoFocus
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                      e.preventDefault();
+                      e.currentTarget.blur(); // closes the phone keyboard
+                      submitSearch();
+                    }}
+                    enterKeyHint="search"
                     placeholder={t("route.searchPlaceholder")}
                     className="h-12 pl-10"
                   />
