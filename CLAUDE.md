@@ -89,3 +89,10 @@ MIT, Jesse Vincent) :**
 
 **Last Updated**: 2026-11-12
 **Optimized with**: [Claude Token Optimizer](https://github.com/nadimtuhin/claude-token-optimizer)
+
+## Mémoire du projet
+
+- Au début de chaque tâche : `node cli/memoire.cjs lire` (faits encore prouvés seulement).
+- Avant de modifier une fonction : `node cli/memoire.cjs qui <nom>` pour voir ce qui l'utilise.
+- Après une décision, un bug corrigé ou une leçon : ajouter une ligne avec sa preuve dans `MEMOIRE.md`.
+- Avant de livrer : `node cli/memoire.cjs verif`.
